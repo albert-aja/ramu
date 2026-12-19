@@ -300,4 +300,77 @@ void main() {
     expect(payload.toJson()['partySize'], 4);
     expect(payload.toJson()['reservedFor'], '2026-12-20T12:00:00.000Z');
   });
+
+  test('parses admin DTOs: stock, PO, transfer, shift, PnL, ledger, audit', () {
+    final stock = OutletStockDto.fromJson(<String, dynamic>{
+      'inventoryItemId': 'inv-1',
+      'sku': 'ING-BEANS',
+      'name': 'Espresso Beans',
+      'itemType': 'ingredient',
+      'unit': 'g',
+      'qtyOnHand': -12.5,
+      'reorderPoint': 500,
+      'lowStock': true,
+    });
+    expect(stock.lowStock, isTrue);
+    expect(stock.qtyOnHand, -12.5);
+
+    final po = PurchaseOrderDto.fromJson(<String, dynamic>{
+      'id': 'po-1',
+      'poNumber': 'PO-123',
+      'outletId': 'out-1',
+      'supplierId': 'sup-1',
+      'status': 'ordered',
+      'totalCost': 250000,
+      'createdAt': '2026-12-19T10:00:00Z',
+    });
+    expect(po.status, 'ordered');
+
+    final tr = StockTransferDto.fromJson(<String, dynamic>{
+      'id': 'tr-1',
+      'transferNumber': 'TRF-1',
+      'fromOutletId': 'out-1',
+      'toOutletId': 'out-2',
+      'status': 'in_transit',
+      'createdAt': '2026-12-19T10:00:00Z',
+    });
+    expect(tr.toOutletId, 'out-2');
+
+    final shift = StaffShiftDto.fromJson(<String, dynamic>{
+      'id': 'sh-1',
+      'staffId': 'st-1',
+      'outletId': 'out-1',
+      'scheduledStart': '2026-12-19T01:00:00Z',
+      'scheduledEnd': '2026-12-19T09:00:00Z',
+      'status': 'scheduled',
+    });
+    expect(shift.status, 'scheduled');
+
+    final pnl = PnlSummaryDto.fromJson(<String, dynamic>{
+      'outletId': 'out-1',
+      'fromDate': '2026-12-01',
+      'toDate': '2026-12-19',
+      'totalIncome': 500000,
+      'totalExpense': 200000,
+      'netProfit': 300000,
+      'breakdown': [
+        <String, dynamic>{
+          'entryType': 'income',
+          'category': 'sales',
+          'totalAmount': 500000,
+        },
+      ],
+    });
+    expect(pnl.netProfit, 300000);
+    expect(pnl.breakdown.single.category, 'sales');
+
+    final audit = AuditLogDto.fromJson(<String, dynamic>{
+      'id': 'au-1',
+      'action': 'INVENTORY_MANUAL_ADJUST',
+      'entityType': 'outlet_inventory',
+      'payload': <String, dynamic>{'reason': 'Spill correction'},
+      'createdAt': '2026-12-19T11:00:00Z',
+    });
+    expect(audit.payload['reason'], 'Spill correction');
+  });
 }

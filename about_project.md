@@ -88,16 +88,39 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
    - **Table Reservations (`MobileReservationsTab`)**: Customer reservation list with status badges and bottom-sheet booking form (prefilled guest name/phone, party size stepper, date/time pickers, optional table picker, notes).
    - Covered by 4 widget tests (`apps/mobile/test/widget_test.dart`): EN/ID toggle, 86 block + coupon checkout, reward redemption, promos & reservation booking.
 
+### Phase 4 — Management Back-Office UI (`backend` + `ramu_core` + `apps/admin`)
+
+1. **Backend Admin Additions & Tests**
+   - `GET /api/v1/admin/purchase-orders` and `GET /api/v1/admin/stock-transfers` (optional `outletId` filter) in `InventoryController` / `InventoryService`.
+   - `DELETE /api/v1/admin/menu/recipes/{id}` for BOM maintenance.
+   - Added `AdminSupplyChainAndPnlIntegrationTest` verifying PO receive -> stock increment + `inventory_purchase` expense -> P&L aggregation, and inter-outlet transfer `ship` -> `receive` movement across outlets (7/7 real-PostgreSQL integration tests green).
+
+2. **Shared `ramu_core` Admin Extensions**
+   - Added DTOs: `OutletStockDto`, `RecipeItemDto`, `SupplierDto`, `PurchaseOrderDto`, `StockTransferDto`, `StaffShiftDto`, `FinanceLedgerEntryDto`, `PnlCategoryRowDto`, `PnlSummaryDto`, `AuditLogDto`.
+   - Expanded `RamuApiClient` with all back-office endpoints (outlets, menu 86/override/item CRUD, inventory/BOM/suppliers/POs/transfers, HR/shifts/clock-in/out, promos/rewards CRUD, finance ledger & P&L, audit logs).
+   - Added full EN/ID localization (`app_en.arb` & `app_id.arb`) for every back-office screen (zero hardcoded UI copy).
+   - Added unit tests covering all new admin DTOs.
+
+3. **Back-Office Web/Desktop App (`clients/apps/admin`)**
+   - **Login & Role Guard (`AdminLoginScreen`, `AdminShellScreen`)**: Supabase / dev quick-login (`owner@ramu.cafe`, `manager.scbd@ramu.cafe`), restricts access strictly to `owner`/`manager`, responsive `NavigationRail` (>= 840px) / `NavigationBar`, HQ `All Outlets` switcher for owners, EN/ID toggle.
+   - **Finance & P&L (`AdminFinanceView`)**: Date-range pickers, `Total Income` / `Total Expense` / `Net Profit` KPI cards, category breakdown progress bars, manual income/expense entry dialog, and ledger feed.
+   - **Inventory & Supply Chain (`AdminInventoryView`)**: 4 sub-tabs (`Stock` with low/negative stock badges & Manager-PIN adjustment + create item, `Recipes` BOM editor w/ add & delete, `Purchase Orders` w/ supplier create, PO create & receive, `Transfers` w/ create, ship & receive).
+   - **Menu & 86 Matrix (`AdminMenuView`)**: Per-outlet inline 86 availability `Switch`, price override editor/clear dialog, and create menu item dialog.
+   - **HR & Shifts (`AdminHrView`)**: Staff directory + add staff (BCrypt optional override PIN), shift scheduler + `Clock In` / `Clock Out`.
+   - **Promos & Rewards (`AdminPromosRewardsView`)**: Global/outlet promo creation & deletion, rewards catalog & creation.
+   - **Audit Logs (`AdminAuditView`)**: Filterable (`action`, `entityType`) immutable audit log list displaying timestamps and JSONB payloads.
+   - Covered by 4 widget tests (`apps/admin/test/widget_test.dart`): login EN/ID toggle, P&L KPIs + manual ledger entry, low-stock + PIN stock adjust + menu 86 toggle, HR clock-in + promos + audit log JSONB payload.
+
 ---
 
 ## Todo List (Next Phases)
 
-- [ ] **Phase 4 — Back-Office Management UI**: Multi-outlet inventory dashboard with low-stock badges, recipe/BOM editor, PO & inter-outlet transfer workflows, 86/price override matrix, HR staff/shift scheduling & clock-in/out, promos/rewards CRUD, finance ledger + P&L charts, and audit log viewer.
 - [ ] **Phase 5 — Future Hooks**: Table QR dine-in ordering flow (`channel = table_qr`) and lightweight public pickup status display board.
 - [ ] **Customer Menu/Promo Storage Images**: Render public Supabase Storage thumbnails from `menu-images`, `promo-banners`, and `merch-images` buckets via `CachedNetworkImage` with graceful placeholder fallbacks.
 - [ ] **POS Receipt Printing & Hold/Park UX**: Add thermal ESC/POS / browser print preview receipt layout and quick order-note templates for peak cafe rush hours.
 - [ ] **POS Shift Clock-In/Out Quick Bar**: Surface active `staff_shifts` clock-in/out action directly inside the POS shell header using existing `/api/v1/pos/shifts/{id}/clock-in|out` endpoints.
 - [ ] **KDS Audio Chime & Ticket Age Urgency Colors**: Add configurable chime on new `order_status_events` insert and amber/red card borders past SLA prep thresholds (e.g. >5m bar, >10m kitchen).
+- [ ] **CSV / PDF Export in Back-Office**: Add P&L summary and audit log CSV export for accounting and compliance reviews.
 - [ ] **Mascot Asset Integration**: Produce SVG/Lottie mascot assets matching [MASCOT_EXPRESSIONS_AND_POSES_CATALOG.md](MASCOT_EXPRESSIONS_AND_POSES_CATALOG.md) for empty states, payment success, 86 cards, and KDS idle screens.
 - [ ] **Supabase Storage Upload Endpoint**: Add signed upload URL / multipart upload service for `menu-images`, `promo-banners`, and `merch-images` in the backend back-office API.
 - [ ] **Performance & Observability**: Add Micrometer/Prometheus metrics, structured JSON logging with request correlation IDs, and DB query latency checks for peak-hour POS/KDS traffic.

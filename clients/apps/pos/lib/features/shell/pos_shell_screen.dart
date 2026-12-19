@@ -148,7 +148,7 @@ class _PosShellScreenState extends ConsumerState<PosShellScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Center(
                   child: Text(
-                    '${staff.fullName} (${l10n.roleLabel(staff.role)})',
+                    '${staff.fullName} (${l10n.staffRoleLabel(staff.role)})',
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
                 ),

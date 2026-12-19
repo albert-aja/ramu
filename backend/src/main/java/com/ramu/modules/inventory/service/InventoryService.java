@@ -86,6 +86,23 @@ public class InventoryService {
                 .eq(modifierOptionId != null, RecipeItem::getModifierOptionId, modifierOptionId));
     }
 
+    public void deleteRecipeItem(UUID id) {
+        recipeItemMapper.deleteById(id);
+    }
+
+    public List<PurchaseOrder> listPurchaseOrders(UUID outletId) {
+        return poMapper.selectList(new LambdaQueryWrapper<PurchaseOrder>()
+                .eq(outletId != null, PurchaseOrder::getOutletId, outletId)
+                .orderByDesc(PurchaseOrder::getCreatedAt));
+    }
+
+    public List<StockTransfer> listStockTransfers(UUID outletId) {
+        return transferMapper.selectList(new LambdaQueryWrapper<StockTransfer>()
+                .and(outletId != null, w -> w.eq(StockTransfer::getFromOutletId, outletId)
+                        .or().eq(StockTransfer::getToOutletId, outletId))
+                .orderByDesc(StockTransfer::getCreatedAt));
+    }
+
     public List<OutletStockView> getOutletStock(UUID outletId) {
         List<InventoryItem> items = listItems();
         Map<UUID, OutletInventory> stockByItem = outletInventoryMapper.selectList(

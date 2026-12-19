@@ -1,7 +1,7 @@
 import 'package:ramu_core/ramu_core.dart';
 
 extension RamuEnumLabels on RamuLocalizations {
-  String roleLabel(StaffRole role) => switch (role) {
+  String staffRoleLabel(StaffRole role) => switch (role) {
         StaffRole.owner => roleOwner,
         StaffRole.manager => roleManager,
         StaffRole.cashier => roleCashier,

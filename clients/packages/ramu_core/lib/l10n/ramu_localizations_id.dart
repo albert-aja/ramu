@@ -737,4 +737,302 @@ class RamuLocalizationsId extends RamuLocalizations {
   @override
   String get signInForReservationsPrompt =>
       'Masuk untuk memesan meja dan melihat reservasi Anda.';
+
+  @override
+  String get adminLoginSubtitle =>
+      'Masuk dengan akun Pemilik atau Manajer untuk membuka back-office.';
+
+  @override
+  String get adminOnlyWarning =>
+      'Back-office memerlukan akun Pemilik atau Manajer.';
+
+  @override
+  String get allOutlets => 'Semua Gerai';
+
+  @override
+  String get adminNavFinance => 'Keuangan';
+
+  @override
+  String get adminNavInventory => 'Inventaris';
+
+  @override
+  String get adminNavMenu => 'Menu & 86';
+
+  @override
+  String get adminNavHr => 'HR & Shift';
+
+  @override
+  String get adminNavPromos => 'Promo';
+
+  @override
+  String get adminNavAudit => 'Log Audit';
+
+  @override
+  String get totalIncome => 'Total Pemasukan';
+
+  @override
+  String get totalExpense => 'Total Pengeluaran';
+
+  @override
+  String get netProfit => 'Laba Bersih';
+
+  @override
+  String get pnlBreakdownTitle => 'Rincian Kategori';
+
+  @override
+  String get pnlEmpty =>
+      'Tidak ada catatan buku besar pada rentang tanggal ini.';
+
+  @override
+  String get ledgerTitle => 'Buku Besar Keuangan';
+
+  @override
+  String get addLedgerEntry => 'Tambah Entri';
+
+  @override
+  String get entryTypeIncome => 'Pemasukan';
+
+  @override
+  String get entryTypeExpense => 'Pengeluaran';
+
+  @override
+  String get categoryLabel => 'Kategori';
+
+  @override
+  String get descriptionLabel => 'Deskripsi';
+
+  @override
+  String get entryRecordedToast => 'Entri buku besar dicatat.';
+
+  @override
+  String get fromDateLabel => 'Dari';
+
+  @override
+  String get toDateLabel => 'Sampai';
+
+  @override
+  String get invTabStock => 'Stok';
+
+  @override
+  String get invTabRecipes => 'Resep';
+
+  @override
+  String get invTabPos => 'Purchase Order';
+
+  @override
+  String get invTabTransfers => 'Transfer';
+
+  @override
+  String get lowStockBadge => 'Stok Rendah';
+
+  @override
+  String get inStockBadge => 'Aman';
+
+  @override
+  String get adjustStockAction => 'Sesuaikan';
+
+  @override
+  String get adjustStockTitle => 'Penyesuaian Stok Manual';
+
+  @override
+  String get qtyDeltaLabel => 'Perubahan Qty (+/-)';
+
+  @override
+  String stockAdjustedToast(String name) {
+    return 'Stok disesuaikan untuk $name.';
+  }
+
+  @override
+  String get addInventoryItem => 'Tambah Item';
+
+  @override
+  String get skuLabel => 'SKU';
+
+  @override
+  String get nameLabel => 'Nama';
+
+  @override
+  String get itemTypeLabel => 'Tipe';
+
+  @override
+  String get unitLabel => 'Satuan';
+
+  @override
+  String get reorderPointLabel => 'Batas Pesan Ulang';
+
+  @override
+  String get unitCostLabel => 'Biaya Satuan';
+
+  @override
+  String itemCreatedToast(String name) {
+    return '$name dibuat.';
+  }
+
+  @override
+  String get selectMenuItem => 'Item Menu';
+
+  @override
+  String get addRecipeAction => 'Tambah Bahan';
+
+  @override
+  String get qtyRequiredLabel => 'Qty Dibutuhkan';
+
+  @override
+  String get recipesEmpty => 'Belum ada bahan resep terhubung.';
+
+  @override
+  String get deleteAction => 'Hapus';
+
+  @override
+  String get addSupplierAction => 'Tambah Pemasok';
+
+  @override
+  String get supplierLabel => 'Pemasok';
+
+  @override
+  String get contactNameLabel => 'Nama Kontak';
+
+  @override
+  String get createPoAction => 'Buat PO';
+
+  @override
+  String get qtyOrderedLabel => 'Qty Dipesan';
+
+  @override
+  String get receiveAction => 'Terima';
+
+  @override
+  String get poEmpty => 'Belum ada purchase order.';
+
+  @override
+  String poReceivedToast(String number) {
+    return 'PO $number diterima.';
+  }
+
+  @override
+  String get createTransferAction => 'Buat Transfer';
+
+  @override
+  String get fromOutletLabel => 'Gerai Asal';
+
+  @override
+  String get toOutletLabel => 'Gerai Tujuan';
+
+  @override
+  String get shipAction => 'Kirim';
+
+  @override
+  String get transfersEmpty => 'Belum ada transfer stok.';
+
+  @override
+  String get sameOutletError => 'Gerai asal dan tujuan harus berbeda.';
+
+  @override
+  String get needTwoOutletsError =>
+      'Minimal dua gerai diperlukan untuk transfer.';
+
+  @override
+  String get availableToggleLabel => 'Tersedia';
+
+  @override
+  String get priceOverrideLabel => 'Harga Khusus';
+
+  @override
+  String get clearOverrideAction => 'Hapus Harga Khusus';
+
+  @override
+  String get addMenuItemAction => 'Tambah Menu';
+
+  @override
+  String get basePriceLabel => 'Harga Dasar';
+
+  @override
+  String get overrideUpdatedToast => 'Ketersediaan / harga diperbarui.';
+
+  @override
+  String get hrTabStaff => 'Staf';
+
+  @override
+  String get hrTabShifts => 'Shift';
+
+  @override
+  String get addStaffAction => 'Tambah Staf';
+
+  @override
+  String get roleLabel => 'Peran';
+
+  @override
+  String get payTypeLabel => 'Tipe Gaji';
+
+  @override
+  String get payRateLabel => 'Tarif Gaji';
+
+  @override
+  String get optionalPinLabel => 'PIN Otorisasi (opsional, 4-12 digit)';
+
+  @override
+  String get pinConfiguredBadge => 'PIN Aktif';
+
+  @override
+  String get scheduleShiftAction => 'Jadwalkan Shift';
+
+  @override
+  String get selectStaffLabel => 'Staf';
+
+  @override
+  String get clockInAction => 'Absen Masuk';
+
+  @override
+  String get clockOutAction => 'Absen Pulang';
+
+  @override
+  String get shiftsEmpty => 'Belum ada jadwal shift.';
+
+  @override
+  String get staffEmpty => 'Tidak ada staf ditemukan.';
+
+  @override
+  String get promosTab => 'Promo';
+
+  @override
+  String get rewardsTab => 'Hadiah';
+
+  @override
+  String get addPromoAction => 'Tambah Promo';
+
+  @override
+  String get promoTitleLabel => 'Judul';
+
+  @override
+  String get promoBodyLabel => 'Isi';
+
+  @override
+  String get globalPromoToggle => 'Global (semua gerai)';
+
+  @override
+  String get addRewardAction => 'Tambah Hadiah';
+
+  @override
+  String get codeLabel => 'Kode';
+
+  @override
+  String get rewardTypeLabel => 'Tipe Hadiah';
+
+  @override
+  String get pointsCostLabel => 'Biaya Poin';
+
+  @override
+  String get discountValueLabel => 'Nilai Diskon';
+
+  @override
+  String get stockLimitLabel => 'Batas Stok (opsional)';
+
+  @override
+  String get auditActionFilter => 'Filter aksi';
+
+  @override
+  String get auditEntityFilter => 'Filter entitas';
+
+  @override
+  String get auditEmpty => 'Tidak ada log audit ditemukan.';
 }

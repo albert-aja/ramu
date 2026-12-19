@@ -62,6 +62,14 @@ public class InventoryController {
         return ApiResponse.ok(inventoryService.createRecipeItem(req));
     }
 
+    @DeleteMapping("/api/v1/admin/menu/recipes/{id}")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
+    @Operation(summary = "Delete recipe/BOM item")
+    public ApiResponse<Void> deleteRecipe(@PathVariable UUID id) {
+        inventoryService.deleteRecipeItem(id);
+        return ApiResponse.ok();
+    }
+
     @GetMapping("/api/v1/admin/outlets/{outletId}/inventory")
     @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
     @Operation(summary = "Get per-outlet stock levels with low-stock indicator")
@@ -106,6 +114,13 @@ public class InventoryController {
         return ApiResponse.ok(inventoryService.createSupplier(req));
     }
 
+    @GetMapping("/api/v1/admin/purchase-orders")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
+    @Operation(summary = "List purchase orders (optional outlet filter)")
+    public ApiResponse<List<PurchaseOrder>> listPos(@RequestParam(required = false) UUID outletId) {
+        return ApiResponse.ok(inventoryService.listPurchaseOrders(outletId));
+    }
+
     @PostMapping("/api/v1/admin/purchase-orders")
     @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
     public ApiResponse<PurchaseOrder> createPo(@Valid @RequestBody PurchaseOrderRequest req) {
@@ -117,6 +132,13 @@ public class InventoryController {
     public ApiResponse<PurchaseOrder> receivePo(@PathVariable UUID id) {
         UUID staffId = SecurityUtils.currentPrincipal().staffId();
         return ApiResponse.ok(inventoryService.receivePurchaseOrder(id, staffId, "IDR"));
+    }
+
+    @GetMapping("/api/v1/admin/stock-transfers")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
+    @Operation(summary = "List inter-outlet stock transfers (optional outlet filter)")
+    public ApiResponse<List<StockTransfer>> listTransfers(@RequestParam(required = false) UUID outletId) {
+        return ApiResponse.ok(inventoryService.listStockTransfers(outletId));
     }
 
     @PostMapping("/api/v1/admin/stock-transfers")

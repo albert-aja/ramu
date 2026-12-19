@@ -1416,6 +1416,582 @@ abstract class RamuLocalizations {
   /// In en, this message translates to:
   /// **'Sign in to book a table and track your reservations.'**
   String get signInForReservationsPrompt;
+
+  /// No description provided for @adminLoginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with an Owner or Manager account to access the back-office.'**
+  String get adminLoginSubtitle;
+
+  /// No description provided for @adminOnlyWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Back-office requires an Owner or Manager account.'**
+  String get adminOnlyWarning;
+
+  /// No description provided for @allOutlets.
+  ///
+  /// In en, this message translates to:
+  /// **'All Outlets'**
+  String get allOutlets;
+
+  /// No description provided for @adminNavFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get adminNavFinance;
+
+  /// No description provided for @adminNavInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get adminNavInventory;
+
+  /// No description provided for @adminNavMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu & 86'**
+  String get adminNavMenu;
+
+  /// No description provided for @adminNavHr.
+  ///
+  /// In en, this message translates to:
+  /// **'HR & Shifts'**
+  String get adminNavHr;
+
+  /// No description provided for @adminNavPromos.
+  ///
+  /// In en, this message translates to:
+  /// **'Promos'**
+  String get adminNavPromos;
+
+  /// No description provided for @adminNavAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit Logs'**
+  String get adminNavAudit;
+
+  /// No description provided for @totalIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Income'**
+  String get totalIncome;
+
+  /// No description provided for @totalExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Expense'**
+  String get totalExpense;
+
+  /// No description provided for @netProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Profit'**
+  String get netProfit;
+
+  /// No description provided for @pnlBreakdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Breakdown'**
+  String get pnlBreakdownTitle;
+
+  /// No description provided for @pnlEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No ledger entries in this date range.'**
+  String get pnlEmpty;
+
+  /// No description provided for @ledgerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance Ledger'**
+  String get ledgerTitle;
+
+  /// No description provided for @addLedgerEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Entry'**
+  String get addLedgerEntry;
+
+  /// No description provided for @entryTypeIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get entryTypeIncome;
+
+  /// No description provided for @entryTypeExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get entryTypeExpense;
+
+  /// No description provided for @categoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get categoryLabel;
+
+  /// No description provided for @descriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get descriptionLabel;
+
+  /// No description provided for @entryRecordedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger entry recorded.'**
+  String get entryRecordedToast;
+
+  /// No description provided for @fromDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get fromDateLabel;
+
+  /// No description provided for @toDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get toDateLabel;
+
+  /// No description provided for @invTabStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get invTabStock;
+
+  /// No description provided for @invTabRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes'**
+  String get invTabRecipes;
+
+  /// No description provided for @invTabPos.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Orders'**
+  String get invTabPos;
+
+  /// No description provided for @invTabTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers'**
+  String get invTabTransfers;
+
+  /// No description provided for @lowStockBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock'**
+  String get lowStockBadge;
+
+  /// No description provided for @inStockBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get inStockBadge;
+
+  /// No description provided for @adjustStockAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust'**
+  String get adjustStockAction;
+
+  /// No description provided for @adjustStockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual Stock Adjustment'**
+  String get adjustStockTitle;
+
+  /// No description provided for @qtyDeltaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty Delta (+/-)'**
+  String get qtyDeltaLabel;
+
+  /// No description provided for @stockAdjustedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock adjusted for {name}.'**
+  String stockAdjustedToast(String name);
+
+  /// No description provided for @addInventoryItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Item'**
+  String get addInventoryItem;
+
+  /// No description provided for @skuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SKU'**
+  String get skuLabel;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameLabel;
+
+  /// No description provided for @itemTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get itemTypeLabel;
+
+  /// No description provided for @unitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get unitLabel;
+
+  /// No description provided for @reorderPointLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder Point'**
+  String get reorderPointLabel;
+
+  /// No description provided for @unitCostLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit Cost'**
+  String get unitCostLabel;
+
+  /// No description provided for @itemCreatedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {name}.'**
+  String itemCreatedToast(String name);
+
+  /// No description provided for @selectMenuItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu Item'**
+  String get selectMenuItem;
+
+  /// No description provided for @addRecipeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Ingredient'**
+  String get addRecipeAction;
+
+  /// No description provided for @qtyRequiredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty Required'**
+  String get qtyRequiredLabel;
+
+  /// No description provided for @recipesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No recipe ingredients linked yet.'**
+  String get recipesEmpty;
+
+  /// No description provided for @deleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteAction;
+
+  /// No description provided for @addSupplierAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Supplier'**
+  String get addSupplierAction;
+
+  /// No description provided for @supplierLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get supplierLabel;
+
+  /// No description provided for @contactNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Name'**
+  String get contactNameLabel;
+
+  /// No description provided for @createPoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create PO'**
+  String get createPoAction;
+
+  /// No description provided for @qtyOrderedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty Ordered'**
+  String get qtyOrderedLabel;
+
+  /// No description provided for @receiveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive'**
+  String get receiveAction;
+
+  /// No description provided for @poEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase orders yet.'**
+  String get poEmpty;
+
+  /// No description provided for @poReceivedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'PO {number} received.'**
+  String poReceivedToast(String number);
+
+  /// No description provided for @createTransferAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Transfer'**
+  String get createTransferAction;
+
+  /// No description provided for @fromOutletLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'From Outlet'**
+  String get fromOutletLabel;
+
+  /// No description provided for @toOutletLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'To Outlet'**
+  String get toOutletLabel;
+
+  /// No description provided for @shipAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Ship'**
+  String get shipAction;
+
+  /// No description provided for @transfersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No stock transfers yet.'**
+  String get transfersEmpty;
+
+  /// No description provided for @sameOutletError.
+  ///
+  /// In en, this message translates to:
+  /// **'Source and destination outlets must differ.'**
+  String get sameOutletError;
+
+  /// No description provided for @needTwoOutletsError.
+  ///
+  /// In en, this message translates to:
+  /// **'At least two outlets are required for transfers.'**
+  String get needTwoOutletsError;
+
+  /// No description provided for @availableToggleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get availableToggleLabel;
+
+  /// No description provided for @priceOverrideLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price Override'**
+  String get priceOverrideLabel;
+
+  /// No description provided for @clearOverrideAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Override'**
+  String get clearOverrideAction;
+
+  /// No description provided for @addMenuItemAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Menu Item'**
+  String get addMenuItemAction;
+
+  /// No description provided for @basePriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Base Price'**
+  String get basePriceLabel;
+
+  /// No description provided for @overrideUpdatedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability / price updated.'**
+  String get overrideUpdatedToast;
+
+  /// No description provided for @hrTabStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get hrTabStaff;
+
+  /// No description provided for @hrTabShifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Shifts'**
+  String get hrTabShifts;
+
+  /// No description provided for @addStaffAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Staff'**
+  String get addStaffAction;
+
+  /// No description provided for @roleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get roleLabel;
+
+  /// No description provided for @payTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay Type'**
+  String get payTypeLabel;
+
+  /// No description provided for @payRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay Rate'**
+  String get payRateLabel;
+
+  /// No description provided for @optionalPinLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Override PIN (optional, 4-12 digits)'**
+  String get optionalPinLabel;
+
+  /// No description provided for @pinConfiguredBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN Set'**
+  String get pinConfiguredBadge;
+
+  /// No description provided for @scheduleShiftAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule Shift'**
+  String get scheduleShiftAction;
+
+  /// No description provided for @selectStaffLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff Member'**
+  String get selectStaffLabel;
+
+  /// No description provided for @clockInAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock In'**
+  String get clockInAction;
+
+  /// No description provided for @clockOutAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock Out'**
+  String get clockOutAction;
+
+  /// No description provided for @shiftsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No shifts scheduled.'**
+  String get shiftsEmpty;
+
+  /// No description provided for @staffEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff found.'**
+  String get staffEmpty;
+
+  /// No description provided for @promosTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Promos'**
+  String get promosTab;
+
+  /// No description provided for @rewardsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards'**
+  String get rewardsTab;
+
+  /// No description provided for @addPromoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Promo'**
+  String get addPromoAction;
+
+  /// No description provided for @promoTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get promoTitleLabel;
+
+  /// No description provided for @promoBodyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get promoBodyLabel;
+
+  /// No description provided for @globalPromoToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Global (all outlets)'**
+  String get globalPromoToggle;
+
+  /// No description provided for @addRewardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Reward'**
+  String get addRewardAction;
+
+  /// No description provided for @codeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get codeLabel;
+
+  /// No description provided for @rewardTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward Type'**
+  String get rewardTypeLabel;
+
+  /// No description provided for @pointsCostLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Points Cost'**
+  String get pointsCostLabel;
+
+  /// No description provided for @discountValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount Value'**
+  String get discountValueLabel;
+
+  /// No description provided for @stockLimitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Limit (optional)'**
+  String get stockLimitLabel;
+
+  /// No description provided for @auditActionFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Action filter'**
+  String get auditActionFilter;
+
+  /// No description provided for @auditEntityFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Entity filter'**
+  String get auditEntityFilter;
+
+  /// No description provided for @auditEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No audit logs found.'**
+  String get auditEmpty;
 }
 
 class _RamuLocalizationsDelegate

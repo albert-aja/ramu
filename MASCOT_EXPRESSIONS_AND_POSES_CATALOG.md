@@ -81,3 +81,31 @@ Catalog of recommended mascot expressions and poses aligned with implemented Ram
 | Book a table form | Ramu Host Mascot | Welcoming polite bow | Holding table reservation card & tiny vase | Sets warm hospitality mood |
 | Reservation requested success | Ramu Host Mascot | Beaming nod | Placing "RESERVED" wooden block on table | Confirms booking request |
 | No reservations yet | Ramu Host Mascot | Calm inviting smile | Pulling out cozy cafe chair | Invites booking next visit |
+
+---
+
+## Phase 4 — Management Back-Office Console
+
+### 1. Auth & Finance P&L (`AdminLoginScreen`, `AdminFinanceView`)
+| UI State / Moment | Mascot | Expression | Pose / Prop | Notes |
+|---|---|---|---|---|
+| Management login | Ramu Owner Mascot | Confident warm smile | Wearing neat glasses, holding ledger tablet | Signals HQ executive tone |
+| Positive net profit | Ramu Finance Mascot | Proud celebratory grin | Holding upward green line chart clipboard | Reinforces healthy margin |
+| Negative net profit / loss | Ramu Finance Mascot | Calm analytical focus | Examining calculator tape carefully | Objective, non-alarming |
+| Empty ledger date range | Ramu Finance Mascot | Curious relaxed smile | Flipping blank calendar page | Encourages adjusting date filter |
+
+### 2. Inventory, Recipes & Supply Chain (`AdminInventoryView`)
+| UI State / Moment | Mascot | Expression | Pose / Prop | Notes |
+|---|---|---|---|---|
+| Low / negative stock warning | Ramu Inventory Mascot | Alert wide-eyed look | Holding nearly empty bean scoop beside warning tag | Drives timely restock PO |
+| PO received successfully | Ramu Inventory Mascot | Happy relieved smile | Checking off delivered coffee sack with pen | Marks stock replenishment |
+| Inter-outlet transfer in transit | Ramu Delivery Mascot | Determined cheerful grin | Carrying sealed crate between two cafe pin markers | Shows branch-to-branch stock move |
+| Recipes empty | Ramu Barista Mascot | Helpful curious smile | Holding blank recipe index card & measuring spoon | Invites linking BOM ingredients |
+
+### 3. Menu 86, HR, Promos & Audit (`AdminMenuView`, `AdminHrView`, `AdminPromosRewardsView`, `AdminAuditView`)
+| UI State / Moment | Mascot | Expression | Pose / Prop | Notes |
+|---|---|---|---|---|
+| Menu item toggled 86 | Ramu Manager Mascot | Polite nod | Flipping mini chalkboard sign to "86" | Confirms outlet availability update |
+| Shift clocked in | Ramu Barista Mascot | Bright energetic wave | Punching retro time-clock card | Marks shift start |
+| Empty shifts / audit logs | Ramu Manager Mascot | Calm tidy smile | Resting clipboard on neat desk | Clean empty state |
+| Audit log inspection | Ramu Auditor Mascot | Sharp attentive focus | Holding magnifying glass over immutable scroll | Reinforces governance & PIN accountability |

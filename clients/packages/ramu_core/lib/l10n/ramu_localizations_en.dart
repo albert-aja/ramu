@@ -735,4 +735,301 @@ class RamuLocalizationsEn extends RamuLocalizations {
   @override
   String get signInForReservationsPrompt =>
       'Sign in to book a table and track your reservations.';
+
+  @override
+  String get adminLoginSubtitle =>
+      'Sign in with an Owner or Manager account to access the back-office.';
+
+  @override
+  String get adminOnlyWarning =>
+      'Back-office requires an Owner or Manager account.';
+
+  @override
+  String get allOutlets => 'All Outlets';
+
+  @override
+  String get adminNavFinance => 'Finance';
+
+  @override
+  String get adminNavInventory => 'Inventory';
+
+  @override
+  String get adminNavMenu => 'Menu & 86';
+
+  @override
+  String get adminNavHr => 'HR & Shifts';
+
+  @override
+  String get adminNavPromos => 'Promos';
+
+  @override
+  String get adminNavAudit => 'Audit Logs';
+
+  @override
+  String get totalIncome => 'Total Income';
+
+  @override
+  String get totalExpense => 'Total Expense';
+
+  @override
+  String get netProfit => 'Net Profit';
+
+  @override
+  String get pnlBreakdownTitle => 'Category Breakdown';
+
+  @override
+  String get pnlEmpty => 'No ledger entries in this date range.';
+
+  @override
+  String get ledgerTitle => 'Finance Ledger';
+
+  @override
+  String get addLedgerEntry => 'Add Entry';
+
+  @override
+  String get entryTypeIncome => 'Income';
+
+  @override
+  String get entryTypeExpense => 'Expense';
+
+  @override
+  String get categoryLabel => 'Category';
+
+  @override
+  String get descriptionLabel => 'Description';
+
+  @override
+  String get entryRecordedToast => 'Ledger entry recorded.';
+
+  @override
+  String get fromDateLabel => 'From';
+
+  @override
+  String get toDateLabel => 'To';
+
+  @override
+  String get invTabStock => 'Stock';
+
+  @override
+  String get invTabRecipes => 'Recipes';
+
+  @override
+  String get invTabPos => 'Purchase Orders';
+
+  @override
+  String get invTabTransfers => 'Transfers';
+
+  @override
+  String get lowStockBadge => 'Low Stock';
+
+  @override
+  String get inStockBadge => 'OK';
+
+  @override
+  String get adjustStockAction => 'Adjust';
+
+  @override
+  String get adjustStockTitle => 'Manual Stock Adjustment';
+
+  @override
+  String get qtyDeltaLabel => 'Qty Delta (+/-)';
+
+  @override
+  String stockAdjustedToast(String name) {
+    return 'Stock adjusted for $name.';
+  }
+
+  @override
+  String get addInventoryItem => 'Add Item';
+
+  @override
+  String get skuLabel => 'SKU';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String get itemTypeLabel => 'Type';
+
+  @override
+  String get unitLabel => 'Unit';
+
+  @override
+  String get reorderPointLabel => 'Reorder Point';
+
+  @override
+  String get unitCostLabel => 'Unit Cost';
+
+  @override
+  String itemCreatedToast(String name) {
+    return 'Created $name.';
+  }
+
+  @override
+  String get selectMenuItem => 'Menu Item';
+
+  @override
+  String get addRecipeAction => 'Add Ingredient';
+
+  @override
+  String get qtyRequiredLabel => 'Qty Required';
+
+  @override
+  String get recipesEmpty => 'No recipe ingredients linked yet.';
+
+  @override
+  String get deleteAction => 'Delete';
+
+  @override
+  String get addSupplierAction => 'Add Supplier';
+
+  @override
+  String get supplierLabel => 'Supplier';
+
+  @override
+  String get contactNameLabel => 'Contact Name';
+
+  @override
+  String get createPoAction => 'Create PO';
+
+  @override
+  String get qtyOrderedLabel => 'Qty Ordered';
+
+  @override
+  String get receiveAction => 'Receive';
+
+  @override
+  String get poEmpty => 'No purchase orders yet.';
+
+  @override
+  String poReceivedToast(String number) {
+    return 'PO $number received.';
+  }
+
+  @override
+  String get createTransferAction => 'Create Transfer';
+
+  @override
+  String get fromOutletLabel => 'From Outlet';
+
+  @override
+  String get toOutletLabel => 'To Outlet';
+
+  @override
+  String get shipAction => 'Ship';
+
+  @override
+  String get transfersEmpty => 'No stock transfers yet.';
+
+  @override
+  String get sameOutletError => 'Source and destination outlets must differ.';
+
+  @override
+  String get needTwoOutletsError =>
+      'At least two outlets are required for transfers.';
+
+  @override
+  String get availableToggleLabel => 'Available';
+
+  @override
+  String get priceOverrideLabel => 'Price Override';
+
+  @override
+  String get clearOverrideAction => 'Clear Override';
+
+  @override
+  String get addMenuItemAction => 'Add Menu Item';
+
+  @override
+  String get basePriceLabel => 'Base Price';
+
+  @override
+  String get overrideUpdatedToast => 'Availability / price updated.';
+
+  @override
+  String get hrTabStaff => 'Staff';
+
+  @override
+  String get hrTabShifts => 'Shifts';
+
+  @override
+  String get addStaffAction => 'Add Staff';
+
+  @override
+  String get roleLabel => 'Role';
+
+  @override
+  String get payTypeLabel => 'Pay Type';
+
+  @override
+  String get payRateLabel => 'Pay Rate';
+
+  @override
+  String get optionalPinLabel => 'Override PIN (optional, 4-12 digits)';
+
+  @override
+  String get pinConfiguredBadge => 'PIN Set';
+
+  @override
+  String get scheduleShiftAction => 'Schedule Shift';
+
+  @override
+  String get selectStaffLabel => 'Staff Member';
+
+  @override
+  String get clockInAction => 'Clock In';
+
+  @override
+  String get clockOutAction => 'Clock Out';
+
+  @override
+  String get shiftsEmpty => 'No shifts scheduled.';
+
+  @override
+  String get staffEmpty => 'No staff found.';
+
+  @override
+  String get promosTab => 'Promos';
+
+  @override
+  String get rewardsTab => 'Rewards';
+
+  @override
+  String get addPromoAction => 'Add Promo';
+
+  @override
+  String get promoTitleLabel => 'Title';
+
+  @override
+  String get promoBodyLabel => 'Body';
+
+  @override
+  String get globalPromoToggle => 'Global (all outlets)';
+
+  @override
+  String get addRewardAction => 'Add Reward';
+
+  @override
+  String get codeLabel => 'Code';
+
+  @override
+  String get rewardTypeLabel => 'Reward Type';
+
+  @override
+  String get pointsCostLabel => 'Points Cost';
+
+  @override
+  String get discountValueLabel => 'Discount Value';
+
+  @override
+  String get stockLimitLabel => 'Stock Limit (optional)';
+
+  @override
+  String get auditActionFilter => 'Action filter';
+
+  @override
+  String get auditEntityFilter => 'Entity filter';
+
+  @override
+  String get auditEmpty => 'No audit logs found.';
 }
