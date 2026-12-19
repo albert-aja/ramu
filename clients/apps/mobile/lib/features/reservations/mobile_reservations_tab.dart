@@ -98,7 +98,10 @@ class MobileReservationsTab extends ConsumerWidget {
                 Center(child: Text(l10n.errorGeneric(e.toString()))),
             data: (reservations) {
               if (reservations.isEmpty) {
-                return Center(child: Text(l10n.noReservationsYet));
+                return RamuMascotEmptyState(
+                  pose: RamuMascotPose.hostReserved,
+                  message: l10n.noReservationsYet,
+                );
               }
               return ListView.builder(
                 padding: const EdgeInsets.all(12),

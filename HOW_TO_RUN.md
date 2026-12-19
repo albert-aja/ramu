@@ -187,7 +187,7 @@ cd clients/apps/admin
 flutter run -d chrome --dart-define=RAMU_API_BASE_URL=http://localhost:8080/api/v1
 ```
 
-> **Note**: In `ramu_core`, the `--dart-define=SUPABASE_ANON_KEY` value is passed to `Supabase.initialize(url: ..., publishableKey: ...)` to match `supabase_flutter 2.18+`.
+> **Note**: In `ramu_core`, the `--dart-define=SUPABASE_ANON_KEY` value is passed to `Supabase.initialize(url: ..., publishableKey: ...)` to match `supabase_flutter 2.18+`. Passing `--dart-define=SUPABASE_URL=...` also enables cached public Supabase Storage thumbnails (`menu-images`, `promo-banners`, `merch-images`) across the Customer Mobile App; when omitted or offline, static icon fallbacks render automatically.
 
 ### Table QR & Pickup Status Board (Phase 5)
 

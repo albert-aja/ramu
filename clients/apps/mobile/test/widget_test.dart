@@ -126,6 +126,7 @@ class _FakeMobileApiClient extends RamuApiClient {
                 basePrice: 42000,
                 effectivePrice: 42000,
                 isAvailable: true,
+                imageStoragePath: 'menu-images/iced-oat-latte.jpg',
                 modifiers: <ModifierOptionDto>[],
               ),
               MenuItemDto(
@@ -163,6 +164,7 @@ class _FakeMobileApiClient extends RamuApiClient {
           outletId: null,
           title: 'Ramu Roastery Launch',
           body: 'Global launch promo.',
+          imageStoragePath: 'promo-banners/launch.jpg',
           startsAt: DateTime.utc(2026, 12, 1),
           endsAt: DateTime.utc(2027, 1, 1),
           isActive: true,
@@ -187,6 +189,18 @@ class _FakeMobileApiClient extends RamuApiClient {
           pointsCost: 25,
           discountType: 'fixed',
           discountValue: 10000,
+          validDays: 30,
+          isActive: true,
+        ),
+        RewardDto(
+          id: 'rw-2',
+          code: 'RAMU_TOTE',
+          name: 'Ramu Canvas Tote',
+          rewardType: 'merch',
+          pointsCost: 150,
+          imageStoragePath: 'merch-images/tote.jpg',
+          stockLimit: 20,
+          stockRemaining: 10,
           validDays: 30,
           isActive: true,
         ),
@@ -344,6 +358,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.text('Matcha Cake'), findsOneWidget);
+    expect(find.byType(RamuMascot), findsWidgets);
+
     // Tapping 86 item does not open cart bar
     await tester.tap(find.text('Matcha Cake'));
     await tester.pumpAndSettle();
@@ -373,6 +390,7 @@ void main() {
     expect(api.lastOrder!.channel, OrderChannel.mobileApp);
     expect(api.lastOrder!.couponCode, 'RMU-SAVE10');
     expect(find.text('Order Placed — JKT-SCBD-001'), findsOneWidget);
+    expect(find.byType(RamuMascot), findsWidgets);
   });
 
   testWidgets('customer redeems reward from Rewards tab', (tester) async {
@@ -393,7 +411,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('100 pts'), findsOneWidget);
-    await tester.tap(find.text('Redeem'));
+    expect(find.byType(RamuMascot), findsWidgets);
+    await tester.tap(find.text('Redeem').first);
     await tester.pumpAndSettle();
 
     expect(find.text('Redeem Reward'), findsOneWidget);
@@ -459,6 +478,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Table T01 • Ramu SCBD Flagship'), findsOneWidget);
+    expect(find.byType(RamuMascot), findsWidgets);
 
     await tester.tap(find.text('Iced Oat Latte'));
     await tester.pumpAndSettle();
@@ -506,6 +526,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Table T01 • Ramu SCBD Flagship'), findsOneWidget);
+    expect(find.byType(RamuMascot), findsWidgets);
 
     await tester.tap(find.text('Iced Oat Latte'));
     await tester.pumpAndSettle();
@@ -567,5 +588,85 @@ void main() {
 
     expect(api.resolveTableQrCalls, 2);
     expect(find.text('Table T01 • Ramu SCBD Flagship'), findsOneWidget);
+  });
+
+  testWidgets('renders public Supabase Storage URLs across Menu, Promos, Rewards',
+      (tester) async {
+    final api = _FakeMobileApiClient();
+    final requestedUrls = <String>[];
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ramuApiClientProvider.overrideWithValue(api),
+          ramuEnvProvider.overrideWithValue(
+            const RamuEnv(
+              apiBaseUrl: 'http://test/api/v1',
+              supabaseUrl: 'https://demo.supabase.co',
+              supabaseAnonKey: 'anon-key',
+            ),
+          ),
+          ramuNetworkImageBuilderProvider.overrideWithValue(
+            (context, imageUrl, fit, placeholder, errorWidget) {
+              requestedUrls.add(imageUrl);
+              return ColoredBox(
+                color: Colors.amber.shade100,
+                child: const Icon(Icons.image_outlined),
+              );
+            },
+          ),
+        ],
+        child: const RamuMobileApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      requestedUrls,
+      contains(
+        'https://demo.supabase.co/storage/v1/object/public/menu-images/iced-oat-latte.jpg',
+      ),
+    );
+
+    await tester.tap(find.text('Promos'));
+    await tester.pumpAndSettle();
+    expect(
+      requestedUrls,
+      contains(
+        'https://demo.supabase.co/storage/v1/object/public/promo-banners/launch.jpg',
+      ),
+    );
+
+    await tester.tap(find.text('Rewards'));
+    await tester.pumpAndSettle();
+    expect(
+      requestedUrls,
+      contains(
+        'https://demo.supabase.co/storage/v1/object/public/merch-images/tote.jpg',
+      ),
+    );
+  });
+
+  testWidgets('shows graceful icon fallbacks when Supabase URL is unconfigured',
+      (tester) async {
+    final api = _FakeMobileApiClient();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [ramuApiClientProvider.overrideWithValue(api)],
+        child: const RamuMobileApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.local_cafe_outlined), findsWidgets);
+
+    await tester.tap(find.text('Promos'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.campaign_outlined), findsWidgets);
+
+    await tester.tap(find.text('Rewards'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.shopping_bag_outlined), findsOneWidget);
   });
 }

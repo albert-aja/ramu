@@ -75,6 +75,14 @@ class _PosLoginScreenState extends ConsumerState<PosLoginScreen> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    const Center(
+                      child: RamuMascot(
+                        pose: RamuMascotPose.ensembleCrew,
+                        size: 88,
+                        borderRadius: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                     Text(
                       l10n.loginTitle,
                       style: Theme.of(context).textTheme.headlineSmall,

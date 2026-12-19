@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ramu_core/ramu_core.dart';
 
@@ -428,5 +431,41 @@ void main() {
     });
     expect(board.preparing.single.displayCode, 'JKT-SCBD-010');
     expect(board.ready.single.orderStatus, OrderStatus.ready);
+  });
+
+  test('every RamuMascotPose points to an existing bundled JPG asset', () {
+    for (final pose in RamuMascotPose.values) {
+      expect(pose.assetPath, startsWith('assets/mascots/'));
+      expect(pose.assetPath, endsWith('.jpg'));
+      expect(
+        File(pose.assetPath).existsSync(),
+        isTrue,
+        reason: 'Missing mascot asset for $pose: ${pose.assetPath}',
+      );
+    }
+  });
+
+  testWidgets('RamuMascot and RamuMascotEmptyState load ramu_core asset',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: RamuMascotEmptyState(
+            pose: RamuMascotPose.baristaWelcome,
+            message: 'Empty state message',
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byType(RamuMascot), findsOneWidget);
+    expect(find.text('Empty state message'), findsOneWidget);
+
+    final image = tester.widget<Image>(find.byType(Image));
+    expect(image.image, isA<AssetImage>());
+    final asset = image.image as AssetImage;
+    expect(asset.package, 'ramu_core');
+    expect(asset.assetName, RamuMascotPose.baristaWelcome.assetPath);
   });
 }

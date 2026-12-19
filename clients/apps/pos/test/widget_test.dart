@@ -311,6 +311,7 @@ void main() {
 
     expect(find.text('Iced Oat Latte'), findsOneWidget);
     expect(find.text('86 / Sold Out'), findsOneWidget);
+    expect(find.byType(RamuMascot), findsWidgets);
 
     // Tap 86'd item -> cart stays empty
     await tester.tap(find.text('Matcha Cake'));
@@ -345,6 +346,7 @@ void main() {
     expect(find.text('Payment Captured — JKT-SCBD-001'), findsOneWidget);
     expect(find.text('Points earned: 4'), findsOneWidget);
     expect(find.text('Low-Stock Alerts'), findsOneWidget);
+    expect(find.byType(RamuMascot), findsWidgets);
   });
 
   testWidgets('barista lands directly on KDS, filters station, advances status',
@@ -402,11 +404,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Pickup Board'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Pickup Board'));
     await tester.pumpAndSettle();
 
     expect(find.text('Order Pickup Status'), findsOneWidget);
     expect(find.text('JKT-SCBD-010'), findsOneWidget);
     expect(find.text('JKT-SCBD-008'), findsOneWidget);
+    expect(find.byType(RamuMascot), findsWidgets);
   });
 }

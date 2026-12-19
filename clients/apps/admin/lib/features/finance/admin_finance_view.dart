@@ -146,6 +146,7 @@ class AdminFinanceView extends ConsumerWidget {
                         color: pnl.netProfit >= 0
                             ? Colors.blue.shade800
                             : Colors.red.shade800,
+                        mascotPose: RamuMascotPose.managerFinance,
                       ),
                     ],
                   ),
@@ -203,7 +204,11 @@ class AdminFinanceView extends ConsumerWidget {
                   Center(child: Text(l10n.errorGeneric(e.toString()))),
               data: (entries) {
                 if (entries.isEmpty) {
-                  return Center(child: Text(l10n.pnlEmpty));
+                  return RamuMascotEmptyState(
+                    pose: RamuMascotPose.managerFinance,
+                    message: l10n.pnlEmpty,
+                    mascotSize: 92,
+                  );
                 }
                 return ListView.builder(
                   itemCount: entries.length,
@@ -249,33 +254,48 @@ class _KpiCard extends StatelessWidget {
     required this.label,
     required this.value,
     required this.color,
+    this.mascotPose,
   });
 
   final String label;
   final String value;
   final Color color;
+  final RamuMascotPose? mascotPose;
 
   @override
   Widget build(BuildContext context) {
+    final textBlock = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: Theme.of(context).textTheme.labelMedium),
+        const SizedBox(height: 6),
+        Text(
+          value,
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: color,
+              ),
+        ),
+      ],
+    );
     return SizedBox(
-      width: 240,
+      width: mascotPose != null ? 280 : 240,
       child: Card(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(label, style: Theme.of(context).textTheme.labelMedium),
-              const SizedBox(height: 6),
-              Text(
-                value,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: color,
+          child: mascotPose != null
+              ? Row(
+                  children: [
+                    Expanded(child: textBlock),
+                    const SizedBox(width: 8),
+                    RamuMascot(
+                      pose: mascotPose!,
+                      size: 48,
+                      borderRadius: 10,
                     ),
-              ),
-            ],
-          ),
+                  ],
+                )
+              : textBlock,
         ),
       ),
     );

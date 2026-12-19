@@ -81,7 +81,11 @@ class _AdminAuditViewState extends ConsumerState<AdminAuditView> {
                   Center(child: Text(l10n.errorGeneric(e.toString()))),
               data: (logs) {
                 if (logs.isEmpty) {
-                  return Center(child: Text(l10n.auditEmpty));
+                  return RamuMascotEmptyState(
+                    pose: RamuMascotPose.auditorScroll,
+                    message: l10n.auditEmpty,
+                    mascotSize: 92,
+                  );
                 }
                 return ListView.builder(
                   itemCount: logs.length,

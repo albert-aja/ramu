@@ -361,6 +361,7 @@ void main() {
 
     expect(find.text('Ramu Back-Office'), findsWidgets);
     expect(find.text('Sign In'), findsOneWidget);
+    expect(find.byType(RamuMascot), findsOneWidget);
 
     await tester.tap(find.text('EN'));
     await tester.pumpAndSettle();
@@ -390,6 +391,7 @@ void main() {
     expect(find.text('Total Income'), findsOneWidget);
     expect(find.text('Total Expense'), findsOneWidget);
     expect(find.text('Net Profit'), findsOneWidget);
+    expect(find.byType(RamuMascot), findsWidgets);
 
     await tester.tap(find.text('Add Entry'));
     await tester.pumpAndSettle();
@@ -428,6 +430,7 @@ void main() {
     await tester.tap(find.text('Inventory'));
     await tester.pumpAndSettle();
     expect(find.text('Low Stock'), findsOneWidget);
+    expect(find.byType(RamuMascot), findsWidgets);
 
     await tester.tap(find.text('Adjust'));
     await tester.pumpAndSettle();

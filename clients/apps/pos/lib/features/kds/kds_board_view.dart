@@ -172,7 +172,11 @@ class _KdsBoardViewState extends ConsumerState<KdsBoardView> {
             error: (e, _) => Center(child: Text(l10n.errorGeneric(e.toString()))),
             data: (tickets) {
               if (tickets.isEmpty) {
-                return Center(child: Text(l10n.kdsQueueEmpty));
+                return RamuMascotEmptyState(
+                  pose: RamuMascotPose.kdsIdleCaughtUp,
+                  message: l10n.kdsQueueEmpty,
+                  mascotSize: 112,
+                );
               }
               return GridView.builder(
                 padding: const EdgeInsets.all(12),
@@ -196,6 +200,14 @@ class _KdsBoardViewState extends ConsumerState<KdsBoardView> {
                         children: [
                           Row(
                             children: [
+                              if (ticket.orderStatus == OrderStatus.ready) ...[
+                                const RamuMascot(
+                                  pose: RamuMascotPose.kdsReady,
+                                  size: 34,
+                                  borderRadius: 8,
+                                ),
+                                const SizedBox(width: 8),
+                              ],
                               Expanded(
                                 child: Text(
                                   ticket.displayCode,

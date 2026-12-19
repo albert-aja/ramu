@@ -32,7 +32,10 @@ class MobilePromosTab extends ConsumerWidget {
       ),
       data: (promos) {
         if (promos.isEmpty) {
-          return Center(child: Text(l10n.promosEmpty));
+          return RamuMascotEmptyState(
+            pose: RamuMascotPose.promoMegaphone,
+            message: l10n.promosEmpty,
+          );
         }
         return RefreshIndicator(
           onRefresh: () async {
@@ -46,43 +49,64 @@ class MobilePromosTab extends ConsumerWidget {
               final promo = promos[idx];
               return Card(
                 margin: const EdgeInsets.only(bottom: 12),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Wrap(
-                        spacing: 8,
-                        crossAxisAlignment: WrapCrossAlignment.center,
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (promo.imageStoragePath != null &&
+                        promo.imageStoragePath!.trim().isNotEmpty)
+                      RamuStorageImage(
+                        storagePath: promo.imageStoragePath,
+                        defaultBucket: RamuStorageBuckets.promoBanners,
+                        width: double.infinity,
+                        height: 120,
+                        borderRadius: BorderRadius.zero,
+                        fallbackIcon: Icons.campaign_outlined,
+                        fallbackIconSize: 36,
+                        semanticLabel: promo.title,
+                      ),
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Chip(
-                            visualDensity: VisualDensity.compact,
-                            label: Text(
-                              promo.isGlobal
-                                  ? l10n.promoGlobalBadge
-                                  : l10n.promoOutletBadge,
-                            ),
-                          ),
-                          if (promo.endsAt != null)
-                            Text(
-                              l10n.promoValidUntil(
-                                formatShortDate(promo.endsAt!),
+                          Wrap(
+                            spacing: 8,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Chip(
+                                visualDensity: VisualDensity.compact,
+                                label: Text(
+                                  promo.isGlobal
+                                      ? l10n.promoGlobalBadge
+                                      : l10n.promoOutletBadge,
+                                ),
                               ),
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
+                              if (promo.endsAt != null)
+                                Text(
+                                  l10n.promoValidUntil(
+                                    formatShortDate(promo.endsAt!),
+                                  ),
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            promo.title,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(promo.body),
                         ],
                       ),
-                      const SizedBox(height: 8),
-                      Text(
-                        promo.title,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(promo.body),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               );
             },

@@ -143,6 +143,14 @@ class _TableQrDialogState extends ConsumerState<TableQrDialog> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (!_scannerOpen) ...[
+                const Center(
+                  child: RamuMascot(
+                    pose: RamuMascotPose.hostTableQr,
+                    size: 80,
+                    borderRadius: 14,
+                  ),
+                ),
+                const SizedBox(height: 10),
                 FilledButton.tonalIcon(
                   onPressed: canScan && !_loading ? _openCamera : null,
                   icon: const Icon(Icons.qr_code_scanner),
@@ -311,10 +319,10 @@ class _LiveMobileQrScannerState extends State<_LiveMobileQrScanner> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
-                        Icons.videocam_off_outlined,
-                        color: Colors.white70,
-                        size: 32,
+                      const RamuMascot(
+                        pose: RamuMascotPose.qrCameraFallback,
+                        size: 64,
+                        borderRadius: 12,
                       ),
                       const SizedBox(height: 8),
                       Text(

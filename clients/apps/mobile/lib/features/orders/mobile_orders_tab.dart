@@ -169,7 +169,10 @@ class _MobileOrdersTabState extends ConsumerState<MobileOrdersTab> {
                 Center(child: Text(l10n.errorGeneric(e.toString()))),
             data: (orders) {
               if (orders.isEmpty) {
-                return Center(child: Text(l10n.myOrdersEmpty));
+                return RamuMascotEmptyState(
+                  pose: RamuMascotPose.baristaWelcome,
+                  message: l10n.myOrdersEmpty,
+                );
               }
               return RefreshIndicator(
                 onRefresh: () async {

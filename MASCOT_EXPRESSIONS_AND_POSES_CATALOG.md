@@ -4,6 +4,66 @@ Catalog of recommended mascot expressions and poses aligned with implemented Ram
 
 ---
 
+## Ramu Cat Mascot Cast (Colors & Patterns)
+
+Visual style matches `assets/mascot.jpeg` (espresso-brown `#352319` monoline outlines, chubby craft-cafe proportions, flat muted warm colors on `#F6F3EB` cream canvas).
+
+| Cat Variant | Slug | Coat Color & Pattern | Apron Color | Primary Roles |
+|---|---|---|---|---|
+| **Calico** | `calico` | Cream-white fur with soft caramel-orange & espresso-brown patches | Muted sage green | Barista, KDS, Welcome, Guest greeting |
+| **Orange Ginger Tabby** | `ginger_tabby` | Honey-ginger / terracotta with darker tabby stripes (`M` forehead, ringed tail) & cream muzzle/belly | Espresso brown | Cashier, Host, Table QR, Checkout |
+| **Tuxedo Black-and-White** | `tuxedo` | Charcoal-espresso black fur with crisp cream chest bib, muzzle & paws; round espresso-rimmed glasses | Warm latte beige | Manager, Owner, Finance, Auditor |
+| **Siamese Cream-Point** | `siamese` | Oat-cream body with toasted chocolate-brown ears, face mask, paws & tail tip | Terracotta / rust | Kitchen chef, Prep, 86 / Sold Out, Host |
+| **Blue-Gray Tabby** | `gray_tabby` | Slate-gray / warm silver fur with darker gray tabby stripes & cream chest | Warm kraft tan | Inventory, Transfer/Delivery, Offline/Sync |
+| **Tortoiseshell** | `tortie` | Marbled cinnamon, golden-caramel & cocoa-brown patches with small cream chin | Muted olive sage | Rewards, Loyalty, Promos |
+
+## Generated Mascot Assets (`assets/mascots/` & `clients/packages/ramu_core/assets/mascots/`)
+
+10 of 24 planned assets generated in 1:1 square JPEG (all locale-neutral except universal `86` chalk sign and QR pattern). On retry, `11_tuxedo_manager_pin_lock.jpg` succeeded before `10_siamese_kitchen_preparing` hit `HTTP 429 RESOURCE_EXHAUSTED: You have exhausted your capacity on this model. Your quota will reset after 4h46m16s.`
+
+| File | Cat Variant | UI Moment | Size |
+|---|---|---|---|
+| `01_calico_barista_welcome.jpg` | Calico | Staff/Customer welcome & barista greeting | 572 KB |
+| `02_ginger_tabby_cashier_success.jpg` | Orange Ginger Tabby | Payment captured success & receipt stars | 639 KB |
+| `03_tuxedo_manager_finance.jpg` | Tuxedo (glasses) | Finance P&L positive net profit chart | 494 KB |
+| `04_siamese_kitchen_soldout.jpg` | Siamese Cream-Point | Menu item `86` / Sold Out empty tray | 503 KB |
+| `05_gray_tabby_inventory_alert.jpg` | Blue-Gray Tabby | Low-stock beans jar & inventory clipboard alert | 570 KB |
+| `06_tortie_rewards_celebrate.jpg` | Tortoiseshell | Reward redeemed celebration & voucher stars | 535 KB |
+| `07_ensemble_cat_crew_banner.jpg` | All 6 Cats | Group hero crew banner behind wooden pour-over bar | 597 KB |
+| `08_calico_barista_kds_ready.jpg` | Calico | KDS / Pickup Board order ready service bell | 566 KB |
+| `09_ginger_tabby_host_table_qr.jpg` | Orange Ginger Tabby | Table QR dine-in host with wooden A-frame QR tent | 523 KB |
+| `11_tuxedo_manager_pin_lock.jpg` | Tuxedo (glasses) | Manager override PIN padlock & clipboard | 532 KB |
+
+Remaining queued poses (`10`, `12`–`24`) currently alias to the closest existing bundled asset inside `RamuMascotPose` (`ramu_core`) and await image-generation quota reset.
+
+## Flutter UI Integration Map
+
+Shared widgets exported by `ramu_core` (`lib/src/widgets/ramu_mascot.dart`): `RamuMascotPose`, `RamuMascot`, `RamuMascotEmptyState` (loaded via `package: 'ramu_core'`, cream `#F6F3EB` backdrop, graceful `Icons.pets` fallback).
+
+| App | Screen / Widget | Pose(s) | Placement |
+|---|---|---|---|
+| `apps/mobile` | `MobileMenuTab` | `hostTableQr`, `kitchenSoldOut`, `baristaWelcome` | Active Table QR banner, `86` sold-out thumbnail, empty menu |
+| `apps/mobile` | `TableQrDialog` | `hostTableQr`, `qrCameraFallback` | Dialog header, camera permission/unavailable fallback |
+| `apps/mobile` | `MobileCartCheckoutSheet` | `cartEmpty`, `baristaWelcome` | Empty cart state, `Order Placed` confirmation dialog |
+| `apps/mobile` | `MobilePromosTab` | `promoMegaphone` | Empty promos state |
+| `apps/mobile` | `MobileRewardsTab` | `rewardsCelebrate`, `rewardsKeepBrewing` | Loyalty balance hero card, empty rewards/coupons/history |
+| `apps/mobile` | `MobileOrdersTab` | `baristaWelcome` | Empty orders state |
+| `apps/mobile` | `MobileReservationsTab` | `hostReserved` | Empty reservations state |
+| `apps/mobile` | `CustomerAuthSheet` | `baristaWelcome` | Sign-in/Sign-up sheet header |
+| `apps/pos` | `PosLoginScreen` | `ensembleCrew` | All-6-cats hero emblem above sign-in form |
+| `apps/pos` | `PosRegisterView` | `baristaWelcome`, `cartEmpty`, `kitchenSoldOut` | Empty menu, empty cart, `86` sold-out card badge |
+| `apps/pos` | `SplitPaymentDialog` | `cashierSuccess`, `inventoryAlert` | Payment captured dialog, low-stock alert header |
+| `apps/pos` | `ManagerPinDialog` | `managerPinLock` | High-trust PIN override header |
+| `apps/pos` | `KdsBoardView` | `kdsIdleCaughtUp`, `kdsReady` | Empty queue state, `ready` ticket header badge |
+| `apps/pos` | `PickupBoardScreen` | `kitchenPreparing`, `kdsReady`, `kdsIdleCaughtUp` | Column header emblems, empty column states |
+| `apps/admin` | `AdminLoginScreen` | `managerFinance` | Back-office login header |
+| `apps/admin` | `AdminFinanceView` | `managerFinance` | `Net Profit` KPI card, empty ledger state |
+| `apps/admin` | `AdminInventoryView` | `inventoryAlert`, `baristaWelcome`, `inventoryPoReceived`, `deliveryTransfer` | Low-stock row leading, empty recipes/POs/transfers |
+| `apps/admin` | `AdminMenuView` | `kitchenSoldOut` | Unavailable `86` item leading |
+| `apps/admin` | `AdminAuditView` | `auditorScroll` | Empty audit log state |
+
+---
+
 ## Phase 2 — Auth, Role Routing, POS Register, Cash Drawer, Waste & KDS
 
 ### 1. Auth & Role Routing (`PosLoginScreen`, `PosShellScreen`)
@@ -121,3 +181,4 @@ Catalog of recommended mascot expressions and poses aligned with implemented Ram
 | Pickup board `Preparing` empty | Ramu Barista Mascot | Relaxed content grin | Polishing steam wand beside quiet bar | Clean idle kiosk state |
 | Pickup board `Ready for Pickup` | Ramu Barista Mascot | Big celebratory smile | Ringing counter bell while holding steaming cup | Easy-to-spot high-contrast cue from across the cafe |
 | Camera QR scanner permission denied / fallback | Ramu Customer Mascot | Helpful apologetic smile | Pointing gently from a covered camera lens to a table tent number | Guides guests to enter the table token manually without friction |
+| Menu / Promo / Merch image fallback placeholder | Ramu Brand Mascot | Minimal warm line-art smile | Silhouette holding a steaming cup / tote bag / megaphone depending on bucket | Keeps cards cohesive and polished while loading or when offline/unconfigured |

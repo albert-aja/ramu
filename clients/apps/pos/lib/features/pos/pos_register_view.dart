@@ -176,7 +176,10 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
         ),
         Expanded(
           child: items.isEmpty
-              ? Center(child: Text(l10n.menuEmpty))
+              ? RamuMascotEmptyState(
+                  pose: RamuMascotPose.baristaWelcome,
+                  message: l10n.menuEmpty,
+                )
               : GridView.builder(
                   padding: const EdgeInsets.all(12),
                   gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
@@ -268,7 +271,11 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
             const SizedBox(height: 8),
             Expanded(
               child: cart.lines.isEmpty
-                  ? Center(child: Text(l10n.cartEmpty))
+                  ? RamuMascotEmptyState(
+                      pose: RamuMascotPose.cartEmpty,
+                      message: l10n.cartEmpty,
+                      mascotSize: 84,
+                    )
                   : ListView.separated(
                       itemCount: cart.lines.length,
                       separatorBuilder: (_, __) => const Divider(height: 8),
@@ -501,40 +508,55 @@ class _MenuItemCard extends StatelessWidget {
                   color: disabled ? theme.disabledColor : null,
                 ),
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  if (item.hasPriceOverride)
-                    Text(
-                      CurrencyFormatter.formatMoney(
-                        item.basePrice,
-                        currencyCode,
-                      ),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        decoration: TextDecoration.lineThrough,
-                      ),
-                    ),
-                  Text(
-                    CurrencyFormatter.formatMoney(
-                      item.effectivePrice,
-                      currencyCode,
-                    ),
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: disabled ? theme.disabledColor : null,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (item.hasPriceOverride)
+                          Text(
+                            CurrencyFormatter.formatMoney(
+                              item.basePrice,
+                              currencyCode,
+                            ),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              decoration: TextDecoration.lineThrough,
+                            ),
+                          ),
+                        Text(
+                          CurrencyFormatter.formatMoney(
+                            item.effectivePrice,
+                            currencyCode,
+                          ),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: disabled ? theme.disabledColor : null,
+                          ),
+                        ),
+                        if (disabled)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Text(
+                              l10n.soldOut86,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: theme.colorScheme.error,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                  if (disabled)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: Text(
-                        l10n.soldOut86,
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: theme.colorScheme.error,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                  if (disabled) ...[
+                    const SizedBox(width: 8),
+                    const RamuMascot(
+                      pose: RamuMascotPose.kitchenSoldOut,
+                      size: 44,
+                      borderRadius: 8,
                     ),
+                  ],
                 ],
               ),
             ],

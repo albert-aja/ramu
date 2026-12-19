@@ -65,7 +65,10 @@ class _MobileRewardsTabState extends ConsumerState<MobileRewardsTab> {
   Widget _buildCatalog(List<RewardDto> rewards, int? balance) {
     final l10n = RamuLocalizations.of(context);
     if (rewards.isEmpty) {
-      return Center(child: Text(l10n.rewardsEmpty));
+      return RamuMascotEmptyState(
+        pose: RamuMascotPose.rewardsKeepBrewing,
+        message: l10n.rewardsEmpty,
+      );
     }
     return ListView.builder(
       padding: const EdgeInsets.all(12),
@@ -75,12 +78,28 @@ class _MobileRewardsTabState extends ConsumerState<MobileRewardsTab> {
         final canAfford = balance != null && balance >= reward.pointsCost;
         final canRedeem =
             balance != null && canAfford && !reward.isOutOfStock;
+        final fallbackIcon = switch (reward.rewardType) {
+          'merch' => Icons.shopping_bag_outlined,
+          'free_item' => Icons.local_cafe_outlined,
+          _ => Icons.confirmation_number_outlined,
+        };
         return Card(
           margin: const EdgeInsets.only(bottom: 10),
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
+                RamuStorageImage(
+                  storagePath: reward.imageStoragePath,
+                  defaultBucket: RamuStorageBuckets.merchImages,
+                  width: 56,
+                  height: 56,
+                  borderRadius: BorderRadius.circular(10),
+                  fallbackIcon: fallbackIcon,
+                  dimmed: reward.isOutOfStock,
+                  semanticLabel: reward.name,
+                ),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,7 +156,10 @@ class _MobileRewardsTabState extends ConsumerState<MobileRewardsTab> {
   Widget _buildCoupons(List<CustomerCouponDto> coupons) {
     final l10n = RamuLocalizations.of(context);
     if (coupons.isEmpty) {
-      return Center(child: Text(l10n.noCouponsYet));
+      return RamuMascotEmptyState(
+        pose: RamuMascotPose.rewardsCelebrate,
+        message: l10n.noCouponsYet,
+      );
     }
     return ListView.builder(
       padding: const EdgeInsets.all(12),
@@ -179,7 +201,10 @@ class _MobileRewardsTabState extends ConsumerState<MobileRewardsTab> {
   Widget _buildHistory(List<LoyaltyLedgerEntryDto> entries) {
     final l10n = RamuLocalizations.of(context);
     if (entries.isEmpty) {
-      return Center(child: Text(l10n.noPointsHistoryYet));
+      return RamuMascotEmptyState(
+        pose: RamuMascotPose.rewardsKeepBrewing,
+        message: l10n.noPointsHistoryYet,
+      );
     }
     return ListView.builder(
       padding: const EdgeInsets.all(12),
@@ -277,7 +302,11 @@ class _MobileRewardsTabState extends ConsumerState<MobileRewardsTab> {
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
-                  const Icon(Icons.stars_rounded, size: 32),
+                  const RamuMascot(
+                    pose: RamuMascotPose.rewardsCelebrate,
+                    size: 52,
+                    borderRadius: 12,
+                  ),
                   const SizedBox(width: 12),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

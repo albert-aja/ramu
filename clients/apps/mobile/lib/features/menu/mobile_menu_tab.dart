@@ -124,7 +124,11 @@ class _MobileMenuTabState extends ConsumerState<MobileMenuTab> {
           Material(
             color: Theme.of(context).colorScheme.secondaryContainer,
             child: ListTile(
-              leading: const Icon(Icons.qr_code_2),
+              leading: const RamuMascot(
+                pose: RamuMascotPose.hostTableQr,
+                size: 44,
+                borderRadius: 10,
+              ),
               title: Text(
                 l10n.tableQrActiveBanner(
                   tableQr.table.tableCode,
@@ -219,7 +223,10 @@ class _MobileMenuTabState extends ConsumerState<MobileMenuTab> {
                   ),
                   Expanded(
                     child: items.isEmpty
-                        ? Center(child: Text(l10n.menuEmpty))
+                        ? RamuMascotEmptyState(
+                            pose: RamuMascotPose.baristaWelcome,
+                            message: l10n.menuEmpty,
+                          )
                         : ListView.builder(
                             padding: const EdgeInsets.fromLTRB(12, 8, 12, 80),
                             itemCount: items.length,
@@ -236,6 +243,25 @@ class _MobileMenuTabState extends ConsumerState<MobileMenuTab> {
                                 child: ListTile(
                                   enabled: !disabled,
                                   onTap: disabled ? null : () => _onTapItem(item),
+                                  leading: disabled
+                                      ? const RamuMascot(
+                                          pose: RamuMascotPose.kitchenSoldOut,
+                                          size: 56,
+                                          borderRadius: 10,
+                                        )
+                                      : RamuStorageImage(
+                                          storagePath: item.imageStoragePath,
+                                          defaultBucket:
+                                              RamuStorageBuckets.menuImages,
+                                          width: 56,
+                                          height: 56,
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          fallbackIcon:
+                                              Icons.local_cafe_outlined,
+                                          dimmed: disabled,
+                                          semanticLabel: item.name,
+                                        ),
                                   title: Text(item.name),
                                   subtitle: Column(
                                     crossAxisAlignment:

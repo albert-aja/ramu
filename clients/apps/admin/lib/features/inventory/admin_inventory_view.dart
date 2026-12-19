@@ -641,6 +641,13 @@ class _AdminInventoryViewState extends ConsumerState<AdminInventoryView> {
                 return Card(
                   margin: const EdgeInsets.only(bottom: 8),
                   child: ListTile(
+                    leading: s.lowStock
+                        ? const RamuMascot(
+                            pose: RamuMascotPose.inventoryAlert,
+                            size: 44,
+                            borderRadius: 10,
+                          )
+                        : null,
                     title: Text('${s.name} (${s.sku})'),
                     subtitle: Text(
                       '${s.qtyOnHand} ${s.unit} • ${l10n.reorderPointLabel}: ${s.reorderPoint} ${s.unit}',
@@ -736,7 +743,11 @@ class _AdminInventoryViewState extends ConsumerState<AdminInventoryView> {
                     Center(child: Text(l10n.errorGeneric(e.toString()))),
                 data: (recipes) {
                   if (recipes.isEmpty) {
-                    return Center(child: Text(l10n.recipesEmpty));
+                    return RamuMascotEmptyState(
+                      pose: RamuMascotPose.baristaWelcome,
+                      message: l10n.recipesEmpty,
+                      mascotSize: 92,
+                    );
                   }
                   return ListView.builder(
                     itemCount: recipes.length,
@@ -806,7 +817,11 @@ class _AdminInventoryViewState extends ConsumerState<AdminInventoryView> {
                 Center(child: Text(l10n.errorGeneric(e.toString()))),
             data: (pos) {
               if (pos.isEmpty) {
-                return Center(child: Text(l10n.poEmpty));
+                return RamuMascotEmptyState(
+                  pose: RamuMascotPose.inventoryPoReceived,
+                  message: l10n.poEmpty,
+                  mascotSize: 92,
+                );
               }
               return ListView.builder(
                 itemCount: pos.length,
@@ -879,7 +894,11 @@ class _AdminInventoryViewState extends ConsumerState<AdminInventoryView> {
                 Center(child: Text(l10n.errorGeneric(e.toString()))),
             data: (transfers) {
               if (transfers.isEmpty) {
-                return Center(child: Text(l10n.transfersEmpty));
+                return RamuMascotEmptyState(
+                  pose: RamuMascotPose.deliveryTransfer,
+                  message: l10n.transfersEmpty,
+                  mascotSize: 92,
+                );
               }
               return ListView.builder(
                 itemCount: transfers.length,

@@ -58,18 +58,40 @@ class _MobileModifierSheetState extends State<MobileModifierSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              widget.item.name,
-              style: Theme.of(context).textTheme.titleLarge,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                RamuStorageImage(
+                  storagePath: widget.item.imageStoragePath,
+                  defaultBucket: RamuStorageBuckets.menuImages,
+                  width: 64,
+                  height: 64,
+                  borderRadius: BorderRadius.circular(10),
+                  fallbackIcon: Icons.local_cafe_outlined,
+                  semanticLabel: widget.item.name,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.item.name,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      if (widget.item.description != null &&
+                          widget.item.description!.isNotEmpty) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          widget.item.description!,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
             ),
-            if (widget.item.description != null &&
-                widget.item.description!.isNotEmpty) ...[
-              const SizedBox(height: 4),
-              Text(
-                widget.item.description!,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ],
             const SizedBox(height: 8),
             Text(
               l10n.modifiersTitle,

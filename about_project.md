@@ -147,17 +147,58 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
    - Added EN/ID localization keys (`tableQrOpenCameraAction`, `tableQrCloseCameraAction`, `tableQrCameraHint`, `tableQrCameraPermissionDenied`, `tableQrCameraUnavailable`, `tableQrToggleTorch`, `tableQrSwitchCamera`, `tableQrScanAgain`) in `ramu_core`.
    - Covered by unit tests (`test/table_qr_parser_test.dart`) and widget tests (`test/widget_test.dart`: valid URL scan -> anonymous dine-in order, invalid scan duplicate-loop guard + `Scan Again` retry).
 
+2. **Multi-Cat Mascot Asset Pack (`assets/mascots/`)**
+   - Generated **10** cohesive 1:1 square JPEG mascot illustrations styled directly after `assets/mascot.jpeg` (espresso-brown `#352319` monoline outlines, chubby craft-cafe proportions, soft muted flat colors on warm cream `#F6F3EB` canvas, locale-neutral for EN/ID apps).
+   - Introduced a cast of **6 distinct cat coat colors & patterns**:
+     - **Calico** (sage-green apron — barista, KDS, welcome)
+     - **Orange Ginger Tabby** (espresso-brown apron — cashier, Table QR host)
+     - **Tuxedo Black-and-White** with round glasses (latte-beige apron — manager, finance, PIN lock)
+     - **Siamese Cream-Point** (terracotta apron — kitchen chef, `86` sold out)
+     - **Blue-Gray Tabby** (kraft-tan apron — inventory alert)
+     - **Tortoiseshell** (olive-sage apron — rewards & loyalty celebration)
+   - Saved assets under `assets/mascots/` (and mirrored into `clients/packages/ramu_core/assets/mascots/`):
+     - `01_calico_barista_welcome.jpg` (welcome greeting beside steaming cup & floating coffee leaf)
+     - `02_ginger_tabby_cashier_success.jpg` (payment success thumbs-up, receipt ribbon & golden stars)
+     - `03_tuxedo_manager_finance.jpg` (upward green P&L line chart clipboard)
+     - `04_siamese_kitchen_soldout.jpg` (sheepish empty pastry tray beside `86` chalkboard)
+     - `05_gray_tabby_inventory_alert.jpg` (alert inventory clipboard beside nearly empty beans jar)
+     - `06_tortie_rewards_celebrate.jpg` (celebratory coffee-bean voucher ticket & golden sparkles)
+     - `07_ensemble_cat_crew_banner.jpg` (all 6 cats together behind wooden pour-over bar counter)
+     - `08_calico_barista_kds_ready.jpg` (tapping brass service bell beside steaming latte tray)
+     - `09_ginger_tabby_host_table_qr.jpg` (waving beside wooden A-frame table tent with QR code)
+     - `11_tuxedo_manager_pin_lock.jpg` (serious trustworthy manager cat holding brass padlock & clipboard)
+   - Remaining queued poses (`10`, `12`–`24`) paused after `gemini-nano-banana-3` returned `HTTP 429 RESOURCE_EXHAUSTED` (quota reset ~4h46m).
+   - Updated [MASCOT_EXPRESSIONS_AND_POSES_CATALOG.md](MASCOT_EXPRESSIONS_AND_POSES_CATALOG.md) with the 6-cat cast table, generated asset inventory, and Flutter UI integration map.
+
+3. **Customer Menu, Promo & Merch Storage Images (`ramu_core` + `apps/mobile`)**
+   - Added `cached_network_image: ^3.4.1` to `clients/packages/ramu_core/pubspec.yaml`.
+   - Created `storage_url.dart` (`RamuStorageBuckets` and `resolveSupabasePublicImageUrl`) resolving `menu-images`, `promo-banners`, and `merch-images` public Supabase Storage paths while preserving explicit cross-bucket prefixes (e.g., `merch-images/house-blend-250.jpg` inside Menu), URL-encoding object segments, passing through absolute `http`/`https` URLs, and returning `null` when blank or unconfigured.
+   - Created reusable `RamuStorageImage` widget (`ramu_storage_image.dart`) backed by `CachedNetworkImage` with static icon placeholders (no infinite spinners), dimmed mode for 86/out-of-stock cards, `Semantics` labels, error/offline fallback icons, and injectable `ramuNetworkImageBuilderProvider` for widget tests.
+   - Integrated `RamuStorageImage` into `MobileMenuTab` (56x56 thumbnails, dimmed when 86), `MobileModifierSheet` (64x64 header thumbnail), `MobilePromosTab` (120px full-width banner when `imageStoragePath` is present), and `MobileRewardsTab` (56x56 thumbnails with type-specific fallback icons for `merch`, `free_item`, and `discount_coupon`).
+   - Covered by unit tests (`ramu_core/test/storage_url_test.dart`) and widget tests (`apps/mobile/test/widget_test.dart`: public Storage URL resolution across Menu/Promos/Rewards + graceful unconfigured icon fallbacks).
+
+4. **Mascot App Integration (`ramu_core`, `apps/mobile`, `apps/pos`, `apps/admin`)**
+   - Bundled all generated mascot JPEGs inside `clients/packages/ramu_core/assets/mascots/` and declared `assets/mascots/` in `ramu_core/pubspec.yaml`.
+   - Added `lib/src/widgets/ramu_mascot.dart` (exported via `ramu_core.dart`) containing:
+     - `RamuMascotPose` enum covering all 24 catalog moments (`01`–`09` and `11` map to unique artwork; pending poses `10`, `12`–`24` alias cleanly to the closest existing asset so every enum value resolves on disk).
+     - `RamuMascot` framed square widget (`package: 'ramu_core'`, cream `#F6F3EB` backdrop, subtle outline border, optional `semanticLabel`, `Icons.pets` fallback).
+     - `RamuMascotEmptyState` scroll-safe centered empty state combining `RamuMascot` with localized copy and optional subtitle/action.
+   - Wired across **Customer Mobile** (`MobileMenuTab` active Table QR banner + `86` thumbnail merged cleanly with `RamuStorageImage` + empty menu, `TableQrDialog` header + camera fallback, `MobileCartCheckoutSheet` empty cart + `Order Placed`, `MobilePromosTab` empty, `MobileRewardsTab` balance hero + empty states, `MobileOrdersTab` empty, `MobileReservationsTab` empty, `CustomerAuthSheet` header).
+   - Wired across **POS / KDS / Pickup Board** (`PosLoginScreen` 6-cat ensemble hero, `PosRegisterView` empty menu/cart + `86` card badge, `SplitPaymentDialog` payment success + low-stock alerts header, `ManagerPinDialog` padlock manager header, `KdsBoardView` empty queue + `ready` ticket badge, `PickupBoardScreen` column headers + empty states).
+   - Wired across **Management Back-Office** (`AdminLoginScreen` header, `AdminFinanceView` `Net Profit` KPI card + empty ledger, `AdminInventoryView` low-stock rows + empty recipes/POs/transfers, `AdminMenuView` `86` item leading, `AdminAuditView` empty logs).
+   - Verified with zero analyzer issues and passing tests across all 4 packages/apps (`ramu_core` 20/20 incl. asset-existence & widget tests, `mobile` 13/13, `pos` 4/4, `admin` 4/4 — **41/41** total).
+
 ---
 
 ## Todo List (Next Phases)
 
-- [ ] **Customer Menu/Promo Storage Images**: Render public Supabase Storage thumbnails from `menu-images`, `promo-banners`, and `merch-images` buckets via `CachedNetworkImage` with graceful placeholder fallbacks.
 - [ ] **Pickup Board Realtime Subscription**: Upgrade `PickupBoardScreen` to use Supabase Realtime broadcast / `order_status_events` push when a safe anonymous kiosk channel is enabled.
 - [ ] **POS Receipt Printing & Hold/Park UX**: Add thermal ESC/POS / browser print preview receipt layout and quick order-note templates for peak cafe rush hours.
 - [ ] **POS Shift Clock-In/Out Quick Bar**: Surface active `staff_shifts` clock-in/out action directly inside the POS shell header using existing `/api/v1/pos/shifts/{id}/clock-in|out` endpoints.
 - [ ] **KDS Audio Chime & Ticket Age Urgency Colors**: Add configurable chime on new `order_status_events` insert and amber/red card borders past SLA prep thresholds (e.g. >5m bar, >10m kitchen).
 - [ ] **CSV / PDF Export in Back-Office**: Add P&L summary and audit log CSV export for accounting and compliance reviews.
-- [ ] **Mascot Asset Integration**: Produce SVG/Lottie mascot assets matching [MASCOT_EXPRESSIONS_AND_POSES_CATALOG.md](MASCOT_EXPRESSIONS_AND_POSES_CATALOG.md) for empty states, payment success, 86 cards, and KDS idle screens.
+- [ ] **Remaining Mascot Poses (`10`, `12`–`24`)**: Generate the remaining 14 queued cat mascot illustrations in [MASCOT_EXPRESSIONS_AND_POSES_CATALOG.md](MASCOT_EXPRESSIONS_AND_POSES_CATALOG.md) once `gemini-nano-banana-3` quota resets, copy into `clients/packages/ramu_core/assets/mascots/`, and swap their aliases in `RamuMascotPose` to the unique files.
+- [ ] **Mascot Transparent PNG/WebP Optimization**: Convert `assets/mascots/*.jpg` to transparent-background compressed WebP/SVG assets so mascots blend cleanly on dark-mode surfaces, tinted cards, and smaller mobile bundles.
 - [ ] **Supabase Storage Upload Endpoint**: Add signed upload URL / multipart upload service for `menu-images`, `promo-banners`, and `merch-images` in the backend back-office API.
 - [ ] **Performance & Observability**: Add Micrometer/Prometheus metrics, structured JSON logging with request correlation IDs, and DB query latency checks for peak-hour POS/KDS traffic.
 - [ ] **Security Hardening**: Add rate limiting on `/api/v1/auth/verify-manager-pin` and lockout backoff after repeated invalid manager PIN attempts.

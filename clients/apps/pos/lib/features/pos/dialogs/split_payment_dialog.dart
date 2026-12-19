@@ -344,36 +344,58 @@ Future<void> showPaymentSuccessDialog(
     context: context,
     builder: (ctx) => AlertDialog(
       title: Text('${l10n.paymentSuccessTitle} — ${result.displayCode}'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            '${l10n.totalDueLabel}: ${CurrencyFormatter.formatMoney(result.totalPaid, currencyCode)}',
-          ),
-          const SizedBox(height: 6),
-          Text(l10n.pointsEarnedMessage(result.pointsEarned)),
-          if (result.lowStockAlerts.isNotEmpty) ...[
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Center(
+              child: RamuMascot(
+                pose: RamuMascotPose.cashierSuccess,
+                size: 88,
+                borderRadius: 14,
+              ),
+            ),
             const SizedBox(height: 12),
             Text(
-              l10n.lowStockAlertsTitle,
-              style: Theme.of(ctx)
-                  .textTheme
-                  .titleSmall
-                  ?.copyWith(color: Theme.of(ctx).colorScheme.error),
+              '${l10n.totalDueLabel}: ${CurrencyFormatter.formatMoney(result.totalPaid, currencyCode)}',
             ),
-            const SizedBox(height: 4),
-            for (final alert in result.lowStockAlerts)
-              Text(
-                l10n.lowStockItemLine(
-                  alert.name,
-                  alert.sku,
-                  alert.qtyAfter.toStringAsFixed(1),
-                  alert.reorderPoint.toStringAsFixed(1),
-                ),
+            const SizedBox(height: 6),
+            Text(l10n.pointsEarnedMessage(result.pointsEarned)),
+            if (result.lowStockAlerts.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  const RamuMascot(
+                    pose: RamuMascotPose.inventoryAlert,
+                    size: 36,
+                    borderRadius: 8,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      l10n.lowStockAlertsTitle,
+                      style: Theme.of(ctx)
+                          .textTheme
+                          .titleSmall
+                          ?.copyWith(color: Theme.of(ctx).colorScheme.error),
+                    ),
+                  ),
+                ],
               ),
+              const SizedBox(height: 4),
+              for (final alert in result.lowStockAlerts)
+                Text(
+                  l10n.lowStockItemLine(
+                    alert.name,
+                    alert.sku,
+                    alert.qtyAfter.toStringAsFixed(1),
+                    alert.reorderPoint.toStringAsFixed(1),
+                  ),
+                ),
+            ],
           ],
-        ],
+        ),
       ),
       actions: [
         FilledButton(

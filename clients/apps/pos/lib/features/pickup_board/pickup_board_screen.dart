@@ -73,10 +73,12 @@ class _PickupBoardScreenState extends ConsumerState<PickupBoardScreen> {
           children: [
             Row(
               children: [
-                Icon(
-                  isReady ? Icons.check_circle : Icons.coffee_maker,
-                  color: accentColor,
-                  size: 28,
+                RamuMascot(
+                  pose: isReady
+                      ? RamuMascotPose.kdsReady
+                      : RamuMascotPose.kitchenPreparing,
+                  size: 42,
+                  borderRadius: 10,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -94,11 +96,12 @@ class _PickupBoardScreenState extends ConsumerState<PickupBoardScreen> {
             const Divider(height: 24),
             if (tickets.isEmpty)
               Expanded(
-                child: Center(
-                  child: Text(
-                    emptyText,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+                child: RamuMascotEmptyState(
+                  pose: isReady
+                      ? RamuMascotPose.kdsReady
+                      : RamuMascotPose.kdsIdleCaughtUp,
+                  message: emptyText,
+                  mascotSize: 96,
                 ),
               )
             else

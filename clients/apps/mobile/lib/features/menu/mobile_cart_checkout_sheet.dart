@@ -231,8 +231,12 @@ class _MobileCartCheckoutSheetState
             const SizedBox(height: 12),
             if (cart.lines.isEmpty)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20),
-                child: Center(child: Text(l10n.cartEmpty)),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: RamuMascotEmptyState(
+                  pose: RamuMascotPose.cartEmpty,
+                  message: l10n.cartEmpty,
+                  mascotSize: 88,
+                ),
               )
             else
               for (var i = 0; i < cart.lines.length; i++) ...[
@@ -389,31 +393,41 @@ Future<void> showOrderPlacedDialog(
     context: context,
     builder: (ctx) => AlertDialog(
       title: Text(l10n.orderPlacedTitle(order.displayCode)),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            '${l10n.subtotalLabel}: ${CurrencyFormatter.formatMoney(order.subtotalAmount, currency)}',
-          ),
-          if (order.discountAmount > 0)
-            Text(
-              '${l10n.discountLabel}: -${CurrencyFormatter.formatMoney(order.discountAmount, currency)}',
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Center(
+              child: RamuMascot(
+                pose: RamuMascotPose.baristaWelcome,
+                size: 88,
+                borderRadius: 14,
+              ),
             ),
-          Text(
-            '${l10n.taxLabel}: ${CurrencyFormatter.formatMoney(order.taxAmount, currency)}',
-          ),
-          const Divider(),
-          Text(
-            '${l10n.totalDueLabel}: ${CurrencyFormatter.formatMoney(order.totalAmount, currency)}',
-            style: Theme.of(ctx)
-                .textTheme
-                .titleMedium
-                ?.copyWith(fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 10),
-          Text(l10n.orderPlacedNote),
-        ],
+            const SizedBox(height: 12),
+            Text(
+              '${l10n.subtotalLabel}: ${CurrencyFormatter.formatMoney(order.subtotalAmount, currency)}',
+            ),
+            if (order.discountAmount > 0)
+              Text(
+                '${l10n.discountLabel}: -${CurrencyFormatter.formatMoney(order.discountAmount, currency)}',
+              ),
+            Text(
+              '${l10n.taxLabel}: ${CurrencyFormatter.formatMoney(order.taxAmount, currency)}',
+            ),
+            const Divider(),
+            Text(
+              '${l10n.totalDueLabel}: ${CurrencyFormatter.formatMoney(order.totalAmount, currency)}',
+              style: Theme.of(ctx)
+                  .textTheme
+                  .titleMedium
+                  ?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Text(l10n.orderPlacedNote),
+          ],
+        ),
       ),
       actions: [
         FilledButton(

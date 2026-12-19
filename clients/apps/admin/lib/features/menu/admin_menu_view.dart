@@ -269,6 +269,13 @@ class AdminMenuView extends ConsumerWidget {
                       Card(
                         margin: const EdgeInsets.only(bottom: 8),
                         child: ListTile(
+                          leading: !item.isAvailable
+                              ? const RamuMascot(
+                                  pose: RamuMascotPose.kitchenSoldOut,
+                                  size: 44,
+                                  borderRadius: 10,
+                                )
+                              : null,
                           title: Text(item.name),
                           subtitle: Text(
                             '${l10n.basePriceLabel}: ${CurrencyFormatter.formatMoney(item.basePrice, outlet.currencyCode)}'

@@ -72,6 +72,14 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    const Center(
+                      child: RamuMascot(
+                        pose: RamuMascotPose.managerFinance,
+                        size: 88,
+                        borderRadius: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                     Text(
                       l10n.appTitleAdmin,
                       style: Theme.of(context).textTheme.headlineSmall,

@@ -45,34 +45,44 @@ class _ManagerPinDialogState extends State<ManagerPinDialog> {
       title: Text(l10n.managerPinTitle),
       content: SizedBox(
         width: 360,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: _pinController,
-              obscureText: true,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: l10n.managerPinLabel,
-                border: const OutlineInputBorder(),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Center(
+                child: RamuMascot(
+                  pose: RamuMascotPose.managerPinLock,
+                  size: 68,
+                  borderRadius: 12,
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _reasonController,
-              decoration: InputDecoration(
-                labelText: l10n.reasonLabel,
-                border: const OutlineInputBorder(),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _pinController,
+                obscureText: true,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: l10n.managerPinLabel,
+                  border: const OutlineInputBorder(),
+                ),
               ),
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                _error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _reasonController,
+                decoration: InputDecoration(
+                  labelText: l10n.reasonLabel,
+                  border: const OutlineInputBorder(),
+                ),
               ),
+              if (_error != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  _error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
       actions: [
