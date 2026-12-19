@@ -2088,6 +2088,54 @@ abstract class RamuLocalizations {
   /// In en, this message translates to:
   /// **'Please show your ticket number at the counter.'**
   String get pickupReadyBannerNote;
+
+  /// No description provided for @tableQrOpenCameraAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR with Camera'**
+  String get tableQrOpenCameraAction;
+
+  /// No description provided for @tableQrCloseCameraAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Camera'**
+  String get tableQrCloseCameraAction;
+
+  /// No description provided for @tableQrCameraHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point your camera at the QR code on your table stand.'**
+  String get tableQrCameraHint;
+
+  /// No description provided for @tableQrCameraPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera permission denied. Enter the table token below instead.'**
+  String get tableQrCameraPermissionDenied;
+
+  /// No description provided for @tableQrCameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera scanner is unavailable on this device. Enter the table token below instead.'**
+  String get tableQrCameraUnavailable;
+
+  /// No description provided for @tableQrToggleTorch.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle flashlight'**
+  String get tableQrToggleTorch;
+
+  /// No description provided for @tableQrSwitchCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch camera'**
+  String get tableQrSwitchCamera;
+
+  /// No description provided for @tableQrScanAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Again'**
+  String get tableQrScanAgain;
 }
 
 class _RamuLocalizationsDelegate

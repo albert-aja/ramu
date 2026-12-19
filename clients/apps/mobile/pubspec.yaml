@@ -13,6 +13,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^2.6.1
+  mobile_scanner: ^7.0.0
   ramu_core:
     path: ../../packages/ramu_core
 

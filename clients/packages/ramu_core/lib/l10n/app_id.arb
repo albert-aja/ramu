@@ -330,5 +330,13 @@
   "pickupReadyColumn": "Siap Diambil",
   "pickupEmptyPreparing": "Belum ada pesanan yang sedang disiapkan.",
   "pickupEmptyReady": "Belum ada pesanan siap diambil.",
-  "pickupReadyBannerNote": "Tunjukkan nomor tiket Anda di konter."
+  "pickupReadyBannerNote": "Tunjukkan nomor tiket Anda di konter.",
+  "tableQrOpenCameraAction": "Pindai QR dengan Kamera",
+  "tableQrCloseCameraAction": "Tutup Kamera",
+  "tableQrCameraHint": "Arahkan kamera ke kode QR di meja Anda.",
+  "tableQrCameraPermissionDenied": "Izin kamera ditolak. Masukkan token meja di bawah ini.",
+  "tableQrCameraUnavailable": "Pemindai kamera tidak tersedia di perangkat ini. Masukkan token meja di bawah ini.",
+  "tableQrToggleTorch": "Nyalakan/matikan lampu kilat",
+  "tableQrSwitchCamera": "Ganti kamera",
+  "tableQrScanAgain": "Pindai Ulang"
 }

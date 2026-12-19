@@ -191,7 +191,7 @@ flutter run -d chrome --dart-define=RAMU_API_BASE_URL=http://localhost:8080/api/
 
 ### Table QR & Pickup Status Board (Phase 5)
 
-- **Table QR Dine-In Ordering**: Fetch seeded `qrToken` values from `GET /api/v1/public/outlets/{outletId}/tables`. Tap the QR icon inside the Customer Mobile app AppBar (or launch with `--dart-define=TABLE_QR_TOKEN=<qrToken>`) to enter Table QR dine-in mode without signing in.
+- **Table QR Dine-In Ordering**: Fetch seeded `qrToken` values from `GET /api/v1/public/outlets/{outletId}/tables`. Tap the QR icon inside the Customer Mobile app AppBar to scan a table QR code with the camera (`mobile_scanner` on Android, iOS, macOS, and HTTPS/localhost Web) or enter/paste the token or QR URL manually (or launch with `--dart-define=TABLE_QR_TOKEN=<qrToken>`). Note: when generating native platform folders, declare `android.permission.CAMERA` in AndroidManifest and `NSCameraUsageDescription` in iOS/macOS `Info.plist`.
 - **Public Pickup Status Display Board**: Open the `apps/pos` app and tap **Pickup Board** directly on the login screen (no staff login needed), or launch it from inside the authenticated POS shell header.
 
 ---

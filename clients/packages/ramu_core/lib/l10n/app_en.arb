@@ -499,5 +499,13 @@
   "pickupReadyColumn": "Ready for Pickup",
   "pickupEmptyPreparing": "No orders in preparation right now.",
   "pickupEmptyReady": "No orders waiting for pickup yet.",
-  "pickupReadyBannerNote": "Please show your ticket number at the counter."
+  "pickupReadyBannerNote": "Please show your ticket number at the counter.",
+  "tableQrOpenCameraAction": "Scan QR with Camera",
+  "tableQrCloseCameraAction": "Close Camera",
+  "tableQrCameraHint": "Point your camera at the QR code on your table stand.",
+  "tableQrCameraPermissionDenied": "Camera permission denied. Enter the table token below instead.",
+  "tableQrCameraUnavailable": "Camera scanner is unavailable on this device. Enter the table token below instead.",
+  "tableQrToggleTorch": "Toggle flashlight",
+  "tableQrSwitchCamera": "Switch camera",
+  "tableQrScanAgain": "Scan Again"
 }

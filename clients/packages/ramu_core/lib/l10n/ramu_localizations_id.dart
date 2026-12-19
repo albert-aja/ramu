@@ -1088,4 +1088,30 @@ class RamuLocalizationsId extends RamuLocalizations {
 
   @override
   String get pickupReadyBannerNote => 'Tunjukkan nomor tiket Anda di konter.';
+
+  @override
+  String get tableQrOpenCameraAction => 'Pindai QR dengan Kamera';
+
+  @override
+  String get tableQrCloseCameraAction => 'Tutup Kamera';
+
+  @override
+  String get tableQrCameraHint => 'Arahkan kamera ke kode QR di meja Anda.';
+
+  @override
+  String get tableQrCameraPermissionDenied =>
+      'Izin kamera ditolak. Masukkan token meja di bawah ini.';
+
+  @override
+  String get tableQrCameraUnavailable =>
+      'Pemindai kamera tidak tersedia di perangkat ini. Masukkan token meja di bawah ini.';
+
+  @override
+  String get tableQrToggleTorch => 'Nyalakan/matikan lampu kilat';
+
+  @override
+  String get tableQrSwitchCamera => 'Ganti kamera';
+
+  @override
+  String get tableQrScanAgain => 'Pindai Ulang';
 }

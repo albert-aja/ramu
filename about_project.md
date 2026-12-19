@@ -136,12 +136,22 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
    - Responsive two-column TV/kiosk layout (`Preparing` vs `Ready for Pickup`), outlet dropdown, fulfillment filters (`All`, `Pickup`, `Dine-In`), EN/ID toggle, and 10s auto-poll with clean timer disposal.
    - Covered by new widget test in `apps/pos/test/widget_test.dart` (4/4 passing).
 
+### Phase 6 — UX & Platform Polish
+
+1. **Camera QR Scanner Integration (`apps/mobile` + `ramu_core`)**
+   - Added `mobile_scanner: ^7.0.0` (resolved `7.5.1`) to `clients/apps/mobile/pubspec.yaml` and integrated live QR camera scanning inside `TableQrDialog` alongside always-available manual token entry.
+   - Created `table_qr_parser.dart` (`extractTableQrToken`) supporting raw tokens, query-parameter URLs (`token`, `qrToken`, `qr`, `tableQr`), path URLs, and deep links (e.g. `ramu://table/...`). Also used on manual submission so pasted QR URLs resolve cleanly.
+   - Built `_LiveMobileQrScanner` using `MobileScannerController` (`DetectionSpeed.noDuplicates`, `BarcodeFormat.qrCode`), scan reticle overlay, torch toggle (hidden when unavailable), camera switch button (hidden on single-camera devices), and 2-argument `errorBuilder` handling `permissionDenied` and unsupported/unavailable hardware with clear fallback instructions.
+   - Added duplicate-failure guard (`_lastFailedToken`) so holding the camera on an invalid QR code does not spam the API; surfaces a localized `Scan Again` action to clear the guard and retry.
+   - Scoped live camera launch behind `Scan QR with Camera` (`initialCameraOpen = false`) and platform check (`Web`, `Android`, `iOS`, `macOS`) with `tableQrScannerBuilderProvider` for deterministic widget testing.
+   - Added EN/ID localization keys (`tableQrOpenCameraAction`, `tableQrCloseCameraAction`, `tableQrCameraHint`, `tableQrCameraPermissionDenied`, `tableQrCameraUnavailable`, `tableQrToggleTorch`, `tableQrSwitchCamera`, `tableQrScanAgain`) in `ramu_core`.
+   - Covered by unit tests (`test/table_qr_parser_test.dart`) and widget tests (`test/widget_test.dart`: valid URL scan -> anonymous dine-in order, invalid scan duplicate-loop guard + `Scan Again` retry).
+
 ---
 
 ## Todo List (Next Phases)
 
 - [ ] **Customer Menu/Promo Storage Images**: Render public Supabase Storage thumbnails from `menu-images`, `promo-banners`, and `merch-images` buckets via `CachedNetworkImage` with graceful placeholder fallbacks.
-- [ ] **Camera QR Scanner Integration**: Add `mobile_scanner` to `apps/mobile` `TableQrDialog` for live camera scanning alongside manual token entry.
 - [ ] **Pickup Board Realtime Subscription**: Upgrade `PickupBoardScreen` to use Supabase Realtime broadcast / `order_status_events` push when a safe anonymous kiosk channel is enabled.
 - [ ] **POS Receipt Printing & Hold/Park UX**: Add thermal ESC/POS / browser print preview receipt layout and quick order-note templates for peak cafe rush hours.
 - [ ] **POS Shift Clock-In/Out Quick Bar**: Surface active `staff_shifts` clock-in/out action directly inside the POS shell header using existing `/api/v1/pos/shifts/{id}/clock-in|out` endpoints.

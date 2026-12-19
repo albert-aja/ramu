@@ -120,3 +120,4 @@ Catalog of recommended mascot expressions and poses aligned with implemented Ram
 | Table QR active banner | Ramu Host Mascot | Attentive friendly nod | Pointing to table number plaque beside coffee cup | Confirms locked outlet & table |
 | Pickup board `Preparing` empty | Ramu Barista Mascot | Relaxed content grin | Polishing steam wand beside quiet bar | Clean idle kiosk state |
 | Pickup board `Ready for Pickup` | Ramu Barista Mascot | Big celebratory smile | Ringing counter bell while holding steaming cup | Easy-to-spot high-contrast cue from across the cafe |
+| Camera QR scanner permission denied / fallback | Ramu Customer Mascot | Helpful apologetic smile | Pointing gently from a covered camera lens to a table tent number | Guides guests to enter the table token manually without friction |

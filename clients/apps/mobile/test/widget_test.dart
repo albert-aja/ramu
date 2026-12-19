@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ramu_core/ramu_core.dart';
+import 'package:ramu_mobile/features/menu/table_qr_dialog.dart';
 import 'package:ramu_mobile/main.dart';
 
 class _FakeAuthController extends AuthController {
@@ -25,12 +26,18 @@ class _FakeMobileApiClient extends RamuApiClient {
 
   CreateOrderPayload? lastOrder;
   String? lastTableQrToken;
+  int resolveTableQrCalls = 0;
+  bool failResolveTableQr = false;
   TableQrOrderPayload? lastTableQrOrder;
   String? lastRedeemedRewardId;
   CreateReservationPayload? lastReservation;
 
   @override
   Future<TableQrContextDto> resolveTableQr(String qrToken) async {
+    resolveTableQrCalls += 1;
+    if (failResolveTableQr) {
+      throw Exception('Table QR not found');
+    }
     return TableQrContextDto(
       outlet: const OutletDto(
         id: 'out-1',
@@ -463,5 +470,102 @@ void main() {
     expect(api.lastTableQrToken, 'jkt-scbd-t01');
     expect(api.lastTableQrOrder, isNotNull);
     expect(find.text('Order Placed — JKT-SCBD-005'), findsOneWidget);
+  });
+
+  testWidgets('camera QR scanner extracts URL token and starts table order',
+      (tester) async {
+    final api = _FakeMobileApiClient();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ramuApiClientProvider.overrideWithValue(api),
+          tableQrScannerBuilderProvider.overrideWithValue(
+            (context, onCodeDetected) => Center(
+              child: FilledButton(
+                onPressed: () => onCodeDetected(
+                  'https://ramu.cafe/qr?token=jkt-scbd-t01',
+                ),
+                child: const Text('Simulate Valid QR'),
+              ),
+            ),
+          ),
+        ],
+        child: const RamuMobileApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.qr_code_scanner));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Scan QR with Camera'));
+    await tester.pumpAndSettle();
+    expect(find.text('Simulate Valid QR'), findsOneWidget);
+
+    await tester.tap(find.text('Simulate Valid QR'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Table T01 • Ramu SCBD Flagship'), findsOneWidget);
+
+    await tester.tap(find.text('Iced Oat Latte'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('View Cart'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Place Order'));
+    await tester.pumpAndSettle();
+
+    expect(api.lastTableQrToken, 'jkt-scbd-t01');
+    expect(find.text('Order Placed — JKT-SCBD-005'), findsOneWidget);
+  });
+
+  testWidgets('invalid scanned QR avoids duplicate loop and supports retry',
+      (tester) async {
+    final api = _FakeMobileApiClient()..failResolveTableQr = true;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ramuApiClientProvider.overrideWithValue(api),
+          tableQrScannerBuilderProvider.overrideWithValue(
+            (context, onCodeDetected) => Center(
+              child: FilledButton(
+                onPressed: () => onCodeDetected('bad-qr-token'),
+                child: const Text('Simulate Invalid QR'),
+              ),
+            ),
+          ),
+        ],
+        child: const RamuMobileApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.qr_code_scanner));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Scan QR with Camera'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Simulate Invalid QR'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Table QR token not found or inactive.'),
+      findsOneWidget,
+    );
+    expect(api.resolveTableQrCalls, 1);
+
+    // Duplicate scan of same failed token must be ignored.
+    await tester.tap(find.text('Simulate Invalid QR'));
+    await tester.pumpAndSettle();
+    expect(api.resolveTableQrCalls, 1);
+
+    // Tapping Scan Again clears the failed-token guard so retry succeeds.
+    api.failResolveTableQr = false;
+    await tester.tap(find.text('Scan Again'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Simulate Invalid QR'));
+    await tester.pumpAndSettle();
+
+    expect(api.resolveTableQrCalls, 2);
+    expect(find.text('Table T01 • Ramu SCBD Flagship'), findsOneWidget);
   });
 }

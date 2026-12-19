@@ -1085,4 +1085,31 @@ class RamuLocalizationsEn extends RamuLocalizations {
   @override
   String get pickupReadyBannerNote =>
       'Please show your ticket number at the counter.';
+
+  @override
+  String get tableQrOpenCameraAction => 'Scan QR with Camera';
+
+  @override
+  String get tableQrCloseCameraAction => 'Close Camera';
+
+  @override
+  String get tableQrCameraHint =>
+      'Point your camera at the QR code on your table stand.';
+
+  @override
+  String get tableQrCameraPermissionDenied =>
+      'Camera permission denied. Enter the table token below instead.';
+
+  @override
+  String get tableQrCameraUnavailable =>
+      'Camera scanner is unavailable on this device. Enter the table token below instead.';
+
+  @override
+  String get tableQrToggleTorch => 'Toggle flashlight';
+
+  @override
+  String get tableQrSwitchCamera => 'Switch camera';
+
+  @override
+  String get tableQrScanAgain => 'Scan Again';
 }
