@@ -1,0 +1,17 @@
+spring:
+  flyway:
+    enabled: true
+    clean-disabled: true
+
+ramu:
+  security:
+    jwt:
+      issuer: ""
+      jwk-set-uri: ""
+      hs256-secret: ramu-test-hs256-jwt-secret-minimum-32-bytes-long!
+
+logging:
+  level:
+    root: WARN
+    com.ramu: INFO
+    org.flywaydb: WARN

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ramu.modules.orders.mapper.OrderMapper">
+
+    <select id="selectByIdForUpdate" resultType="com.ramu.modules.orders.entity.Order">
+        SELECT *
+        FROM orders
+        WHERE id = #{id, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}
+        FOR UPDATE
+    </select>
+
+    <select id="nextTicketNumber" resultType="java.lang.Integer">
+        INSERT INTO outlet_ticket_sequences (outlet_id, business_date, last_number)
+        VALUES (
+            #{outletId, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler},
+            #{businessDate},
+            1
+        )
+        ON CONFLICT (outlet_id, business_date)
+        DO UPDATE SET last_number = outlet_ticket_sequences.last_number + 1
+        RETURNING last_number
+    </select>
+
+</mapper>

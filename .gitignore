@@ -1,0 +1,33 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Java / Maven
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+!backend/.mvn/wrapper/maven-wrapper.properties
+*.log
+
+# Flutter / Dart
+clients/**/.dart_tool/
+clients/**/.packages
+clients/**/build/
+clients/**/.flutter-plugins
+clients/**/.flutter-plugins-dependencies
+clients/**/coverage/
+clients/**/*.g.dart
+clients/**/pubspec.lock
+
+# Local DB / Docker
+pgdata/

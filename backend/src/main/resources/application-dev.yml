@@ -1,0 +1,9 @@
+ramu:
+  security:
+    jwt:
+      hs256-secret: ${SUPABASE_JWT_SECRET:ramu-dev-hs256-jwt-secret-change-me-in-production-32bytes}
+
+logging:
+  level:
+    com.ramu: DEBUG
+    org.flywaydb: INFO

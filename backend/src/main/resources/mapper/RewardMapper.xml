@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ramu.modules.loyalty.mapper.RewardMapper">
+
+    <select id="selectByIdForUpdate" resultType="com.ramu.modules.loyalty.entity.Reward">
+        SELECT *
+        FROM rewards
+        WHERE id = #{id, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}
+        FOR UPDATE
+    </select>
+
+</mapper>
