@@ -69,6 +69,15 @@ public class InventoryController {
         return ApiResponse.ok(inventoryService.getOutletStock(outletId));
     }
 
+    @GetMapping("/api/v1/pos/inventory-items")
+    @PreAuthorize("hasRole('STAFF')")
+    @Operation(summary = "List active inventory items for POS waste logging")
+    public ApiResponse<List<InventoryItem>> listActiveItemsForPos() {
+        return ApiResponse.ok(inventoryService.listItems().stream()
+                .filter(item -> Boolean.TRUE.equals(item.getIsActive()))
+                .toList());
+    }
+
     @PostMapping("/api/v1/pos/inventory/waste")
     @PreAuthorize("hasRole('STAFF')")
     @Operation(summary = "Log inventory waste and post waste expense to finance ledger")

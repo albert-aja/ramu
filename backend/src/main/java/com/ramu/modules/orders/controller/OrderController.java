@@ -69,6 +69,16 @@ public class OrderController {
         return ApiResponse.ok(orderService.modifyOrder(orderId, req));
     }
 
+    @GetMapping("/api/v1/pos/outlets/{outletId}/orders")
+    @PreAuthorize("hasRole('STAFF')")
+    @Operation(summary = "List outlet orders for POS register (optional status filter, latest 100)")
+    public ApiResponse<List<Order>> listPosOutletOrders(
+            @PathVariable UUID outletId,
+            @RequestParam(required = false) String status
+    ) {
+        return ApiResponse.ok(orderService.listOutletOrders(outletId, status));
+    }
+
     @GetMapping("/api/v1/pos/orders/{orderId}")
     @PreAuthorize("hasRole('STAFF')")
     @Operation(summary = "Get POS order detail")

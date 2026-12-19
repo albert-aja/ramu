@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ramu_core/ramu_core.dart';
+
+import 'features/auth/pos_login_screen.dart';
+import 'features/shell/pos_shell_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,67 +18,31 @@ Future<void> main() async {
   );
 }
 
-enum _PosMode { pos, kds }
-
-class RamuPosApp extends StatelessWidget {
+class RamuPosApp extends ConsumerWidget {
   const RamuPosApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final locale = ref.watch(localeProvider);
+    final auth = ref.watch(authControllerProvider);
+
     return MaterialApp(
-      title: 'Ramu POS & KDS',
+      onGenerateTitle: (context) => RamuLocalizations.of(context).appTitlePos,
+      locale: locale,
+      supportedLocales: RamuLocalizations.supportedLocales,
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        RamuLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
       theme: ThemeData(
         colorSchemeSeed: const Color(0xFF2B4C3B),
         useMaterial3: true,
       ),
-      home: const PosSmokeScreen(),
-    );
-  }
-}
-
-class PosSmokeScreen extends ConsumerStatefulWidget {
-  const PosSmokeScreen({super.key});
-
-  @override
-  ConsumerState<PosSmokeScreen> createState() => _PosSmokeScreenState();
-}
-
-class _PosSmokeScreenState extends ConsumerState<PosSmokeScreen> {
-  _PosMode _mode = _PosMode.pos;
-
-  @override
-  Widget build(BuildContext context) {
-    final healthAsync = ref.watch(apiHealthProvider);
-    return Scaffold(
-      appBar: AppBar(title: const Text('Ramu POS / KDS')),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SegmentedButton<_PosMode>(
-              segments: const [
-                ButtonSegment(value: _PosMode.pos, label: Text('POS')),
-                ButtonSegment(value: _PosMode.kds, label: Text('KDS')),
-              ],
-              selected: {_mode},
-              onSelectionChanged: (sel) => setState(() => _mode = sel.first),
-            ),
-            const SizedBox(height: 20),
-            Text('Mode: ${_mode.name.toUpperCase()}'),
-            const SizedBox(height: 12),
-            healthAsync.when(
-              data: (h) => Text('API: ${h.status} (${h.service})'),
-              loading: () => const CircularProgressIndicator(),
-              error: (e, _) => Text('Offline / unreachable: $e'),
-            ),
-            const SizedBox(height: 20),
-            FilledButton(
-              onPressed: () => ref.invalidate(apiHealthProvider),
-              child: const Text('Check API'),
-            ),
-          ],
-        ),
-      ),
+      home: auth.isAuthenticated
+          ? const PosShellScreen()
+          : const PosLoginScreen(),
     );
   }
 }

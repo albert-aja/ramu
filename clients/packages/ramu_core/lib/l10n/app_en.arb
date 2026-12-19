@@ -1,0 +1,228 @@
+{
+  "@@locale": "en",
+  "appTitleMobile": "Ramu Customer",
+  "appTitlePos": "Ramu POS / KDS",
+  "appTitleAdmin": "Ramu Back-Office",
+  "adminSkeletonSubtitle": "Management Console (Phase 1 Skeleton)",
+  "apiLabel": "API: {url}",
+  "@apiLabel": {
+    "placeholders": {
+      "url": { "type": "String" }
+    }
+  },
+  "supabaseConfigured": "Supabase: configured",
+  "supabaseNotConfigured": "Supabase: not configured (dev mode)",
+  "healthStatusUp": "Status: {status} ({service})",
+  "@healthStatusUp": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "service": { "type": "String" }
+    }
+  },
+  "apiOffline": "Offline / unreachable: {error}",
+  "@apiOffline": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "refreshHealthCheck": "Refresh Health Check",
+  "verifyConnection": "Verify Connection",
+  "langEnglish": "EN",
+  "langIndonesian": "ID",
+  "save": "Save",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "refresh": "Refresh",
+  "retry": "Retry",
+  "close": "Close",
+  "submit": "Submit",
+  "signIn": "Sign In",
+  "signOut": "Sign Out",
+  "loading": "Loading...",
+  "errorGeneric": "Something went wrong: {message}",
+  "@errorGeneric": {
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+  "loginTitle": "Sign in to Ramu",
+  "loginSubtitle": "Use your staff account to access POS, Waiter, or KDS.",
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "devQuickLoginTitle": "Dev Quick Sign-In",
+  "devQuickLoginHint": "Supabase is not configured. Tap a seeded account to mint a local dev token.",
+  "invalidCredentials": "Please enter a valid email address.",
+  "staffOnlyWarning": "POS/KDS requires a staff account.",
+  "roleOwner": "Owner",
+  "roleManager": "Manager",
+  "roleCashier": "Cashier",
+  "roleWaiter": "Waiter",
+  "roleBarista": "Barista",
+  "roleKitchen": "Kitchen",
+  "roleCustomer": "Customer",
+  "tabPos": "POS",
+  "tabOpenOrders": "Open Orders",
+  "tabKds": "KDS",
+  "selectOutlet": "Outlet",
+  "noOutletsAvailable": "No active outlets found.",
+  "allCategories": "All",
+  "soldOut86": "86 / Sold Out",
+  "dineIn": "Dine-In",
+  "pickup": "Pickup",
+  "selectTable": "Table",
+  "noTableSelected": "No table",
+  "tableOptionLabel": "Table {code} ({capacity} seats)",
+  "@tableOptionLabel": {
+    "placeholders": {
+      "code": { "type": "String" },
+      "capacity": { "type": "int" }
+    }
+  },
+  "cartTitle": "Current Order",
+  "cartEmpty": "Tap menu items to build an order.",
+  "cartItemCount": "{count} items",
+  "@cartItemCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "couponCodeLabel": "Coupon code (optional)",
+  "orderNotesLabel": "Order notes (optional)",
+  "estimatedSubtotal": "Est. Subtotal",
+  "serverPricingNote": "Final discount, tax, and total are computed by the server.",
+  "submitOrder": "Submit Order",
+  "submitAndPay": "Submit & Pay",
+  "orderCreatedToast": "Order {code} created.",
+  "@orderCreatedToast": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "addToOrder": "Add to Order",
+  "modifiersTitle": "Customize Modifiers",
+  "itemNotesLabel": "Item note (optional)",
+  "qtyLabel": "Quantity",
+  "clearCart": "Clear",
+  "menuEmpty": "No active menu items available.",
+  "openOrdersEmpty": "No orders matching this filter.",
+  "filterAll": "All",
+  "orderStatusPending": "Pending Payment",
+  "orderStatusQueued": "Queued",
+  "orderStatusPreparing": "Preparing",
+  "orderStatusReady": "Ready",
+  "orderStatusCompleted": "Completed",
+  "orderStatusCancelled": "Cancelled",
+  "payNow": "Pay Now",
+  "voidOrder": "Void",
+  "managerPinTitle": "Manager PIN Required",
+  "managerPinLabel": "Manager Override PIN",
+  "reasonLabel": "Reason",
+  "pinRequiredError": "Enter PIN and reason.",
+  "voidSuccess": "Order {code} voided.",
+  "@voidSuccess": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "paymentTitle": "Payment — {code}",
+  "@paymentTitle": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "subtotalLabel": "Subtotal",
+  "discountLabel": "Discount",
+  "taxLabel": "Tax",
+  "totalDueLabel": "Total Due",
+  "remainingDueLabel": "Remaining",
+  "addPaymentMethod": "Add Split Method",
+  "fillRemaining": "Fill Remaining",
+  "removeLeg": "Remove",
+  "paymentMethodCash": "Cash",
+  "paymentMethodCard": "Card",
+  "paymentMethodEwallet": "E-Wallet / QR",
+  "paymentMethodStoreCredit": "Store Credit",
+  "amountLabel": "Amount",
+  "externalRefLabel": "Reference (optional)",
+  "capturePayment": "Capture Payment",
+  "paymentSuccessTitle": "Payment Captured",
+  "pointsEarnedMessage": "Points earned: {points}",
+  "@pointsEarnedMessage": {
+    "placeholders": {
+      "points": { "type": "int" }
+    }
+  },
+  "lowStockAlertsTitle": "Low-Stock Alerts",
+  "lowStockItemLine": "{name} ({sku}): {qtyAfter} left (reorder at {reorder})",
+  "@lowStockItemLine": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "sku": { "type": "String" },
+      "qtyAfter": { "type": "String" },
+      "reorder": { "type": "String" }
+    }
+  },
+  "cashDrawerOpenBadge": "Drawer Open",
+  "cashDrawerClosedBadge": "Drawer Closed",
+  "openCashDrawerTitle": "Open Cash Drawer",
+  "closeCashDrawerTitle": "Close Cash Drawer",
+  "openingFloatLabel": "Opening Float",
+  "actualCashLabel": "Counted Actual Cash",
+  "expectedCashLabel": "Expected Cash",
+  "varianceLabel": "Variance",
+  "drawerNotesLabel": "Notes (optional)",
+  "openDrawerAction": "Open Drawer",
+  "closeDrawerAction": "Close & Reconcile",
+  "drawerOpenedSuccess": "Cash drawer opened.",
+  "drawerClosedSummary": "Drawer closed. Expected {expected}, Actual {actual}, Variance {variance}.",
+  "@drawerClosedSummary": {
+    "placeholders": {
+      "expected": { "type": "String" },
+      "actual": { "type": "String" },
+      "variance": { "type": "String" }
+    }
+  },
+  "invalidNumberError": "Enter a valid non-negative amount.",
+  "logWasteAction": "Waste",
+  "logWasteTitle": "Log Inventory Waste",
+  "inventoryItemLabel": "Inventory Item",
+  "wasteQtyLabel": "Quantity ({unit})",
+  "@wasteQtyLabel": {
+    "placeholders": {
+      "unit": { "type": "String" }
+    }
+  },
+  "wasteLoggedSuccess": "Waste recorded for {name}.",
+  "@wasteLoggedSuccess": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "noInventoryItems": "No active inventory items found.",
+  "kdsStationAll": "All Stations",
+  "kdsStationBar": "Bar",
+  "kdsStationKitchen": "Kitchen",
+  "kdsStationRetail": "Retail",
+  "kdsRealtimeLive": "Realtime Live",
+  "kdsPollingMode": "Auto-Poll 10s",
+  "kdsQueueEmpty": "All caught up — no active tickets.",
+  "kdsElapsedMinutes": "{minutes}m ago",
+  "@kdsElapsedMinutes": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "kdsStartPrep": "Start Prep",
+  "kdsMarkReady": "Mark Ready",
+  "kdsMarkServed": "Mark Served",
+  "kdsStatusQueued": "Queued",
+  "kdsStatusPreparing": "Preparing",
+  "kdsStatusReady": "Ready",
+  "kdsStatusServed": "Served",
+  "kdsOrderPromotedReady": "Order {code} is now READY!",
+  "@kdsOrderPromotedReady": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  }
+}

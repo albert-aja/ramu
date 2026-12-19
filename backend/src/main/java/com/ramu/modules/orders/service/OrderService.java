@@ -271,6 +271,14 @@ public class OrderService {
                 .orderByDesc(Order::getCreatedAt));
     }
 
+    public List<Order> listOutletOrders(UUID outletId, String status) {
+        return orderMapper.selectList(new LambdaQueryWrapper<Order>()
+                .eq(Order::getOutletId, outletId)
+                .eq(status != null && !status.isBlank(), Order::getStatus, status)
+                .orderByDesc(Order::getCreatedAt)
+                .last("LIMIT 100"));
+    }
+
     private PricedOrder priceLines(
             Outlet outlet,
             List<OrderLineRequest> lineRequests,

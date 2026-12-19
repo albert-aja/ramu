@@ -22,5 +22,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Ramu Customer'), findsOneWidget);
     expect(find.text('Status: UP (ramu-api)'), findsOneWidget);
+
+    await tester.tap(find.text('EN'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ramu Pelanggan'), findsOneWidget);
   });
 }

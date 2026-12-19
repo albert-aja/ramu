@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ramu_core/ramu_core.dart';
 
@@ -14,13 +15,22 @@ Future<void> main() async {
   );
 }
 
-class RamuMobileApp extends StatelessWidget {
+class RamuMobileApp extends ConsumerWidget {
   const RamuMobileApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final locale = ref.watch(localeProvider);
     return MaterialApp(
-      title: 'Ramu',
+      onGenerateTitle: (context) => RamuLocalizations.of(context).appTitleMobile,
+      locale: locale,
+      supportedLocales: RamuLocalizations.supportedLocales,
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        RamuLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
       theme: ThemeData(
         colorSchemeSeed: const Color(0xFF4A3423),
         useMaterial3: true,
@@ -35,34 +45,49 @@ class MobileSmokeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = RamuLocalizations.of(context);
     final healthAsync = ref.watch(apiHealthProvider);
     final env = ref.watch(ramuEnvProvider);
+    final locale = ref.watch(localeProvider);
+    final isId = locale.languageCode == 'id';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Ramu Customer')),
+      appBar: AppBar(
+        title: Text(l10n.appTitleMobile),
+        actions: [
+          TextButton.icon(
+            onPressed: () {
+              ref.read(localeProvider.notifier).state =
+                  isId ? const Locale('en') : const Locale('id');
+            },
+            icon: const Icon(Icons.language, size: 18),
+            label: Text(isId ? l10n.langIndonesian : l10n.langEnglish),
+          ),
+        ],
+      ),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('API: ${env.apiBaseUrl}'),
+              Text(l10n.apiLabel(env.apiBaseUrl)),
               const SizedBox(height: 12),
               Text(
                 env.hasSupabaseConfig
-                    ? 'Supabase: configured'
-                    : 'Supabase: not configured (pass --dart-define)',
+                    ? l10n.supabaseConfigured
+                    : l10n.supabaseNotConfigured,
               ),
               const SizedBox(height: 20),
               healthAsync.when(
-                data: (h) => Text('Status: ${h.status} (${h.service})'),
+                data: (h) => Text(l10n.healthStatusUp(h.status, h.service)),
                 loading: () => const CircularProgressIndicator(),
-                error: (e, _) => Text('Offline / unreachable: $e'),
+                error: (e, _) => Text(l10n.apiOffline(e.toString())),
               ),
               const SizedBox(height: 20),
               FilledButton(
                 onPressed: () => ref.invalidate(apiHealthProvider),
-                child: const Text('Refresh Health Check'),
+                child: Text(l10n.refreshHealthCheck),
               ),
             ],
           ),

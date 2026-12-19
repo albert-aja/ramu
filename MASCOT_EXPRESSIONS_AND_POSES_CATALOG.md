@@ -1,0 +1,51 @@
+# Mascot Expressions & Poses Catalog — Ramu
+
+Catalog of recommended mascot expressions and poses aligned with implemented Ramu screens and user flows (updated after every feature).
+
+---
+
+## Phase 2 — Auth, Role Routing, POS Register, Cash Drawer, Waste & KDS
+
+### 1. Auth & Role Routing (`PosLoginScreen`, `PosShellScreen`)
+| UI State / Moment | Mascot | Expression | Pose / Prop | Notes |
+|---|---|---|---|---|
+| Staff login idle | Ramu Barista Mascot | Warm, attentive smile | Holding apron strap & waving hello beside coffee cup | Welcoming morning-shift vibe |
+| Dev quick sign-in mode | Ramu Barista Mascot | Playful wink | Holding sticky-note badge labeled `DEV` | Clear visual separation from production login |
+| Invalid credentials / error | Ramu Barista Mascot | Gentle confused frown | Scratching chin, small `?` bubble above head | Friendly, never scolding |
+| Non-staff account warning | Ramu Barista Mascot | Polite apologetic expression | Holding up "Staff Only" wooden sign | Guides customer back to mobile app |
+| Role greeting (`barista` / `kitchen`) | Ramu Kitchen/Bar Mascot | Energetic, focused grin | Holding portafilter (bar) or whisk/tongs (kitchen) | Matches station identity |
+
+### 2. POS Register & Menu (`PosRegisterView`, `ModifierPickerDialog`)
+| UI State / Moment | Mascot | Expression | Pose / Prop | Notes |
+|---|---|---|---|---|
+| Cart empty | Ramu Cashier Mascot | Curious, ready smile | Leaning over clean counter with open notepad | Encourages tapping first item |
+| Cart active with items | Ramu Cashier Mascot | Happy, organized focus | Tapping tablet register while counting items | Keeps checkout flow upbeat |
+| Item marked `86 / Sold Out` | Ramu Kitchen Mascot | Sheepish shrug | Holding empty pastry tray / flipped "Sold Out" chalkboard | Softens 86 disappointment |
+| Modifier picker open | Ramu Barista Mascot | Helpful grin | Presenting oat milk carton & espresso shot glass | Reinforces customization options |
+
+### 3. Split Payment & Cash Drawer (`SplitPaymentDialog`, `CashDrawerDialog`)
+| UI State / Moment | Mascot | Expression | Pose / Prop | Notes |
+|---|---|---|---|---|
+| Balanced split payment ready | Ramu Cashier Mascot | Confident nod | Holding two payment cards / QR stand cleanly matched | Signals exact sum reached |
+| Payment captured success | Ramu Cashier Mascot | Celebratory beaming smile | Giving thumbs-up with receipt ribbon & star points | Highlights loyalty points earned |
+| Low-stock alert after sale | Ramu Inventory Mascot | Alert, wide-eyed (calm) | Checking clipboard beside nearly empty beans jar | Warns without alarming rush flow |
+| Cash drawer open | Ramu Cashier Mascot | Ready, neat expression | Standing beside open cash tray with neat bills | Clear drawer-active visual cue |
+| Cash drawer reconciled (`variance == 0`) | Ramu Cashier Mascot | Proud, relieved smile | Checkmark badge + locked drawer key | Celebrates exact closeout |
+| Cash drawer variance (`variance != 0`) | Ramu Cashier Mascot | Thoughtful squinting | Holding magnifying glass over calculator tape | Encourages calm recount |
+
+### 4. Waste Log & Manager PIN (`WasteLogDialog`, `ManagerPinDialog`)
+| UI State / Moment | Mascot | Expression | Pose / Prop | Notes |
+|---|---|---|---|---|
+| Logging waste | Ramu Inventory Mascot | Mindful, conscientious | Writing on ledger while dropping spilled cup into bin | Frames waste tracking constructively |
+| Manager PIN prompt | Ramu Manager Mascot | Serious, trustworthy | Holding brass padlock & clipboard | Visually marks high-trust override |
+| Manager PIN denied | Ramu Manager Mascot | Firm, polite shake | Crossing arms beside red lock icon | Zero ambiguity on rejection |
+| Order void confirmed | Ramu Manager Mascot | Calm, resolved nod | Stamping `VOID` onto ticket stub | Confirms audit entry recorded |
+
+### 5. KDS Live Queue (`KdsBoardView`)
+| UI State / Moment | Mascot | Expression | Pose / Prop | Notes |
+|---|---|---|---|---|
+| KDS queue empty ("All caught up") | Ramu Barista Mascot | Relaxed, content smile | Polishing espresso machine / sipping mug | Celebrates zero backlog |
+| Ticket `queued` | Ramu Barista Mascot | Alert anticipation | Tapping ticket rail gently | Ready to start prep |
+| Ticket `preparing` | Ramu Barista/Kitchen Mascot | Determined focus | Steaming milk pitcher / plating croissant | Conveys active motion |
+| Order promoted to `ready` | Ramu Barista Mascot | Excited proud grin | Ringing service bell with steaming tray | Celebrates parent order roll-up |
+| Offline / polling fallback | Ramu Tech Mascot | Calm patient look | Holding small radio antenna syncing arrows | Explains auto-poll 10s mode |

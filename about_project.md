@@ -42,17 +42,43 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
    - `clients/packages/ramu_core`: Riverpod + Dio client + `AuthTokenInterceptor` + shared enums/DTOs + conditional `RamuSupabase.initializeIfConfigured` + strict lint rules.
    - `clients/apps/mobile`, `clients/apps/pos`, `clients/apps/admin`: Minimal smoke screens linked to `ramu_core` verifying API health check & mode switching.
 
+### Phase 2 — Localization (EN/ID), Auth & Role Routing, POS Register, Cash Drawer, Waste & Live KDS
+
+1. **Shared EN/ID Localization (`ramu_core`)**
+   - Configured `flutter_localizations` + `intl` + `l10n.yaml` generating `RamuLocalizations` directly into `lib/l10n/ramu_localizations.dart` (no deprecated `synthetic-package`).
+   - Full English (`app_en.arb`) and Bahasa Indonesia (`app_id.arb`) resource bundles exported from `ramu_core.dart` and wired into `apps/pos`, `apps/mobile`, and `apps/admin` with live `localeProvider` EN/ID toggle buttons. Zero user-facing UI strings hardcoded in Dart widgets.
+
+2. **Backend Phase 2 Additions & Tests**
+   - `GET /api/v1/pos/outlets/{outletId}/orders` (optional `status` filter, latest 100 orders) for POS Open Orders management.
+   - `GET /api/v1/pos/inventory-items` returning active master inventory items so staff roles can log waste without admin privileges.
+   - `DevAuthController` (`@Profile("dev")` only): `POST /api/v1/public/dev-token` minting HS256 JWTs for seeded emails during local development without Supabase credentials.
+   - Added `PosOrdersAndWasteQueryIntegrationTest` (6/6 real-PostgreSQL integration tests green).
+
+3. **Auth Controller, Expanded API Client & Realtime (`ramu_core`)**
+   - Added typed DTOs (`MeResponseDto`, `StaffProfileDto`, `CustomerProfileDto`, `OutletMenuDto`, `DiningTableDto`, `OrderDetailDto`, `CashSessionDto`, `PaymentCaptureResultDto`, `LowStockAlertDto`, `KdsTicketDto`, `InventoryItemDto`), `IdempotencyKey` (secure UUID v4), and `CurrencyFormatter` (`intl`).
+   - `AuthController` (`Notifier<AuthSessionState>`) supporting both Supabase Auth (`signInWithPassword`) and local dev quick login (`devLogin`), automatically hydrating `GET /api/v1/me` and syncing bearer tokens into `RamuApiClient`.
+   - `KdsRealtimeService` subscribing to read-only `public.order_status_events` `INSERT`s filtered by `outlet_id` when Supabase is initialized (gracefully falling back to 10s polling otherwise).
+
+4. **POS / Waiter / KDS Tablet App (`clients/apps/pos`)**
+   - **Login & Role Routing**: Email/password login + dev quick-login chips when unconfigured; role-aware landing tab (`barista`/`kitchen` -> `KDS`; `cashier`/`waiter`/`manager`/`owner` -> `POS`); outlet switcher unlocked for HQ owners (`outletId == null`).
+   - **POS Register (`PosRegisterView`)**: Responsive two-pane tablet split (>= 900px) / mobile bottom-sheet cart; category chips; menu cards with effective price, override strikethrough, and disabled `86 / Sold Out` state; `ModifierPickerDialog`; `Dine-In` / `Pickup` + dining table dropdown; coupon & order notes; server-pricing disclaimer; idempotent `Submit Order` and `Submit & Pay`.
+   - **Open Orders & Manager Void (`OpenOrdersView`, `ManagerPinDialog`)**: Filter by status (`All`, `Pending Payment`, `Queued`, `Preparing`, `Ready`), `Pay Now` for unpaid orders, and manager-PIN-protected `Void` calling `POST /api/v1/pos/orders/{id}/void`.
+   - **Split Payment (`SplitPaymentDialog`)**: Displays authoritative server subtotal/discount/tax/total, dynamic payment legs (`cash`, `card`, `ewallet_qr`, `store_credit`), `Fill Remaining`, single `Idempotency-Key` reused across retries, attaches active `cashSessionId` for cash legs, and renders receipt summary with `pointsEarned` and `lowStockAlerts`.
+   - **Cash Drawer & Waste Logging (`CashDrawerDialog`, `WasteLogDialog`)**: Open/close drawer reconciliation showing `expectedCash`, `actualCash`, and `variance`; quick waste logging linked to active inventory items.
+   - **Live KDS Board (`KdsBoardView`)**: Station filters (`All`, `Bar`, `Kitchen`, `Retail`), `Realtime Live` vs `Auto-Poll 10s` badge, elapsed minutes, modifier & note display, single-tap status advancement (`queued -> preparing -> ready -> served`) with snackbar celebration on parent order roll-up to `ready`.
+   - Covered by widget tests (`apps/pos/test/widget_test.dart`): login EN/ID toggle, cashier POS + 86 block + split payment w/ points & low-stock alerts, barista KDS landing + station filter + item status advance.
+
 ---
 
 ## Todo List (Next Phases)
 
-- [ ] **Phase 2A — Auth & Role Routing**: Build Supabase Auth login/signup flows and `GET /api/v1/me` role-based shell routing across Mobile, POS, and Admin apps.
-- [ ] **Phase 2B — POS & Cash Drawer UI**: Build tablet order entry (categories, modifiers, table selection, coupons), split payment capture modal, open/close cash drawer reconciliation, waste logging, and manager PIN override dialog.
-- [ ] **Phase 2C — KDS Realtime Display**: Subscribe POS/KDS view to `public.order_status_events` via Supabase Realtime with station filtering (`bar`, `kitchen`, `retail`), bump buttons, and audio alerts.
 - [ ] **Phase 3 — Customer Mobile App UI**: Outlet selector, menu browser with modifiers, dine-in/pickup checkout, loyalty points & rewards redemption, coupon wallet, promos feed, and table reservations.
 - [ ] **Phase 4 — Back-Office Management UI**: Multi-outlet inventory dashboard with low-stock badges, recipe/BOM editor, PO & inter-outlet transfer workflows, 86/price override matrix, HR staff/shift scheduling & clock-in/out, promos/rewards CRUD, finance ledger + P&L charts, and audit log viewer.
 - [ ] **Phase 5 — Future Hooks**: Table QR dine-in ordering flow (`channel = table_qr`) and lightweight public pickup status display board.
-- [ ] **Localization (EN / ID)**: Add `flutter_localizations` + ARB files (English & Bahasa Indonesia) to `ramu_core` and all Flutter apps so zero user-facing copy is hardcoded in Dart files.
+- [ ] **POS Receipt Printing & Hold/Park UX**: Add thermal ESC/POS / browser print preview receipt layout and quick order-note templates for peak cafe rush hours.
+- [ ] **POS Shift Clock-In/Out Quick Bar**: Surface active `staff_shifts` clock-in/out action directly inside the POS shell header using existing `/api/v1/pos/shifts/{id}/clock-in|out` endpoints.
+- [ ] **KDS Audio Chime & Ticket Age Urgency Colors**: Add configurable chime on new `order_status_events` insert and amber/red card borders past SLA prep thresholds (e.g. >5m bar, >10m kitchen).
+- [ ] **Mascot Asset Integration**: Produce SVG/Lottie mascot assets matching [MASCOT_EXPRESSIONS_AND_POSES_CATALOG.md](MASCOT_EXPRESSIONS_AND_POSES_CATALOG.md) for empty states, payment success, 86 cards, and KDS idle screens.
 - [ ] **Supabase Storage Upload Endpoint**: Add signed upload URL / multipart upload service for `menu-images`, `promo-banners`, and `merch-images` in the backend back-office API.
 - [ ] **Performance & Observability**: Add Micrometer/Prometheus metrics, structured JSON logging with request correlation IDs, and DB query latency checks for peak-hour POS/KDS traffic.
 - [ ] **Security Hardening**: Add rate limiting on `/api/v1/auth/verify-manager-pin` and lockout backoff after repeated invalid manager PIN attempts.

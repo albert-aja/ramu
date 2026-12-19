@@ -1,6 +1,6 @@
 name: ramu_mobile
-description: Ramu customer mobile app (Phase 1 skeleton linked to ramu_core).
-version: 0.1.0+1
+description: Ramu customer mobile app (linked to ramu_core with EN/ID localization).
+version: 0.2.0+1
 publish_to: none
 
 environment:
@@ -9,6 +9,8 @@ environment:
 
 dependencies:
   flutter:
+    sdk: flutter
+  flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^2.6.1
   ramu_core:
