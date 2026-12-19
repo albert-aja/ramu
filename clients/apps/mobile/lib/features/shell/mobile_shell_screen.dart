@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ramu_core/ramu_core.dart';
@@ -5,6 +7,7 @@ import 'package:ramu_core/ramu_core.dart';
 import '../../shared/mobile_language_button.dart';
 import '../auth/customer_auth_sheet.dart';
 import '../menu/mobile_menu_tab.dart';
+import '../menu/table_qr_dialog.dart';
 import '../mobile_providers.dart';
 import '../orders/mobile_orders_tab.dart';
 import '../promos/mobile_promos_tab.dart';
@@ -22,15 +25,61 @@ class _MobileShellScreenState extends ConsumerState<MobileShellScreen> {
   int _index = 0;
 
   @override
+  void initState() {
+    super.initState();
+    const initialToken = String.fromEnvironment('TABLE_QR_TOKEN');
+    if (initialToken.isNotEmpty) {
+      unawaited(_bootstrapTableQr(initialToken));
+    }
+  }
+
+  Future<void> _bootstrapTableQr(String token) async {
+    try {
+      final ctx = await ref.read(ramuApiClientProvider).resolveTableQr(token);
+      if (mounted) {
+        _applyTableQr(ctx);
+      }
+    } catch (_) {
+      // Ignore invalid startup token so guest can still browse normally.
+    }
+  }
+
+  void _applyTableQr(TableQrContextDto ctx) {
+    ref.read(activeTableQrProvider.notifier).state = ctx;
+    ref.read(mobileSelectedOutletIdProvider.notifier).state = ctx.outlet.id;
+    final cart = ref.read(mobileCartProvider.notifier);
+    cart.clear();
+    cart.setFulfillmentType(FulfillmentType.dineIn);
+    cart.setDiningTable(ctx.table.id);
+    setState(() => _index = 0);
+  }
+
+  Future<void> _openTableQrDialog() async {
+    final ctx = await showDialog<TableQrContextDto>(
+      context: context,
+      builder: (_) => const TableQrDialog(),
+    );
+    if (ctx != null && mounted) {
+      _applyTableQr(ctx);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = RamuLocalizations.of(context);
     final auth = ref.watch(authControllerProvider);
     final outletsAsync = ref.watch(mobileOutletsProvider);
+    final tableQr = ref.watch(activeTableQrProvider);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.appTitleMobile),
         actions: [
+          IconButton(
+            tooltip: l10n.tableQrAction,
+            onPressed: _openTableQrDialog,
+            icon: const Icon(Icons.qr_code_scanner),
+          ),
           const MobileLanguageButton(),
           if (auth.isAuthenticated)
             IconButton(
@@ -67,12 +116,14 @@ class _MobileShellScreenState extends ConsumerState<MobileShellScreen> {
             return Center(child: Text(l10n.noOutletsAvailable));
           }
           final selectedId = ref.watch(mobileSelectedOutletIdProvider);
-          final outlet = selectedId == null
-              ? outlets.first
-              : outlets.firstWhere(
-                  (o) => o.id == selectedId,
-                  orElse: () => outlets.first,
-                );
+          final outlet = tableQr != null
+              ? tableQr.outlet
+              : (selectedId == null
+                  ? outlets.first
+                  : outlets.firstWhere(
+                      (o) => o.id == selectedId,
+                      orElse: () => outlets.first,
+                    ));
 
           return switch (_index) {
             0 => MobileMenuTab(outlets: outlets, selectedOutlet: outlet),

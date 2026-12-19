@@ -5,6 +5,7 @@ import 'package:ramu_core/ramu_core.dart';
 import '../../shared/l10n_helpers.dart';
 import '../../shared/language_toggle_button.dart';
 import '../kds/kds_board_view.dart';
+import '../pickup_board/pickup_board_screen.dart';
 import '../pos/dialogs/cash_drawer_dialog.dart';
 import '../pos/dialogs/waste_log_dialog.dart';
 import '../pos/open_orders_view.dart';
@@ -85,7 +86,12 @@ class _PosShellScreenState extends ConsumerState<PosShellScreen> {
             title: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(l10n.appTitlePos),
+                Flexible(
+                  child: Text(
+                    l10n.appTitlePos,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
                 const SizedBox(width: 12),
                 if (staff.outletId == null)
                   DropdownButtonHideUnderline(
@@ -132,6 +138,18 @@ class _PosShellScreenState extends ConsumerState<PosShellScreen> {
                       ? l10n.cashDrawerOpenBadge
                       : l10n.cashDrawerClosedBadge,
                 ),
+              ),
+              IconButton(
+                tooltip: l10n.pickupBoardLaunchAction,
+                onPressed: () {
+                  Navigator.of(context).push<void>(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          PickupBoardScreen(initialOutletId: outlet.id),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.tv, size: 20),
               ),
               TextButton.icon(
                 onPressed: () {

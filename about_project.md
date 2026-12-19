@@ -111,12 +111,38 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
    - **Audit Logs (`AdminAuditView`)**: Filterable (`action`, `entityType`) immutable audit log list displaying timestamps and JSONB payloads.
    - Covered by 4 widget tests (`apps/admin/test/widget_test.dart`): login EN/ID toggle, P&L KPIs + manual ledger entry, low-stock + PIN stock adjust + menu 86 toggle, HR clock-in + promos + audit log JSONB payload.
 
+### Phase 5 — Table QR Dine-In Ordering & Public Pickup Status Display Board
+
+1. **Backend Table QR & Pickup Board APIs (`backend`)**
+   - `TableQrController`:
+     - `GET /api/v1/public/tables/qr/{qrToken}` resolves active `DiningTable` and `Outlet` from a QR token (`404` if missing/inactive).
+     - `POST /api/v1/public/table-qr/{qrToken}/orders` derives `outletId` and `diningTableId` strictly server-side, forces `channel = table_qr` and `fulfillmentType = dine_in`, supports anonymous guest or authenticated customer, and enforces `Idempotency-Key`.
+   - `GET /api/v1/public/outlets/{outletId}/pickup-board` in `KdsController` / `KdsService` returns only `{ displayCode, fulfillmentType, orderStatus, updatedAt }` grouped into `preparing` (`queued` + `preparing`) and `ready` — zero PII and zero financial fields.
+   - Added `TableQrAndPickupBoardIntegrationTest` (8/8 real-PostgreSQL integration tests green).
+
+2. **Shared `ramu_core` Extensions**
+   - Added `qrToken` to `DiningTableDto`; added `TableQrContextDto`, `TableQrOrderPayload`, `PickupTicketTileDto`, and `PickupBoardDto`.
+   - Expanded `RamuApiClient` (`resolveTableQr`, `createTableQrOrder`, `fetchPickupBoard`).
+   - Added full EN/ID ARB strings (`app_en.arb` & `app_id.arb`) for Table QR and Pickup Board (zero hardcoded UI copy).
+   - Added unit tests in `ramu_core_test.dart`.
+
+3. **Mobile Table QR Flow (`clients/apps/mobile`)**
+   - QR button in `MobileShellScreen` AppBar opens `TableQrDialog` (also supports `--dart-define=TABLE_QR_TOKEN` startup auto-connect).
+   - Active Table QR mode locks checkout to the scanned table & `dine_in`, renders a dedicated Table QR banner with `Leave` button, and allows anonymous guest ordering without a login prompt.
+   - Covered by new widget test in `apps/mobile/test/widget_test.dart` (5/5 passing).
+
+4. **Public Pickup Status Display Board (`clients/apps/pos`)**
+   - Standalone kiosk `PickupBoardScreen` launched directly from `PosLoginScreen` (no login required) or from `PosShellScreen` AppBar.
+   - Responsive two-column TV/kiosk layout (`Preparing` vs `Ready for Pickup`), outlet dropdown, fulfillment filters (`All`, `Pickup`, `Dine-In`), EN/ID toggle, and 10s auto-poll with clean timer disposal.
+   - Covered by new widget test in `apps/pos/test/widget_test.dart` (4/4 passing).
+
 ---
 
 ## Todo List (Next Phases)
 
-- [ ] **Phase 5 — Future Hooks**: Table QR dine-in ordering flow (`channel = table_qr`) and lightweight public pickup status display board.
 - [ ] **Customer Menu/Promo Storage Images**: Render public Supabase Storage thumbnails from `menu-images`, `promo-banners`, and `merch-images` buckets via `CachedNetworkImage` with graceful placeholder fallbacks.
+- [ ] **Camera QR Scanner Integration**: Add `mobile_scanner` to `apps/mobile` `TableQrDialog` for live camera scanning alongside manual token entry.
+- [ ] **Pickup Board Realtime Subscription**: Upgrade `PickupBoardScreen` to use Supabase Realtime broadcast / `order_status_events` push when a safe anonymous kiosk channel is enabled.
 - [ ] **POS Receipt Printing & Hold/Park UX**: Add thermal ESC/POS / browser print preview receipt layout and quick order-note templates for peak cafe rush hours.
 - [ ] **POS Shift Clock-In/Out Quick Bar**: Surface active `staff_shifts` clock-in/out action directly inside the POS shell header using existing `/api/v1/pos/shifts/{id}/clock-in|out` endpoints.
 - [ ] **KDS Audio Chime & Ticket Age Urgency Colors**: Add configurable chime on new `order_status_events` insert and amber/red card borders past SLA prep thresholds (e.g. >5m bar, >10m kitchen).

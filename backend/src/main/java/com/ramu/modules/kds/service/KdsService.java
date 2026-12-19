@@ -13,6 +13,8 @@ import com.ramu.modules.orders.entity.OrderItemModifier;
 import com.ramu.modules.orders.mapper.OrderItemMapper;
 import com.ramu.modules.orders.mapper.OrderItemModifierMapper;
 import com.ramu.modules.orders.mapper.OrderMapper;
+import com.ramu.modules.outlets.entity.Outlet;
+import com.ramu.modules.outlets.service.OutletService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -38,6 +40,7 @@ public class KdsService {
     private final OrderItemModifierMapper orderItemModifierMapper;
     private final CustomerMapper customerMapper;
     private final OrderStatusEventMapper eventMapper;
+    private final OutletService outletService;
 
     public OrderStatusEvent publishEvent(Order order, String station, String itemKdsStatus,
                                          String eventType, Map<String, Object> extraPayload) {
@@ -189,6 +192,46 @@ public class KdsService {
         return new KdsStatusUpdateResponse(item.getId(), targetStatus, order.getId(), order.getStatus(), orderPromoted);
     }
 
+    /**
+     * Safe public pickup status projection with ZERO PII and ZERO financial fields.
+     */
+    public PickupBoardResponse getPickupBoard(UUID outletId, String fulfillmentType) {
+        Outlet outlet = outletService.getById(outletId);
+        if (!Boolean.TRUE.equals(outlet.getIsActive())) {
+            throw ApiException.notFound("Outlet is inactive: " + outletId);
+        }
+        List<Order> orders = orderMapper.selectList(new LambdaQueryWrapper<Order>()
+                .eq(Order::getOutletId, outletId)
+                .in(Order::getStatus, List.of("queued", "preparing", "ready"))
+                .eq(fulfillmentType != null && !fulfillmentType.isBlank(), Order::getFulfillmentType, fulfillmentType)
+                .orderByDesc(Order::getUpdatedAt));
+
+        List<PickupTicketTile> preparing = new ArrayList<>();
+        List<PickupTicketTile> ready = new ArrayList<>();
+        for (Order o : orders) {
+            PickupTicketTile tile = new PickupTicketTile(
+                    o.getDisplayCode(),
+                    o.getFulfillmentType(),
+                    o.getStatus(),
+                    o.getUpdatedAt()
+            );
+            if ("ready".equals(o.getStatus())) {
+                ready.add(tile);
+            } else {
+                preparing.add(tile);
+            }
+        }
+
+        return new PickupBoardResponse(
+                outlet.getId(),
+                outlet.getCode(),
+                outlet.getName(),
+                preparing,
+                ready,
+                OffsetDateTime.now(ZoneOffset.UTC)
+        );
+    }
+
     public record KdsItemView(
             UUID id, String itemName, String station, String kdsStatus,
             Integer qty, String notes, List<String> modifiers
@@ -201,5 +244,15 @@ public class KdsService {
 
     public record KdsStatusUpdateResponse(
             UUID orderItemId, String itemKdsStatus, UUID orderId, String orderStatus, boolean orderPromoted
+    ) {}
+
+    public record PickupTicketTile(
+            String displayCode, String fulfillmentType, String orderStatus, OffsetDateTime updatedAt
+    ) {}
+
+    public record PickupBoardResponse(
+            UUID outletId, String outletCode, String outletName,
+            List<PickupTicketTile> preparing, List<PickupTicketTile> ready,
+            OffsetDateTime generatedAt
     ) {}
 }

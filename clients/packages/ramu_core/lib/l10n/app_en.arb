@@ -477,5 +477,27 @@
   "stockLimitLabel": "Stock Limit (optional)",
   "auditActionFilter": "Action filter",
   "auditEntityFilter": "Entity filter",
-  "auditEmpty": "No audit logs found."
+  "auditEmpty": "No audit logs found.",
+  "tableQrAction": "Table QR",
+  "tableQrTitle": "Scan or Enter Table QR",
+  "tableQrHint": "Enter the QR token on your table stand to order dine-in without signing in.",
+  "tableQrTokenLabel": "Table QR Token",
+  "tableQrConnect": "Start Table Order",
+  "tableQrActiveBanner": "Table {tableCode} • {outletName}",
+  "@tableQrActiveBanner": {
+    "placeholders": {
+      "tableCode": { "type": "String" },
+      "outletName": { "type": "String" }
+    }
+  },
+  "tableQrLeave": "Leave",
+  "tableQrInvalidError": "Table QR token not found or inactive.",
+  "tableQrGuestNote": "Ordering for dine-in via Table QR — no sign-in required.",
+  "pickupBoardTitle": "Order Pickup Status",
+  "pickupBoardLaunchAction": "Pickup Board",
+  "pickupPreparingColumn": "Preparing",
+  "pickupReadyColumn": "Ready for Pickup",
+  "pickupEmptyPreparing": "No orders in preparation right now.",
+  "pickupEmptyReady": "No orders waiting for pickup yet.",
+  "pickupReadyBannerNote": "Please show your ticket number at the counter."
 }

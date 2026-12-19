@@ -373,4 +373,60 @@ void main() {
     });
     expect(audit.payload['reason'], 'Spill correction');
   });
+
+  test('parses TableQrContextDto, TableQrOrderPayload, and PickupBoardDto', () {
+    final ctx = TableQrContextDto.fromJson(<String, dynamic>{
+      'outlet': <String, dynamic>{
+        'id': 'out-1',
+        'code': 'JKT-SCBD',
+        'name': 'Ramu SCBD',
+        'timezone': 'Asia/Jakarta',
+        'currencyCode': 'IDR',
+        'taxRate': 0.11,
+        'loyaltyEarnDivisor': 10000,
+        'isActive': true,
+      },
+      'table': <String, dynamic>{
+        'id': 'tbl-1',
+        'outletId': 'out-1',
+        'tableCode': 'T01',
+        'capacity': 4,
+        'status': 'available',
+        'qrToken': 'jkt-scbd-t01',
+        'isActive': true,
+      },
+    });
+    expect(ctx.table.qrToken, 'jkt-scbd-t01');
+
+    const payload = TableQrOrderPayload(
+      items: <OrderLinePayload>[OrderLinePayload(menuItemId: 'i1', qty: 2)],
+      notes: 'no ice',
+    );
+    expect(payload.toJson()['notes'], 'no ice');
+
+    final board = PickupBoardDto.fromJson(<String, dynamic>{
+      'outletId': 'out-1',
+      'outletCode': 'JKT-SCBD',
+      'outletName': 'Ramu SCBD',
+      'preparing': [
+        <String, dynamic>{
+          'displayCode': 'JKT-SCBD-010',
+          'fulfillmentType': 'pickup',
+          'orderStatus': 'preparing',
+          'updatedAt': '2026-12-19T12:00:00Z',
+        },
+      ],
+      'ready': [
+        <String, dynamic>{
+          'displayCode': 'JKT-SCBD-008',
+          'fulfillmentType': 'dine_in',
+          'orderStatus': 'ready',
+          'updatedAt': '2026-12-19T12:01:00Z',
+        },
+      ],
+      'generatedAt': '2026-12-19T12:02:00Z',
+    });
+    expect(board.preparing.single.displayCode, 'JKT-SCBD-010');
+    expect(board.ready.single.orderStatus, OrderStatus.ready);
+  });
 }

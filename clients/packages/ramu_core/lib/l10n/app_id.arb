@@ -314,5 +314,21 @@
   "stockLimitLabel": "Batas Stok (opsional)",
   "auditActionFilter": "Filter aksi",
   "auditEntityFilter": "Filter entitas",
-  "auditEmpty": "Tidak ada log audit ditemukan."
+  "auditEmpty": "Tidak ada log audit ditemukan.",
+  "tableQrAction": "QR Meja",
+  "tableQrTitle": "Pindai atau Masukkan QR Meja",
+  "tableQrHint": "Masukkan kode QR di meja Anda untuk pesan dine-in tanpa perlu masuk.",
+  "tableQrTokenLabel": "Token QR Meja",
+  "tableQrConnect": "Mulai Pesan Meja",
+  "tableQrActiveBanner": "Meja {tableCode} • {outletName}",
+  "tableQrLeave": "Keluar",
+  "tableQrInvalidError": "Token QR meja tidak ditemukan atau tidak aktif.",
+  "tableQrGuestNote": "Memesan dine-in melalui QR Meja — tanpa perlu login.",
+  "pickupBoardTitle": "Status Pengambilan Pesanan",
+  "pickupBoardLaunchAction": "Layar Antrean",
+  "pickupPreparingColumn": "Sedang Disiapkan",
+  "pickupReadyColumn": "Siap Diambil",
+  "pickupEmptyPreparing": "Belum ada pesanan yang sedang disiapkan.",
+  "pickupEmptyReady": "Belum ada pesanan siap diambil.",
+  "pickupReadyBannerNote": "Tunjukkan nomor tiket Anda di konter."
 }

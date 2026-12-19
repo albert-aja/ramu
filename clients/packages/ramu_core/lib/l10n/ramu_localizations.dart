@@ -1992,6 +1992,102 @@ abstract class RamuLocalizations {
   /// In en, this message translates to:
   /// **'No audit logs found.'**
   String get auditEmpty;
+
+  /// No description provided for @tableQrAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Table QR'**
+  String get tableQrAction;
+
+  /// No description provided for @tableQrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan or Enter Table QR'**
+  String get tableQrTitle;
+
+  /// No description provided for @tableQrHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the QR token on your table stand to order dine-in without signing in.'**
+  String get tableQrHint;
+
+  /// No description provided for @tableQrTokenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Table QR Token'**
+  String get tableQrTokenLabel;
+
+  /// No description provided for @tableQrConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Table Order'**
+  String get tableQrConnect;
+
+  /// No description provided for @tableQrActiveBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Table {tableCode} • {outletName}'**
+  String tableQrActiveBanner(String tableCode, String outletName);
+
+  /// No description provided for @tableQrLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get tableQrLeave;
+
+  /// No description provided for @tableQrInvalidError.
+  ///
+  /// In en, this message translates to:
+  /// **'Table QR token not found or inactive.'**
+  String get tableQrInvalidError;
+
+  /// No description provided for @tableQrGuestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordering for dine-in via Table QR — no sign-in required.'**
+  String get tableQrGuestNote;
+
+  /// No description provided for @pickupBoardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Pickup Status'**
+  String get pickupBoardTitle;
+
+  /// No description provided for @pickupBoardLaunchAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup Board'**
+  String get pickupBoardLaunchAction;
+
+  /// No description provided for @pickupPreparingColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get pickupPreparingColumn;
+
+  /// No description provided for @pickupReadyColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for Pickup'**
+  String get pickupReadyColumn;
+
+  /// No description provided for @pickupEmptyPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders in preparation right now.'**
+  String get pickupEmptyPreparing;
+
+  /// No description provided for @pickupEmptyReady.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders waiting for pickup yet.'**
+  String get pickupEmptyReady;
+
+  /// No description provided for @pickupReadyBannerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Please show your ticket number at the counter.'**
+  String get pickupReadyBannerNote;
 }
 
 class _RamuLocalizationsDelegate

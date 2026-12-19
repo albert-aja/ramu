@@ -41,8 +41,10 @@ class _MobileCartCheckoutSheetState
   }
 
   Future<void> _placeOrder() async {
+    final tableQr = ref.read(activeTableQrProvider);
     final auth = ref.read(authControllerProvider);
-    if (!auth.isAuthenticated || !auth.profile!.isCustomer) {
+
+    if (tableQr == null && (!auth.isAuthenticated || !auth.profile!.isCustomer)) {
       final ok = await showCustomerAuthSheet(context);
       if (!ok || !mounted) return;
       if (!ref.read(authControllerProvider).profile!.isCustomer) {
@@ -60,33 +62,51 @@ class _MobileCartCheckoutSheetState
     });
 
     try {
-      final payload = CreateOrderPayload(
-        outletId: widget.outlet.id,
-        channel: OrderChannel.mobileApp,
-        fulfillmentType: cart.fulfillmentType,
-        diningTableId: cart.fulfillmentType == FulfillmentType.dineIn
-            ? cart.diningTableId
-            : null,
-        couponCode: _couponController.text.trim(),
-        notes: _notesController.text.trim(),
-        items: cart.lines
-            .map(
-              (line) => OrderLinePayload(
-                menuItemId: line.menuItem.id,
-                qty: line.qty,
-                modifierOptionIds: line.modifiers.map((m) => m.id).toList(),
-                notes: line.notes,
-              ),
-            )
-            .toList(),
-      );
+      final linePayloads = cart.lines
+          .map(
+            (line) => OrderLinePayload(
+              menuItemId: line.menuItem.id,
+              qty: line.qty,
+              modifierOptionIds: line.modifiers.map((m) => m.id).toList(),
+              notes: line.notes,
+            ),
+          )
+          .toList();
 
-      final detail = await ref.read(ramuApiClientProvider).createCustomerOrder(
-            payload,
-            idempotencyKey: IdempotencyKey.generate(),
-          );
+      final OrderDetailDto detail;
+      if (tableQr != null && tableQr.table.qrToken != null) {
+        detail = await ref.read(ramuApiClientProvider).createTableQrOrder(
+              tableQr.table.qrToken!,
+              TableQrOrderPayload(
+                items: linePayloads,
+                couponCode: _couponController.text.trim(),
+                notes: _notesController.text.trim(),
+              ),
+              idempotencyKey: IdempotencyKey.generate(),
+            );
+      } else {
+        final payload = CreateOrderPayload(
+          outletId: widget.outlet.id,
+          channel: OrderChannel.mobileApp,
+          fulfillmentType: cart.fulfillmentType,
+          diningTableId: cart.fulfillmentType == FulfillmentType.dineIn
+              ? cart.diningTableId
+              : null,
+          couponCode: _couponController.text.trim(),
+          notes: _notesController.text.trim(),
+          items: linePayloads,
+        );
+        detail = await ref.read(ramuApiClientProvider).createCustomerOrder(
+              payload,
+              idempotencyKey: IdempotencyKey.generate(),
+            );
+      }
 
       ref.read(mobileCartProvider.notifier).clear();
+      if (tableQr != null) {
+        ref.read(mobileCartProvider.notifier).setFulfillmentType(FulfillmentType.dineIn);
+        ref.read(mobileCartProvider.notifier).setDiningTable(tableQr.table.id);
+      }
       ref.invalidate(customerOrdersProvider);
       ref.invalidate(customerLoyaltyProvider);
 
@@ -151,50 +171,62 @@ class _MobileCartCheckoutSheetState
               ],
             ),
             const SizedBox(height: 8),
-            SegmentedButton<FulfillmentType>(
-              segments: [
-                ButtonSegment(
-                  value: FulfillmentType.pickup,
-                  label: Text(l10n.pickup),
-                ),
-                ButtonSegment(
-                  value: FulfillmentType.dineIn,
-                  label: Text(l10n.dineIn),
-                ),
-              ],
-              selected: <FulfillmentType>{cart.fulfillmentType},
-              onSelectionChanged: (sel) =>
-                  cartNotifier.setFulfillmentType(sel.first),
-            ),
-            if (cart.fulfillmentType == FulfillmentType.dineIn) ...[
-              const SizedBox(height: 10),
-              DropdownButtonFormField<String?>(
-                isExpanded: true,
-                initialValue: cart.diningTableId,
-                decoration: InputDecoration(
-                  labelText: l10n.selectTable,
-                  border: const OutlineInputBorder(),
-                  isDense: true,
-                ),
-                items: [
-                  DropdownMenuItem<String?>(
-                    value: null,
-                    child: Text(
-                      l10n.noTableSelected,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+            if (ref.watch(activeTableQrProvider) case final tableQr?)
+              Chip(
+                avatar: const Icon(Icons.qr_code_2, size: 18),
+                label: Text(
+                  l10n.tableQrActiveBanner(
+                    tableQr.table.tableCode,
+                    tableQr.outlet.name,
                   ),
-                  for (final t in tables)
+                ),
+              )
+            else ...[
+              SegmentedButton<FulfillmentType>(
+                segments: [
+                  ButtonSegment(
+                    value: FulfillmentType.pickup,
+                    label: Text(l10n.pickup),
+                  ),
+                  ButtonSegment(
+                    value: FulfillmentType.dineIn,
+                    label: Text(l10n.dineIn),
+                  ),
+                ],
+                selected: <FulfillmentType>{cart.fulfillmentType},
+                onSelectionChanged: (sel) =>
+                    cartNotifier.setFulfillmentType(sel.first),
+              ),
+              if (cart.fulfillmentType == FulfillmentType.dineIn) ...[
+                const SizedBox(height: 10),
+                DropdownButtonFormField<String?>(
+                  isExpanded: true,
+                  initialValue: cart.diningTableId,
+                  decoration: InputDecoration(
+                    labelText: l10n.selectTable,
+                    border: const OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                  items: [
                     DropdownMenuItem<String?>(
-                      value: t.id,
+                      value: null,
                       child: Text(
-                        l10n.tableOptionLabel(t.tableCode, t.capacity),
+                        l10n.noTableSelected,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                ],
-                onChanged: cartNotifier.setDiningTable,
-              ),
+                    for (final t in tables)
+                      DropdownMenuItem<String?>(
+                        value: t.id,
+                        child: Text(
+                          l10n.tableOptionLabel(t.tableCode, t.capacity),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                  ],
+                  onChanged: cartNotifier.setDiningTable,
+                ),
+              ],
             ],
             const SizedBox(height: 12),
             if (cart.lines.isEmpty)

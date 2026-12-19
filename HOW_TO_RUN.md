@@ -189,6 +189,11 @@ flutter run -d chrome --dart-define=RAMU_API_BASE_URL=http://localhost:8080/api/
 
 > **Note**: In `ramu_core`, the `--dart-define=SUPABASE_ANON_KEY` value is passed to `Supabase.initialize(url: ..., publishableKey: ...)` to match `supabase_flutter 2.18+`.
 
+### Table QR & Pickup Status Board (Phase 5)
+
+- **Table QR Dine-In Ordering**: Fetch seeded `qrToken` values from `GET /api/v1/public/outlets/{outletId}/tables`. Tap the QR icon inside the Customer Mobile app AppBar (or launch with `--dart-define=TABLE_QR_TOKEN=<qrToken>`) to enter Table QR dine-in mode without signing in.
+- **Public Pickup Status Display Board**: Open the `apps/pos` app and tap **Pickup Board** directly on the login screen (no staff login needed), or launch it from inside the authenticated POS shell header.
+
 ---
 
 ## 6. Quick Troubleshooting

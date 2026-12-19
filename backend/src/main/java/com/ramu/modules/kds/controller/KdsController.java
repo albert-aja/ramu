@@ -4,6 +4,7 @@ import com.ramu.common.ApiResponse;
 import com.ramu.modules.kds.service.KdsService;
 import com.ramu.modules.kds.service.KdsService.KdsStatusUpdateResponse;
 import com.ramu.modules.kds.service.KdsService.KdsTicketView;
+import com.ramu.modules.kds.service.KdsService.PickupBoardResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -17,14 +18,22 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/kds")
 @RequiredArgsConstructor
 @Tag(name = "Kitchen & Bar Display (KDS)")
 public class KdsController {
 
     private final KdsService kdsService;
 
-    @GetMapping("/outlets/{outletId}/queue")
+    @GetMapping("/api/v1/public/outlets/{outletId}/pickup-board")
+    @Operation(summary = "Public pickup status display board (no PII, no financial fields)")
+    public ApiResponse<PickupBoardResponse> pickupBoard(
+            @PathVariable UUID outletId,
+            @RequestParam(required = false) String fulfillmentType
+    ) {
+        return ApiResponse.ok(kdsService.getPickupBoard(outletId, fulfillmentType));
+    }
+
+    @GetMapping("/api/v1/kds/outlets/{outletId}/queue")
     @PreAuthorize("hasRole('STAFF')")
     @Operation(summary = "Fetch active KDS ticket queue for an outlet (optional station filter)")
     public ApiResponse<List<KdsTicketView>> queue(
@@ -34,7 +43,7 @@ public class KdsController {
         return ApiResponse.ok(kdsService.getActiveQueue(outletId, station));
     }
 
-    @PatchMapping("/items/{orderItemId}/status")
+    @PatchMapping("/api/v1/kds/items/{orderItemId}/status")
     @PreAuthorize("hasRole('STAFF')")
     @Operation(summary = "Advance item prep status (queued -> preparing -> ready -> served) with order roll-up")
     public ApiResponse<KdsStatusUpdateResponse> updateStatus(

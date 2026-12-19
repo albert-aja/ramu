@@ -16,9 +16,11 @@ import '../models/menu_dto.dart';
 import '../models/order_dto.dart';
 import '../models/outlet_dto.dart';
 import '../models/payment_dto.dart';
+import '../models/pickup_board_dto.dart';
 import '../models/promo_dto.dart';
 import '../models/reservation_dto.dart';
 import '../models/table_dto.dart';
+import '../models/table_qr_dto.dart';
 import '../models/user_profile_dto.dart';
 import 'auth_token_interceptor.dart';
 
@@ -1324,6 +1326,65 @@ class RamuApiClient {
               .map((e) => AuditLogDto.fromJson(e as Map<String, dynamic>))
               .toList();
         },
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
+  // --- Phase 5: Table QR & Public Pickup Status Board ---
+
+  Future<TableQrContextDto> resolveTableQr(String qrToken) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/public/tables/qr/${qrToken.trim()}',
+      );
+      return _unwrap(
+        response,
+        (raw) => TableQrContextDto.fromJson(raw! as Map<String, dynamic>),
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
+  Future<OrderDetailDto> createTableQrOrder(
+    String qrToken,
+    TableQrOrderPayload payload, {
+    required String idempotencyKey,
+  }) async {
+    try {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/public/table-qr/${qrToken.trim()}/orders',
+        data: payload.toJson(),
+        options: Options(headers: <String, dynamic>{
+          'Idempotency-Key': idempotencyKey,
+        }),
+      );
+      return _unwrap(
+        response,
+        (raw) => OrderDetailDto.fromJson(raw! as Map<String, dynamic>),
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
+  Future<PickupBoardDto> fetchPickupBoard(
+    String outletId, {
+    FulfillmentType? fulfillmentType,
+  }) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/public/outlets/$outletId/pickup-board',
+        queryParameters: <String, dynamic>{
+          if (fulfillmentType != null)
+            'fulfillmentType': fulfillmentType.wireValue,
+        },
+      );
+      return _unwrap(
+        response,
+        (raw) => PickupBoardDto.fromJson(raw! as Map<String, dynamic>),
       );
     } on DioException catch (e) {
       _rethrowDio(e);

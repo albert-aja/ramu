@@ -109,3 +109,14 @@ Catalog of recommended mascot expressions and poses aligned with implemented Ram
 | Shift clocked in | Ramu Barista Mascot | Bright energetic wave | Punching retro time-clock card | Marks shift start |
 | Empty shifts / audit logs | Ramu Manager Mascot | Calm tidy smile | Resting clipboard on neat desk | Clean empty state |
 | Audit log inspection | Ramu Auditor Mascot | Sharp attentive focus | Holding magnifying glass over immutable scroll | Reinforces governance & PIN accountability |
+
+---
+
+## Phase 5 — Table QR Dine-In Ordering & Pickup Status Board
+
+| UI State / Moment | Mascot | Expression | Pose / Prop | Notes |
+|---|---|---|---|---|
+| Table QR scan / entry dialog | Ramu Host Mascot | Welcoming cheerful smile | Holding miniature wooden table tent with QR code | Guides instant guest dine-in ordering |
+| Table QR active banner | Ramu Host Mascot | Attentive friendly nod | Pointing to table number plaque beside coffee cup | Confirms locked outlet & table |
+| Pickup board `Preparing` empty | Ramu Barista Mascot | Relaxed content grin | Polishing steam wand beside quiet bar | Clean idle kiosk state |
+| Pickup board `Ready for Pickup` | Ramu Barista Mascot | Big celebratory smile | Ringing counter bell while holding steaming cup | Easy-to-spot high-contrast cue from across the cafe |

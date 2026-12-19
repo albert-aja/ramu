@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ramu_core/ramu_core.dart';
 
 import '../../shared/language_toggle_button.dart';
+import '../pickup_board/pickup_board_screen.dart';
 
 class PosLoginScreen extends ConsumerStatefulWidget {
   const PosLoginScreen({super.key});
@@ -184,6 +185,18 @@ class _PosLoginScreenState extends ConsumerState<PosLoginScreen> {
                         ],
                       ),
                     ],
+                    const Divider(height: 28),
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        Navigator.of(context).push<void>(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const PickupBoardScreen(),
+                          ),
+                        );
+                      },
+                      icon: const Icon(Icons.tv),
+                      label: Text(l10n.pickupBoardLaunchAction),
+                    ),
                   ],
                 ),
               ),

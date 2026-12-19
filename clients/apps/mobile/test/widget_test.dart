@@ -24,8 +24,67 @@ class _FakeMobileApiClient extends RamuApiClient {
         );
 
   CreateOrderPayload? lastOrder;
+  String? lastTableQrToken;
+  TableQrOrderPayload? lastTableQrOrder;
   String? lastRedeemedRewardId;
   CreateReservationPayload? lastReservation;
+
+  @override
+  Future<TableQrContextDto> resolveTableQr(String qrToken) async {
+    return TableQrContextDto(
+      outlet: const OutletDto(
+        id: 'out-1',
+        code: 'JKT-SCBD',
+        name: 'Ramu SCBD Flagship',
+        address: 'SCBD Lot 8',
+        timezone: 'Asia/Jakarta',
+        currencyCode: 'IDR',
+        taxRate: 0.11,
+        loyaltyEarnDivisor: 10000,
+        isActive: true,
+      ),
+      table: DiningTableDto(
+        id: 'tbl-1',
+        outletId: 'out-1',
+        tableCode: 'T01',
+        capacity: 2,
+        status: 'available',
+        qrToken: qrToken,
+        isActive: true,
+      ),
+    );
+  }
+
+  @override
+  Future<OrderDetailDto> createTableQrOrder(
+    String qrToken,
+    TableQrOrderPayload payload, {
+    required String idempotencyKey,
+  }) async {
+    lastTableQrToken = qrToken;
+    lastTableQrOrder = payload;
+    return OrderDetailDto(
+      order: OrderDto(
+        id: 'ord-qr-1',
+        outletId: 'out-1',
+        ticketNumber: 5,
+        displayCode: 'JKT-SCBD-005',
+        diningTableId: 'tbl-1',
+        channel: OrderChannel.tableQr,
+        fulfillmentType: FulfillmentType.dineIn,
+        status: OrderStatus.pendingPayment,
+        currencyCode: 'IDR',
+        subtotalAmount: 42000,
+        discountAmount: 0,
+        taxRate: 0.11,
+        taxAmount: 4620,
+        totalAmount: 46620,
+        pointsEarned: 0,
+        createdAt: DateTime.utc(2026, 12, 19),
+      ),
+      items: const <OrderItemDetailDto>[],
+    );
+  }
 
   @override
   Future<List<OutletDto>> fetchOutlets() async => const <OutletDto>[
@@ -370,5 +429,39 @@ void main() {
     expect(api.lastReservation, isNotNull);
     expect(api.lastReservation!.guestName, 'Ayu Lestari');
     expect(find.text('Reservation requested for Ayu Lestari.'), findsOneWidget);
+  });
+
+  testWidgets('guest orders dine-in anonymously via Table QR token',
+      (tester) async {
+    final api = _FakeMobileApiClient();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [ramuApiClientProvider.overrideWithValue(api)],
+        child: const RamuMobileApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.qr_code_scanner));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Table QR Token'),
+      'jkt-scbd-t01',
+    );
+    await tester.tap(find.text('Start Table Order'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Table T01 • Ramu SCBD Flagship'), findsOneWidget);
+
+    await tester.tap(find.text('Iced Oat Latte'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('View Cart'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Place Order'));
+    await tester.pumpAndSettle();
+
+    expect(api.lastTableQrToken, 'jkt-scbd-t01');
+    expect(api.lastTableQrOrder, isNotNull);
+    expect(find.text('Order Placed — JKT-SCBD-005'), findsOneWidget);
   });
 }

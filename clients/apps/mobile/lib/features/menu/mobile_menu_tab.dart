@@ -114,29 +114,53 @@ class _MobileMenuTabState extends ConsumerState<MobileMenuTab> {
     final l10n = RamuLocalizations.of(context);
     final menuAsync = ref.watch(mobileOutletMenuProvider(widget.selectedOutlet.id));
     final cart = ref.watch(mobileCartProvider);
+    final tableQr = ref.watch(activeTableQrProvider);
     final currency = widget.selectedOutlet.currencyCode;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Material(
-          color: Theme.of(context).colorScheme.surfaceContainerLow,
-          child: ListTile(
-            leading: const Icon(Icons.storefront_outlined),
-            title: Text(widget.selectedOutlet.name),
-            subtitle: widget.selectedOutlet.address != null
-                ? Text(
-                    widget.selectedOutlet.address!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  )
-                : null,
-            trailing: TextButton(
-              onPressed: _showOutletPicker,
-              child: Text(l10n.chooseOutlet),
+        if (tableQr != null)
+          Material(
+            color: Theme.of(context).colorScheme.secondaryContainer,
+            child: ListTile(
+              leading: const Icon(Icons.qr_code_2),
+              title: Text(
+                l10n.tableQrActiveBanner(
+                  tableQr.table.tableCode,
+                  tableQr.outlet.name,
+                ),
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              subtitle: Text(l10n.tableQrGuestNote),
+              trailing: TextButton(
+                onPressed: () {
+                  ref.read(activeTableQrProvider.notifier).state = null;
+                  ref.read(mobileCartProvider.notifier).clear();
+                },
+                child: Text(l10n.tableQrLeave),
+              ),
+            ),
+          )
+        else
+          Material(
+            color: Theme.of(context).colorScheme.surfaceContainerLow,
+            child: ListTile(
+              leading: const Icon(Icons.storefront_outlined),
+              title: Text(widget.selectedOutlet.name),
+              subtitle: widget.selectedOutlet.address != null
+                  ? Text(
+                      widget.selectedOutlet.address!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    )
+                  : null,
+              trailing: TextButton(
+                onPressed: _showOutletPicker,
+                child: Text(l10n.chooseOutlet),
+              ),
             ),
           ),
-        ),
         Expanded(
           child: menuAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),

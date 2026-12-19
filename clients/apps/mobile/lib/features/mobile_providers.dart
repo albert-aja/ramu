@@ -7,6 +7,8 @@ final mobileOutletsProvider = FutureProvider<List<OutletDto>>((ref) async {
 
 final mobileSelectedOutletIdProvider = StateProvider<String?>((ref) => null);
 
+final activeTableQrProvider = StateProvider<TableQrContextDto?>((ref) => null);
+
 final mobileOutletMenuProvider =
     FutureProvider.family<OutletMenuDto, String>((ref, outletId) async {
   return ref.watch(ramuApiClientProvider).fetchOutletMenu(outletId);

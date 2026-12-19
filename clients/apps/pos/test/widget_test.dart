@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ramu_core/ramu_core.dart';
 import 'package:ramu_pos/features/kds/kds_providers.dart';
+import 'package:ramu_pos/features/pickup_board/pickup_board_screen.dart';
 import 'package:ramu_pos/main.dart';
 
 class _FakeAuthController extends AuthController {
@@ -214,6 +215,34 @@ class _FakeRamuApiClient extends RamuApiClient {
       orderPromoted: targetStatus == KdsStatus.ready,
     );
   }
+
+  @override
+  Future<PickupBoardDto> fetchPickupBoard(
+    String outletId, {
+    FulfillmentType? fulfillmentType,
+  }) async =>
+      PickupBoardDto(
+        outletId: outletId,
+        outletCode: 'JKT-SCBD',
+        outletName: 'Ramu SCBD Flagship',
+        preparing: <PickupTicketTileDto>[
+          PickupTicketTileDto(
+            displayCode: 'JKT-SCBD-010',
+            fulfillmentType: FulfillmentType.pickup,
+            orderStatus: OrderStatus.preparing,
+            updatedAt: DateTime.utc(2026, 12, 19, 12),
+          ),
+        ],
+        ready: <PickupTicketTileDto>[
+          PickupTicketTileDto(
+            displayCode: 'JKT-SCBD-008',
+            fulfillmentType: FulfillmentType.pickup,
+            orderStatus: OrderStatus.ready,
+            updatedAt: DateTime.utc(2026, 12, 19, 12),
+          ),
+        ],
+        generatedAt: DateTime.utc(2026, 12, 19, 12),
+      );
 }
 
 AuthSessionState _staffSession(StaffRole role, String name) => AuthSessionState(
@@ -353,5 +382,31 @@ void main() {
     await tester.tap(find.text('Start Prep'));
     await tester.pumpAndSettle();
     expect(fakeApi.advancedCalls, <String>['oi-bar->preparing']);
+  });
+
+  testWidgets('unauthenticated kiosk opens public Pickup Board', (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final fakeApi = _FakeRamuApiClient();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ramuApiClientProvider.overrideWithValue(fakeApi),
+          kdsAutoPollEnabledProvider.overrideWithValue(false),
+          pickupBoardAutoPollEnabledProvider.overrideWithValue(false),
+        ],
+        child: const RamuPosApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Pickup Board'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Order Pickup Status'), findsOneWidget);
+    expect(find.text('JKT-SCBD-010'), findsOneWidget);
+    expect(find.text('JKT-SCBD-008'), findsOneWidget);
   });
 }

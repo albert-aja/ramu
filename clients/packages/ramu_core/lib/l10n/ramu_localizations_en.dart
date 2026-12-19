@@ -1032,4 +1032,57 @@ class RamuLocalizationsEn extends RamuLocalizations {
 
   @override
   String get auditEmpty => 'No audit logs found.';
+
+  @override
+  String get tableQrAction => 'Table QR';
+
+  @override
+  String get tableQrTitle => 'Scan or Enter Table QR';
+
+  @override
+  String get tableQrHint =>
+      'Enter the QR token on your table stand to order dine-in without signing in.';
+
+  @override
+  String get tableQrTokenLabel => 'Table QR Token';
+
+  @override
+  String get tableQrConnect => 'Start Table Order';
+
+  @override
+  String tableQrActiveBanner(String tableCode, String outletName) {
+    return 'Table $tableCode • $outletName';
+  }
+
+  @override
+  String get tableQrLeave => 'Leave';
+
+  @override
+  String get tableQrInvalidError => 'Table QR token not found or inactive.';
+
+  @override
+  String get tableQrGuestNote =>
+      'Ordering for dine-in via Table QR — no sign-in required.';
+
+  @override
+  String get pickupBoardTitle => 'Order Pickup Status';
+
+  @override
+  String get pickupBoardLaunchAction => 'Pickup Board';
+
+  @override
+  String get pickupPreparingColumn => 'Preparing';
+
+  @override
+  String get pickupReadyColumn => 'Ready for Pickup';
+
+  @override
+  String get pickupEmptyPreparing => 'No orders in preparation right now.';
+
+  @override
+  String get pickupEmptyReady => 'No orders waiting for pickup yet.';
+
+  @override
+  String get pickupReadyBannerNote =>
+      'Please show your ticket number at the counter.';
 }

@@ -1035,4 +1035,57 @@ class RamuLocalizationsId extends RamuLocalizations {
 
   @override
   String get auditEmpty => 'Tidak ada log audit ditemukan.';
+
+  @override
+  String get tableQrAction => 'QR Meja';
+
+  @override
+  String get tableQrTitle => 'Pindai atau Masukkan QR Meja';
+
+  @override
+  String get tableQrHint =>
+      'Masukkan kode QR di meja Anda untuk pesan dine-in tanpa perlu masuk.';
+
+  @override
+  String get tableQrTokenLabel => 'Token QR Meja';
+
+  @override
+  String get tableQrConnect => 'Mulai Pesan Meja';
+
+  @override
+  String tableQrActiveBanner(String tableCode, String outletName) {
+    return 'Meja $tableCode • $outletName';
+  }
+
+  @override
+  String get tableQrLeave => 'Keluar';
+
+  @override
+  String get tableQrInvalidError =>
+      'Token QR meja tidak ditemukan atau tidak aktif.';
+
+  @override
+  String get tableQrGuestNote =>
+      'Memesan dine-in melalui QR Meja — tanpa perlu login.';
+
+  @override
+  String get pickupBoardTitle => 'Status Pengambilan Pesanan';
+
+  @override
+  String get pickupBoardLaunchAction => 'Layar Antrean';
+
+  @override
+  String get pickupPreparingColumn => 'Sedang Disiapkan';
+
+  @override
+  String get pickupReadyColumn => 'Siap Diambil';
+
+  @override
+  String get pickupEmptyPreparing => 'Belum ada pesanan yang sedang disiapkan.';
+
+  @override
+  String get pickupEmptyReady => 'Belum ada pesanan siap diambil.';
+
+  @override
+  String get pickupReadyBannerNote => 'Tunjukkan nomor tiket Anda di konter.';
 }
