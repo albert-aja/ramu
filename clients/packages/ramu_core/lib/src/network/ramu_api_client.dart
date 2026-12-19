@@ -7,10 +7,13 @@ import '../models/api_response.dart';
 import '../models/health_response.dart';
 import '../models/inventory_dto.dart';
 import '../models/kds_dto.dart';
+import '../models/loyalty_dto.dart';
 import '../models/menu_dto.dart';
 import '../models/order_dto.dart';
 import '../models/outlet_dto.dart';
 import '../models/payment_dto.dart';
+import '../models/promo_dto.dart';
+import '../models/reservation_dto.dart';
 import '../models/table_dto.dart';
 import '../models/user_profile_dto.dart';
 import 'auth_token_interceptor.dart';
@@ -422,6 +425,153 @@ class RamuApiClient {
       return _unwrap(
         response,
         (raw) => KdsStatusUpdateDto.fromJson(raw! as Map<String, dynamic>),
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
+  Future<List<PromoDto>> fetchPromos({String? outletId}) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/public/promos',
+        queryParameters: <String, dynamic>{
+          if (outletId != null) 'outletId': outletId,
+        },
+      );
+      return _unwrap(
+        response,
+        (raw) => (raw! as List<dynamic>)
+            .map((e) => PromoDto.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
+  Future<List<RewardDto>> fetchPublicRewards() async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>('/public/rewards');
+      return _unwrap(
+        response,
+        (raw) => (raw! as List<dynamic>)
+            .map((e) => RewardDto.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
+  Future<CustomerLoyaltyDto> fetchCustomerLoyalty({
+    int page = 1,
+    int size = 20,
+  }) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/customer/loyalty',
+        queryParameters: <String, dynamic>{'page': page, 'size': size},
+      );
+      return _unwrap(
+        response,
+        (raw) => CustomerLoyaltyDto.fromJson(raw! as Map<String, dynamic>),
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
+  Future<CustomerCouponDto> redeemReward(String rewardId) async {
+    try {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/customer/rewards/$rewardId/redeem',
+      );
+      return _unwrap(
+        response,
+        (raw) => CustomerCouponDto.fromJson(raw! as Map<String, dynamic>),
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
+  Future<OrderDetailDto> createCustomerOrder(
+    CreateOrderPayload payload, {
+    required String idempotencyKey,
+  }) async {
+    try {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/customer/orders',
+        data: payload.toJson(),
+        options: Options(headers: <String, dynamic>{
+          'Idempotency-Key': idempotencyKey,
+        }),
+      );
+      return _unwrap(
+        response,
+        (raw) => OrderDetailDto.fromJson(raw! as Map<String, dynamic>),
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
+  Future<List<OrderDto>> fetchCustomerOrders() async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>('/customer/orders');
+      return _unwrap(
+        response,
+        (raw) => (raw! as List<dynamic>)
+            .map((e) => OrderDto.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
+  Future<OrderDetailDto> getCustomerOrder(String orderId) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/customer/orders/$orderId',
+      );
+      return _unwrap(
+        response,
+        (raw) => OrderDetailDto.fromJson(raw! as Map<String, dynamic>),
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
+  Future<ReservationDto> createCustomerReservation(
+    CreateReservationPayload payload,
+  ) async {
+    try {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/customer/reservations',
+        data: payload.toJson(),
+      );
+      return _unwrap(
+        response,
+        (raw) => ReservationDto.fromJson(raw! as Map<String, dynamic>),
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
+  Future<List<ReservationDto>> fetchCustomerReservations() async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/customer/reservations',
+      );
+      return _unwrap(
+        response,
+        (raw) => (raw! as List<dynamic>)
+            .map((e) => ReservationDto.fromJson(e as Map<String, dynamic>))
+            .toList(),
       );
     } on DioException catch (e) {
       _rethrowDio(e);

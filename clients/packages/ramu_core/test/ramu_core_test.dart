@@ -221,4 +221,83 @@ void main() {
     expect(idr, contains('45'));
     expect(usd, contains('USD 12.50'));
   });
+
+  test('parses PromoDto', () {
+    final promo = PromoDto.fromJson(<String, dynamic>{
+      'id': 'pr-1',
+      'outletId': null,
+      'title': 'Launch Promo',
+      'body': 'Welcome!',
+      'startsAt': '2026-12-19T00:00:00Z',
+      'endsAt': '2026-12-31T23:59:59Z',
+      'isActive': true,
+    });
+    expect(promo.isGlobal, isTrue);
+    expect(promo.title, 'Launch Promo');
+  });
+
+  test('parses CustomerLoyaltyDto with PageResponse ledger and coupons', () {
+    final loyalty = CustomerLoyaltyDto.fromJson(<String, dynamic>{
+      'customerId': 'cust-1',
+      'pointsBalance': 120,
+      'ledger': <String, dynamic>{
+        'items': [
+          <String, dynamic>{
+            'id': 'led-1',
+            'customerId': 'cust-1',
+            'entryType': 'earn',
+            'pointsDelta': 20,
+            'balanceAfter': 120,
+            'reason': 'Order earn',
+            'createdAt': '2026-12-19T12:00:00Z',
+          },
+        ],
+        'page': 1,
+        'size': 20,
+        'total': 1,
+        'totalPages': 1,
+      },
+      'coupons': [
+        <String, dynamic>{
+          'id': 'cpn-1',
+          'code': 'RMU-ABC123',
+          'customerId': 'cust-1',
+          'rewardId': 'rw-1',
+          'rewardType': 'discount_coupon',
+          'discountType': 'fixed',
+          'discountValue': 10000,
+          'status': 'available',
+          'expiresAt': '2027-01-19T00:00:00Z',
+        },
+      ],
+    });
+
+    expect(loyalty.pointsBalance, 120);
+    expect(loyalty.ledgerItems.single.pointsDelta, 20);
+    expect(loyalty.coupons.single.isAvailable, isTrue);
+  });
+
+  test('parses RewardDto and ReservationDto payload', () {
+    final reward = RewardDto.fromJson(<String, dynamic>{
+      'id': 'rw-1',
+      'code': 'RAMU_TOTE',
+      'name': 'Ramu Canvas Tote',
+      'rewardType': 'merch',
+      'pointsCost': 150,
+      'stockLimit': 10,
+      'stockRemaining': 0,
+      'validDays': 30,
+      'isActive': true,
+    });
+    expect(reward.isOutOfStock, isTrue);
+
+    final payload = CreateReservationPayload(
+      outletId: 'out-1',
+      guestName: 'Ayu',
+      partySize: 4,
+      reservedFor: DateTime.utc(2026, 12, 20, 12, 0),
+    );
+    expect(payload.toJson()['partySize'], 4);
+    expect(payload.toJson()['reservedFor'], '2026-12-20T12:00:00.000Z');
+  });
 }

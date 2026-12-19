@@ -49,3 +49,35 @@ Catalog of recommended mascot expressions and poses aligned with implemented Ram
 | Ticket `preparing` | Ramu Barista/Kitchen Mascot | Determined focus | Steaming milk pitcher / plating croissant | Conveys active motion |
 | Order promoted to `ready` | Ramu Barista Mascot | Excited proud grin | Ringing service bell with steaming tray | Celebrates parent order roll-up |
 | Offline / polling fallback | Ramu Tech Mascot | Calm patient look | Holding small radio antenna syncing arrows | Explains auto-poll 10s mode |
+
+---
+
+## Phase 3 — Customer Mobile App
+
+### 1. Customer Auth & Outlet Selection (`CustomerAuthSheet`, `MobileMenuTab`)
+| UI State / Moment | Mascot | Expression | Pose / Prop | Notes |
+|---|---|---|---|---|
+| Guest welcome / sign-in sheet | Ramu Barista Mascot | Warm, inviting smile | Holding steaming takeaway cup and waving | Encourages sign-up without blocking browsing |
+| Outlet picker modal | Ramu Guide Mascot | Helpful, bright smile | Pointing at mini cafe map pin | Friendly outlet switching cue |
+| Outlet switch cart-clear notice | Ramu Guide Mascot | Gentle heads-up glance | Holding small broom/empty basket | Communicates cart reset softly |
+
+### 2. Checkout, Promos & Loyalty (`MobileCartCheckoutSheet`, `MobilePromosTab`, `MobileRewardsTab`)
+| UI State / Moment | Mascot | Expression | Pose / Prop | Notes |
+|---|---|---|---|---|
+| Order placed (pay at counter) | Ramu Barista Mascot | Happy, reassuring grin | Holding numbered pickup ticket & waving toward counter | Sets clear payment expectation |
+| Active promo banner / news | Ramu Promo Mascot | Enthusiastic wink | Holding megaphone / coffee coupon ribbon | Draws eye to global & outlet deals |
+| No active promos | Ramu Promo Mascot | Relaxed smile | Sipping latte on sofa | Clean calm empty state |
+| High points balance | Ramu Rewards Mascot | Sparkling proud grin | Holding golden coffee bean stars | Celebrates loyalty progress |
+| Reward redeemed success | Ramu Rewards Mascot | Celebratory cheer | Tossing confetti + holding voucher ticket | Reinforces instant coupon issuance |
+| Reward out of stock / low points | Ramu Rewards Mascot | Encouraging smile | Holding "Keep Brewing!" mini card | Keeps tone positive |
+| Coupon applied to cart | Ramu Cashier Mascot | Satisfied wink | Clipping ticket onto order bag | Confirms discount attached |
+| Empty coupon wallet / ledger | Ramu Rewards Mascot | Curious inviting look | Holding empty ribbon folder | Invites browsing catalog |
+
+### 3. Live Orders & Reservations (`MobileOrdersTab`, `MobileReservationsTab`)
+| UI State / Moment | Mascot | Expression | Pose / Prop | Notes |
+|---|---|---|---|---|
+| No orders yet | Ramu Barista Mascot | Friendly wave | Holding blank coffee sleeve | Nudges back to Menu tab |
+| Live order tracking | Ramu Barista Mascot | Energetic focused smile | Watching timer bell beside steaming cup | Matches `order_status_events` Realtime badge |
+| Book a table form | Ramu Host Mascot | Welcoming polite bow | Holding table reservation card & tiny vase | Sets warm hospitality mood |
+| Reservation requested success | Ramu Host Mascot | Beaming nod | Placing "RESERVED" wooden block on table | Confirms booking request |
+| No reservations yet | Ramu Host Mascot | Calm inviting smile | Pulling out cozy cafe chair | Invites booking next visit |

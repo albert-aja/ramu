@@ -62,6 +62,27 @@ class AuthController extends Notifier<AuthSessionState> {
     }
   }
 
+  Future<void> signUpWithSupabase({
+    required String email,
+    required String password,
+  }) async {
+    state = state.copyWith(isLoading: true, clearError: true);
+    try {
+      final authResponse = await Supabase.instance.client.auth
+          .signUp(email: email.trim(), password: password);
+      final token = authResponse.session?.accessToken;
+      if (token == null || token.isEmpty) {
+        state = const AuthSessionState();
+        return;
+      }
+      state = state.copyWith(accessToken: token, isLoading: true);
+      final me = await ref.read(ramuApiClientProvider).fetchMe();
+      state = AuthSessionState(accessToken: token, profile: me);
+    } catch (e) {
+      state = AuthSessionState(errorMessage: e.toString());
+    }
+  }
+
   Future<void> signInDev(String email) async {
     state = state.copyWith(isLoading: true, clearError: true);
     try {

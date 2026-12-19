@@ -461,4 +461,278 @@ class RamuLocalizationsEn extends RamuLocalizations {
   String kdsOrderPromotedReady(String code) {
     return 'Order $code is now READY!';
   }
+
+  @override
+  String get customerLoginTitle => 'Welcome to Ramu';
+
+  @override
+  String get customerLoginSubtitle =>
+      'Sign in to place orders, earn points, redeem rewards, and book tables.';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get switchToSignUp => 'New here? Create an account';
+
+  @override
+  String get switchToSignIn => 'Already have an account? Sign in';
+
+  @override
+  String get signInRequiredTitle => 'Sign in to continue';
+
+  @override
+  String get signInRequiredBody =>
+      'Use your Ramu member account to access this feature.';
+
+  @override
+  String get customerDevHint =>
+      'Supabase is not configured. Tap below to sign in with the seeded dev customer.';
+
+  @override
+  String get customerOnlyWarning => 'Please sign in with a customer account.';
+
+  @override
+  String signedInAs(String name) {
+    return 'Signed in as $name';
+  }
+
+  @override
+  String get navMenu => 'Menu';
+
+  @override
+  String get navPromos => 'Promos';
+
+  @override
+  String get navRewards => 'Rewards';
+
+  @override
+  String get navOrders => 'Orders';
+
+  @override
+  String get navReserve => 'Reserve';
+
+  @override
+  String get chooseOutlet => 'Change';
+
+  @override
+  String get outletPickerTitle => 'Choose Outlet';
+
+  @override
+  String get outletSwitchClearsCart =>
+      'Switching outlets clears your current cart.';
+
+  @override
+  String get viewCart => 'View Cart';
+
+  @override
+  String get checkoutTitle => 'Checkout';
+
+  @override
+  String get selectCoupon => 'Coupon';
+
+  @override
+  String get noCouponApplied => 'No coupon';
+
+  @override
+  String get placeOrder => 'Place Order';
+
+  @override
+  String orderPlacedTitle(String code) {
+    return 'Order Placed — $code';
+  }
+
+  @override
+  String get orderPlacedNote =>
+      'Pay at the cashier counter to send your order to the bar & kitchen.';
+
+  @override
+  String orderDetailTitle(String code) {
+    return 'Order Details — $code';
+  }
+
+  @override
+  String get orderItemsTitle => 'Items';
+
+  @override
+  String get promosTitle => 'Promos & News';
+
+  @override
+  String get promosEmpty => 'No active promos at the moment.';
+
+  @override
+  String get promoGlobalBadge => 'All Outlets';
+
+  @override
+  String get promoOutletBadge => 'This Outlet';
+
+  @override
+  String promoValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get loyaltyBalanceLabel => 'Points Balance';
+
+  @override
+  String pointsUnit(int points) {
+    return '$points pts';
+  }
+
+  @override
+  String get rewardsCatalogTab => 'Catalog';
+
+  @override
+  String get myCouponsTab => 'My Coupons';
+
+  @override
+  String get pointsHistoryTab => 'History';
+
+  @override
+  String get rewardsEmpty => 'No active rewards right now.';
+
+  @override
+  String get redeemAction => 'Redeem';
+
+  @override
+  String get redeemConfirmTitle => 'Redeem Reward';
+
+  @override
+  String redeemConfirmBody(int points, String name) {
+    return 'Spend $points pts for $name?';
+  }
+
+  @override
+  String redeemSuccessToast(String code) {
+    return 'Redeemed! Coupon code: $code';
+  }
+
+  @override
+  String get insufficientPoints => 'Not enough points';
+
+  @override
+  String get outOfStock => 'Out of stock';
+
+  @override
+  String stockLeftLabel(int count) {
+    return '$count left';
+  }
+
+  @override
+  String get couponAvailable => 'Available';
+
+  @override
+  String get couponUsed => 'Used';
+
+  @override
+  String get couponExpired => 'Expired';
+
+  @override
+  String couponExpiresOn(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String get applyCouponToCart => 'Apply to Cart';
+
+  @override
+  String couponAppliedToast(String code) {
+    return 'Coupon $code applied to cart.';
+  }
+
+  @override
+  String get noCouponsYet => 'No coupons redeemed yet.';
+
+  @override
+  String get noPointsHistoryYet => 'No points activity yet.';
+
+  @override
+  String get ledgerEarn => 'Earned';
+
+  @override
+  String get ledgerRedeem => 'Redeemed';
+
+  @override
+  String get ledgerExpire => 'Expired';
+
+  @override
+  String get ledgerAdjust => 'Adjusted';
+
+  @override
+  String get signInForRewardsPrompt =>
+      'Sign in to view your points balance, redeem rewards, and manage coupons.';
+
+  @override
+  String get myOrdersTitle => 'My Orders';
+
+  @override
+  String get myOrdersEmpty => 'You have not placed any orders yet.';
+
+  @override
+  String get orderLiveBadge => 'Live Updates';
+
+  @override
+  String pointsEarnedTag(int points) {
+    return '+$points pts';
+  }
+
+  @override
+  String get signInForOrdersPrompt => 'Sign in to view and track your orders.';
+
+  @override
+  String get reservationsTitle => 'Table Reservations';
+
+  @override
+  String get newReservationTitle => 'Book a Table';
+
+  @override
+  String get bookTableAction => 'Book Table';
+
+  @override
+  String get guestNameLabel => 'Guest Name';
+
+  @override
+  String get guestPhoneLabel => 'Phone (optional)';
+
+  @override
+  String get partySizeLabel => 'Party Size';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String get timeLabel => 'Time';
+
+  @override
+  String get reservationNotesLabel => 'Special requests (optional)';
+
+  @override
+  String reservationBookedToast(String name) {
+    return 'Reservation requested for $name.';
+  }
+
+  @override
+  String get noReservationsYet => 'No table reservations yet.';
+
+  @override
+  String get resStatusPending => 'Pending';
+
+  @override
+  String get resStatusConfirmed => 'Confirmed';
+
+  @override
+  String get resStatusSeated => 'Seated';
+
+  @override
+  String get resStatusCancelled => 'Cancelled';
+
+  @override
+  String get resStatusNoShow => 'No-show';
+
+  @override
+  String get guestNameRequired => 'Please enter a guest name.';
+
+  @override
+  String get signInForReservationsPrompt =>
+      'Sign in to book a table and track your reservations.';
 }

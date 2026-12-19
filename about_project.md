@@ -68,13 +68,33 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
    - **Live KDS Board (`KdsBoardView`)**: Station filters (`All`, `Bar`, `Kitchen`, `Retail`), `Realtime Live` vs `Auto-Poll 10s` badge, elapsed minutes, modifier & note display, single-tap status advancement (`queued -> preparing -> ready -> served`) with snackbar celebration on parent order roll-up to `ready`.
    - Covered by widget tests (`apps/pos/test/widget_test.dart`): login EN/ID toggle, cashier POS + 86 block + split payment w/ points & low-stock alerts, barista KDS landing + station filter + item status advance.
 
+### Phase 3 — Customer Mobile App UI (`ramu_core` + `apps/mobile`)
+
+1. **Shared `ramu_core` Customer Extensions**
+   - Added DTOs: `PromoDto`, `RewardDto`, `CustomerCouponDto`, `LoyaltyLedgerEntryDto`, `CustomerLoyaltyDto` (parses `PageResponse` ledger items), `ReservationDto`, `CreateReservationPayload`.
+   - Added `CustomerOrderRealtimeService` subscribing read-only to `public.order_status_events` scoped by `customer_auth_user_id`.
+   - Expanded `RamuApiClient` with customer endpoints (`fetchPromos`, `fetchPublicRewards`, `fetchCustomerLoyalty`, `redeemReward`, `createCustomerOrder`, `fetchCustomerOrders`, `getCustomerOrder`, `createCustomerReservation`, `fetchCustomerReservations`).
+   - Added `signUpWithSupabase` to `AuthController`.
+   - Expanded EN/ID localization (`app_en.arb` & `app_id.arb`) covering all customer navigation, checkout, promo, loyalty, coupon, order tracking, and reservation copy. Zero hardcoded UI strings.
+   - Added `ramu_core` unit tests covering `PromoDto`, `CustomerLoyaltyDto`, `RewardDto`, and `CreateReservationPayload`.
+
+2. **Customer Mobile App (`clients/apps/mobile`)**
+   - **Shell & Auth (`MobileShellScreen`, `CustomerAuthSheet`)**: 5-tab Material 3 `NavigationBar` (`Menu`, `Promos`, `Rewards`, `Orders`, `Reserve`), live EN/ID toggle, guest browsing on Menu/Promos/Rewards catalog, and modal Sign In / Sign Up sheet (Supabase Auth when configured; dev quick-login for `member@ramu.cafe` when unconfigured).
+   - **Outlet Selector & Menu (`MobileMenuTab`, `MobileModifierSheet`)**: Active outlet header with picker modal (switching outlets clears cart), category chips, effective price & override strikethrough, disabled `86 / Sold Out` cards, and grouped modifier bottom sheet.
+   - **Cart & Checkout (`MobileCartCheckoutSheet`)**: `Pickup` / `Dine-In` segmented selector (no delivery yet), table dropdown for Dine-In, line qty steppers, available coupon dropdown + manual code entry, order notes, estimated subtotal + server-pricing disclaimer, idempotent `POST /api/v1/customer/orders` (`channel: mobile_app`), and Order Placed confirmation dialog with authoritative server totals & pay-at-counter note.
+   - **Promos (`MobilePromosTab`)**: Pull-to-refresh feed displaying active global and outlet-scoped promos with valid-until dates.
+   - **Loyalty, Rewards & Coupons (`MobileRewardsTab`)**: Balance hero card + 3-section switcher (`Catalog`, `My Coupons`, `History`). Supports atomic `redeemReward` with confirmation dialog, coupon wallet with one-tap `Apply to Cart`, and immutable points ledger history.
+   - **Live Order Tracking (`MobileOrdersTab`)**: Realtime `order_status_events` subscription when Supabase is active, pull-to-refresh list, points-earned tag, and order detail modal showing items & modifiers.
+   - **Table Reservations (`MobileReservationsTab`)**: Customer reservation list with status badges and bottom-sheet booking form (prefilled guest name/phone, party size stepper, date/time pickers, optional table picker, notes).
+   - Covered by 4 widget tests (`apps/mobile/test/widget_test.dart`): EN/ID toggle, 86 block + coupon checkout, reward redemption, promos & reservation booking.
+
 ---
 
 ## Todo List (Next Phases)
 
-- [ ] **Phase 3 — Customer Mobile App UI**: Outlet selector, menu browser with modifiers, dine-in/pickup checkout, loyalty points & rewards redemption, coupon wallet, promos feed, and table reservations.
 - [ ] **Phase 4 — Back-Office Management UI**: Multi-outlet inventory dashboard with low-stock badges, recipe/BOM editor, PO & inter-outlet transfer workflows, 86/price override matrix, HR staff/shift scheduling & clock-in/out, promos/rewards CRUD, finance ledger + P&L charts, and audit log viewer.
 - [ ] **Phase 5 — Future Hooks**: Table QR dine-in ordering flow (`channel = table_qr`) and lightweight public pickup status display board.
+- [ ] **Customer Menu/Promo Storage Images**: Render public Supabase Storage thumbnails from `menu-images`, `promo-banners`, and `merch-images` buckets via `CachedNetworkImage` with graceful placeholder fallbacks.
 - [ ] **POS Receipt Printing & Hold/Park UX**: Add thermal ESC/POS / browser print preview receipt layout and quick order-note templates for peak cafe rush hours.
 - [ ] **POS Shift Clock-In/Out Quick Bar**: Surface active `staff_shifts` clock-in/out action directly inside the POS shell header using existing `/api/v1/pos/shifts/{id}/clock-in|out` endpoints.
 - [ ] **KDS Audio Chime & Ticket Age Urgency Colors**: Add configurable chime on new `order_status_events` insert and amber/red card borders past SLA prep thresholds (e.g. >5m bar, >10m kitchen).

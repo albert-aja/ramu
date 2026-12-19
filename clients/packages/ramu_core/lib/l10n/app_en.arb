@@ -224,5 +224,147 @@
     "placeholders": {
       "code": { "type": "String" }
     }
-  }
+  },
+  "customerLoginTitle": "Welcome to Ramu",
+  "customerLoginSubtitle": "Sign in to place orders, earn points, redeem rewards, and book tables.",
+  "createAccount": "Create Account",
+  "switchToSignUp": "New here? Create an account",
+  "switchToSignIn": "Already have an account? Sign in",
+  "signInRequiredTitle": "Sign in to continue",
+  "signInRequiredBody": "Use your Ramu member account to access this feature.",
+  "customerDevHint": "Supabase is not configured. Tap below to sign in with the seeded dev customer.",
+  "customerOnlyWarning": "Please sign in with a customer account.",
+  "signedInAs": "Signed in as {name}",
+  "@signedInAs": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "navMenu": "Menu",
+  "navPromos": "Promos",
+  "navRewards": "Rewards",
+  "navOrders": "Orders",
+  "navReserve": "Reserve",
+  "chooseOutlet": "Change",
+  "outletPickerTitle": "Choose Outlet",
+  "outletSwitchClearsCart": "Switching outlets clears your current cart.",
+  "viewCart": "View Cart",
+  "checkoutTitle": "Checkout",
+  "selectCoupon": "Coupon",
+  "noCouponApplied": "No coupon",
+  "placeOrder": "Place Order",
+  "orderPlacedTitle": "Order Placed — {code}",
+  "@orderPlacedTitle": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "orderPlacedNote": "Pay at the cashier counter to send your order to the bar & kitchen.",
+  "orderDetailTitle": "Order Details — {code}",
+  "@orderDetailTitle": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "orderItemsTitle": "Items",
+  "promosTitle": "Promos & News",
+  "promosEmpty": "No active promos at the moment.",
+  "promoGlobalBadge": "All Outlets",
+  "promoOutletBadge": "This Outlet",
+  "promoValidUntil": "Valid until {date}",
+  "@promoValidUntil": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "loyaltyBalanceLabel": "Points Balance",
+  "pointsUnit": "{points} pts",
+  "@pointsUnit": {
+    "placeholders": {
+      "points": { "type": "int" }
+    }
+  },
+  "rewardsCatalogTab": "Catalog",
+  "myCouponsTab": "My Coupons",
+  "pointsHistoryTab": "History",
+  "rewardsEmpty": "No active rewards right now.",
+  "redeemAction": "Redeem",
+  "redeemConfirmTitle": "Redeem Reward",
+  "redeemConfirmBody": "Spend {points} pts for {name}?",
+  "@redeemConfirmBody": {
+    "placeholders": {
+      "points": { "type": "int" },
+      "name": { "type": "String" }
+    }
+  },
+  "redeemSuccessToast": "Redeemed! Coupon code: {code}",
+  "@redeemSuccessToast": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "insufficientPoints": "Not enough points",
+  "outOfStock": "Out of stock",
+  "stockLeftLabel": "{count} left",
+  "@stockLeftLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "couponAvailable": "Available",
+  "couponUsed": "Used",
+  "couponExpired": "Expired",
+  "couponExpiresOn": "Expires {date}",
+  "@couponExpiresOn": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "applyCouponToCart": "Apply to Cart",
+  "couponAppliedToast": "Coupon {code} applied to cart.",
+  "@couponAppliedToast": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "noCouponsYet": "No coupons redeemed yet.",
+  "noPointsHistoryYet": "No points activity yet.",
+  "ledgerEarn": "Earned",
+  "ledgerRedeem": "Redeemed",
+  "ledgerExpire": "Expired",
+  "ledgerAdjust": "Adjusted",
+  "signInForRewardsPrompt": "Sign in to view your points balance, redeem rewards, and manage coupons.",
+  "myOrdersTitle": "My Orders",
+  "myOrdersEmpty": "You have not placed any orders yet.",
+  "orderLiveBadge": "Live Updates",
+  "pointsEarnedTag": "+{points} pts",
+  "@pointsEarnedTag": {
+    "placeholders": {
+      "points": { "type": "int" }
+    }
+  },
+  "signInForOrdersPrompt": "Sign in to view and track your orders.",
+  "reservationsTitle": "Table Reservations",
+  "newReservationTitle": "Book a Table",
+  "bookTableAction": "Book Table",
+  "guestNameLabel": "Guest Name",
+  "guestPhoneLabel": "Phone (optional)",
+  "partySizeLabel": "Party Size",
+  "dateLabel": "Date",
+  "timeLabel": "Time",
+  "reservationNotesLabel": "Special requests (optional)",
+  "reservationBookedToast": "Reservation requested for {name}.",
+  "@reservationBookedToast": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "noReservationsYet": "No table reservations yet.",
+  "resStatusPending": "Pending",
+  "resStatusConfirmed": "Confirmed",
+  "resStatusSeated": "Seated",
+  "resStatusCancelled": "Cancelled",
+  "resStatusNoShow": "No-show",
+  "guestNameRequired": "Please enter a guest name.",
+  "signInForReservationsPrompt": "Sign in to book a table and track your reservations."
 }

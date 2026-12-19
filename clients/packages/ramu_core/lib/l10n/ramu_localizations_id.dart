@@ -462,4 +462,279 @@ class RamuLocalizationsId extends RamuLocalizations {
   String kdsOrderPromotedReady(String code) {
     return 'Pesanan $code sekarang SIAP!';
   }
+
+  @override
+  String get customerLoginTitle => 'Selamat Datang di Ramu';
+
+  @override
+  String get customerLoginSubtitle =>
+      'Masuk untuk memesan, mengumpulkan poin, menukar hadiah, dan memesan meja.';
+
+  @override
+  String get createAccount => 'Buat Akun';
+
+  @override
+  String get switchToSignUp => 'Belum punya akun? Daftar';
+
+  @override
+  String get switchToSignIn => 'Sudah punya akun? Masuk';
+
+  @override
+  String get signInRequiredTitle => 'Masuk untuk melanjutkan';
+
+  @override
+  String get signInRequiredBody =>
+      'Gunakan akun member Ramu Anda untuk mengakses fitur ini.';
+
+  @override
+  String get customerDevHint =>
+      'Supabase belum dikonfigurasi. Ketuk di bawah untuk masuk dengan akun dev.';
+
+  @override
+  String get customerOnlyWarning => 'Silakan masuk dengan akun pelanggan.';
+
+  @override
+  String signedInAs(String name) {
+    return 'Masuk sebagai $name';
+  }
+
+  @override
+  String get navMenu => 'Menu';
+
+  @override
+  String get navPromos => 'Promo';
+
+  @override
+  String get navRewards => 'Hadiah';
+
+  @override
+  String get navOrders => 'Pesanan';
+
+  @override
+  String get navReserve => 'Reservasi';
+
+  @override
+  String get chooseOutlet => 'Ganti';
+
+  @override
+  String get outletPickerTitle => 'Pilih Gerai';
+
+  @override
+  String get outletSwitchClearsCart =>
+      'Mengganti gerai akan mengosongkan keranjang Anda.';
+
+  @override
+  String get viewCart => 'Lihat Keranjang';
+
+  @override
+  String get checkoutTitle => 'Checkout';
+
+  @override
+  String get selectCoupon => 'Kupon';
+
+  @override
+  String get noCouponApplied => 'Tanpa kupon';
+
+  @override
+  String get placeOrder => 'Buat Pesanan';
+
+  @override
+  String orderPlacedTitle(String code) {
+    return 'Pesanan Dibuat — $code';
+  }
+
+  @override
+  String get orderPlacedNote =>
+      'Bayar di kasir untuk meneruskan pesanan ke bar & dapur.';
+
+  @override
+  String orderDetailTitle(String code) {
+    return 'Detail Pesanan — $code';
+  }
+
+  @override
+  String get orderItemsTitle => 'Daftar Item';
+
+  @override
+  String get promosTitle => 'Promo & Berita';
+
+  @override
+  String get promosEmpty => 'Belum ada promo aktif saat ini.';
+
+  @override
+  String get promoGlobalBadge => 'Semua Gerai';
+
+  @override
+  String get promoOutletBadge => 'Gerai Ini';
+
+  @override
+  String promoValidUntil(String date) {
+    return 'Berlaku hingga $date';
+  }
+
+  @override
+  String get loyaltyBalanceLabel => 'Saldo Poin';
+
+  @override
+  String pointsUnit(int points) {
+    return '$points poin';
+  }
+
+  @override
+  String get rewardsCatalogTab => 'Katalog';
+
+  @override
+  String get myCouponsTab => 'Kupon Saya';
+
+  @override
+  String get pointsHistoryTab => 'Riwayat';
+
+  @override
+  String get rewardsEmpty => 'Belum ada hadiah aktif saat ini.';
+
+  @override
+  String get redeemAction => 'Tukar';
+
+  @override
+  String get redeemConfirmTitle => 'Tukar Hadiah';
+
+  @override
+  String redeemConfirmBody(int points, String name) {
+    return 'Gunakan $points poin untuk $name?';
+  }
+
+  @override
+  String redeemSuccessToast(String code) {
+    return 'Berhasil ditukar! Kode kupon: $code';
+  }
+
+  @override
+  String get insufficientPoints => 'Poin tidak cukup';
+
+  @override
+  String get outOfStock => 'Stok habis';
+
+  @override
+  String stockLeftLabel(int count) {
+    return 'Sisa $count';
+  }
+
+  @override
+  String get couponAvailable => 'Tersedia';
+
+  @override
+  String get couponUsed => 'Terpakai';
+
+  @override
+  String get couponExpired => 'Kedaluwarsa';
+
+  @override
+  String couponExpiresOn(String date) {
+    return 'Berlaku s.d. $date';
+  }
+
+  @override
+  String get applyCouponToCart => 'Pakai di Keranjang';
+
+  @override
+  String couponAppliedToast(String code) {
+    return 'Kupon $code diterapkan ke keranjang.';
+  }
+
+  @override
+  String get noCouponsYet => 'Belum ada kupon yang ditukar.';
+
+  @override
+  String get noPointsHistoryYet => 'Belum ada riwayat poin.';
+
+  @override
+  String get ledgerEarn => 'Didapat';
+
+  @override
+  String get ledgerRedeem => 'Ditukar';
+
+  @override
+  String get ledgerExpire => 'Kedaluwarsa';
+
+  @override
+  String get ledgerAdjust => 'Penyesuaian';
+
+  @override
+  String get signInForRewardsPrompt =>
+      'Masuk untuk melihat saldo poin, menukar hadiah, dan mengelola kupon.';
+
+  @override
+  String get myOrdersTitle => 'Pesanan Saya';
+
+  @override
+  String get myOrdersEmpty => 'Anda belum membuat pesanan.';
+
+  @override
+  String get orderLiveBadge => 'Update Langsung';
+
+  @override
+  String pointsEarnedTag(int points) {
+    return '+$points poin';
+  }
+
+  @override
+  String get signInForOrdersPrompt =>
+      'Masuk untuk melihat dan memantau pesanan Anda.';
+
+  @override
+  String get reservationsTitle => 'Reservasi Meja';
+
+  @override
+  String get newReservationTitle => 'Pesan Meja';
+
+  @override
+  String get bookTableAction => 'Pesan Meja';
+
+  @override
+  String get guestNameLabel => 'Nama Tamu';
+
+  @override
+  String get guestPhoneLabel => 'Telepon (opsional)';
+
+  @override
+  String get partySizeLabel => 'Jumlah Tamu';
+
+  @override
+  String get dateLabel => 'Tanggal';
+
+  @override
+  String get timeLabel => 'Jam';
+
+  @override
+  String get reservationNotesLabel => 'Permintaan khusus (opsional)';
+
+  @override
+  String reservationBookedToast(String name) {
+    return 'Reservasi diminta untuk $name.';
+  }
+
+  @override
+  String get noReservationsYet => 'Belum ada reservasi meja.';
+
+  @override
+  String get resStatusPending => 'Menunggu';
+
+  @override
+  String get resStatusConfirmed => 'Dikonfirmasi';
+
+  @override
+  String get resStatusSeated => 'Sudah Duduk';
+
+  @override
+  String get resStatusCancelled => 'Dibatalkan';
+
+  @override
+  String get resStatusNoShow => 'Tidak Hadir';
+
+  @override
+  String get guestNameRequired => 'Silakan masukkan nama tamu.';
+
+  @override
+  String get signInForReservationsPrompt =>
+      'Masuk untuk memesan meja dan melihat reservasi Anda.';
 }

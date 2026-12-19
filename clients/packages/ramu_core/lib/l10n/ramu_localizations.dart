@@ -930,6 +930,492 @@ abstract class RamuLocalizations {
   /// In en, this message translates to:
   /// **'Order {code} is now READY!'**
   String kdsOrderPromotedReady(String code);
+
+  /// No description provided for @customerLoginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Ramu'**
+  String get customerLoginTitle;
+
+  /// No description provided for @customerLoginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to place orders, earn points, redeem rewards, and book tables.'**
+  String get customerLoginSubtitle;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccount;
+
+  /// No description provided for @switchToSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Create an account'**
+  String get switchToSignUp;
+
+  /// No description provided for @switchToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get switchToSignIn;
+
+  /// No description provided for @signInRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue'**
+  String get signInRequiredTitle;
+
+  /// No description provided for @signInRequiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your Ramu member account to access this feature.'**
+  String get signInRequiredBody;
+
+  /// No description provided for @customerDevHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Supabase is not configured. Tap below to sign in with the seeded dev customer.'**
+  String get customerDevHint;
+
+  /// No description provided for @customerOnlyWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in with a customer account.'**
+  String get customerOnlyWarning;
+
+  /// No description provided for @signedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {name}'**
+  String signedInAs(String name);
+
+  /// No description provided for @navMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get navMenu;
+
+  /// No description provided for @navPromos.
+  ///
+  /// In en, this message translates to:
+  /// **'Promos'**
+  String get navPromos;
+
+  /// No description provided for @navRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards'**
+  String get navRewards;
+
+  /// No description provided for @navOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get navOrders;
+
+  /// No description provided for @navReserve.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve'**
+  String get navReserve;
+
+  /// No description provided for @chooseOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get chooseOutlet;
+
+  /// No description provided for @outletPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Outlet'**
+  String get outletPickerTitle;
+
+  /// No description provided for @outletSwitchClearsCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Switching outlets clears your current cart.'**
+  String get outletSwitchClearsCart;
+
+  /// No description provided for @viewCart.
+  ///
+  /// In en, this message translates to:
+  /// **'View Cart'**
+  String get viewCart;
+
+  /// No description provided for @checkoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get checkoutTitle;
+
+  /// No description provided for @selectCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon'**
+  String get selectCoupon;
+
+  /// No description provided for @noCouponApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'No coupon'**
+  String get noCouponApplied;
+
+  /// No description provided for @placeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Place Order'**
+  String get placeOrder;
+
+  /// No description provided for @orderPlacedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Placed — {code}'**
+  String orderPlacedTitle(String code);
+
+  /// No description provided for @orderPlacedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay at the cashier counter to send your order to the bar & kitchen.'**
+  String get orderPlacedNote;
+
+  /// No description provided for @orderDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Details — {code}'**
+  String orderDetailTitle(String code);
+
+  /// No description provided for @orderItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get orderItemsTitle;
+
+  /// No description provided for @promosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Promos & News'**
+  String get promosTitle;
+
+  /// No description provided for @promosEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No active promos at the moment.'**
+  String get promosEmpty;
+
+  /// No description provided for @promoGlobalBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'All Outlets'**
+  String get promoGlobalBadge;
+
+  /// No description provided for @promoOutletBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'This Outlet'**
+  String get promoOutletBadge;
+
+  /// No description provided for @promoValidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String promoValidUntil(String date);
+
+  /// No description provided for @loyaltyBalanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Points Balance'**
+  String get loyaltyBalanceLabel;
+
+  /// No description provided for @pointsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} pts'**
+  String pointsUnit(int points);
+
+  /// No description provided for @rewardsCatalogTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog'**
+  String get rewardsCatalogTab;
+
+  /// No description provided for @myCouponsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'My Coupons'**
+  String get myCouponsTab;
+
+  /// No description provided for @pointsHistoryTab.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get pointsHistoryTab;
+
+  /// No description provided for @rewardsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No active rewards right now.'**
+  String get rewardsEmpty;
+
+  /// No description provided for @redeemAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem'**
+  String get redeemAction;
+
+  /// No description provided for @redeemConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem Reward'**
+  String get redeemConfirmTitle;
+
+  /// No description provided for @redeemConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend {points} pts for {name}?'**
+  String redeemConfirmBody(int points, String name);
+
+  /// No description provided for @redeemSuccessToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeemed! Coupon code: {code}'**
+  String redeemSuccessToast(String code);
+
+  /// No description provided for @insufficientPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough points'**
+  String get insufficientPoints;
+
+  /// No description provided for @outOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get outOfStock;
+
+  /// No description provided for @stockLeftLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left'**
+  String stockLeftLabel(int count);
+
+  /// No description provided for @couponAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get couponAvailable;
+
+  /// No description provided for @couponUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get couponUsed;
+
+  /// No description provided for @couponExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get couponExpired;
+
+  /// No description provided for @couponExpiresOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}'**
+  String couponExpiresOn(String date);
+
+  /// No description provided for @applyCouponToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to Cart'**
+  String get applyCouponToCart;
+
+  /// No description provided for @couponAppliedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon {code} applied to cart.'**
+  String couponAppliedToast(String code);
+
+  /// No description provided for @noCouponsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No coupons redeemed yet.'**
+  String get noCouponsYet;
+
+  /// No description provided for @noPointsHistoryYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No points activity yet.'**
+  String get noPointsHistoryYet;
+
+  /// No description provided for @ledgerEarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get ledgerEarn;
+
+  /// No description provided for @ledgerRedeem.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeemed'**
+  String get ledgerRedeem;
+
+  /// No description provided for @ledgerExpire.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get ledgerExpire;
+
+  /// No description provided for @ledgerAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjusted'**
+  String get ledgerAdjust;
+
+  /// No description provided for @signInForRewardsPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to view your points balance, redeem rewards, and manage coupons.'**
+  String get signInForRewardsPrompt;
+
+  /// No description provided for @myOrdersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Orders'**
+  String get myOrdersTitle;
+
+  /// No description provided for @myOrdersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not placed any orders yet.'**
+  String get myOrdersEmpty;
+
+  /// No description provided for @orderLiveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Updates'**
+  String get orderLiveBadge;
+
+  /// No description provided for @pointsEarnedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points} pts'**
+  String pointsEarnedTag(int points);
+
+  /// No description provided for @signInForOrdersPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to view and track your orders.'**
+  String get signInForOrdersPrompt;
+
+  /// No description provided for @reservationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Table Reservations'**
+  String get reservationsTitle;
+
+  /// No description provided for @newReservationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a Table'**
+  String get newReservationTitle;
+
+  /// No description provided for @bookTableAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Table'**
+  String get bookTableAction;
+
+  /// No description provided for @guestNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest Name'**
+  String get guestNameLabel;
+
+  /// No description provided for @guestPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone (optional)'**
+  String get guestPhoneLabel;
+
+  /// No description provided for @partySizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Party Size'**
+  String get partySizeLabel;
+
+  /// No description provided for @dateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get dateLabel;
+
+  /// No description provided for @timeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get timeLabel;
+
+  /// No description provided for @reservationNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Special requests (optional)'**
+  String get reservationNotesLabel;
+
+  /// No description provided for @reservationBookedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Reservation requested for {name}.'**
+  String reservationBookedToast(String name);
+
+  /// No description provided for @noReservationsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No table reservations yet.'**
+  String get noReservationsYet;
+
+  /// No description provided for @resStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get resStatusPending;
+
+  /// No description provided for @resStatusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get resStatusConfirmed;
+
+  /// No description provided for @resStatusSeated.
+  ///
+  /// In en, this message translates to:
+  /// **'Seated'**
+  String get resStatusSeated;
+
+  /// No description provided for @resStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get resStatusCancelled;
+
+  /// No description provided for @resStatusNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'No-show'**
+  String get resStatusNoShow;
+
+  /// No description provided for @guestNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a guest name.'**
+  String get guestNameRequired;
+
+  /// No description provided for @signInForReservationsPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to book a table and track your reservations.'**
+  String get signInForReservationsPrompt;
 }
 
 class _RamuLocalizationsDelegate
