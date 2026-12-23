@@ -257,7 +257,9 @@ public class InventoryService {
 
     @Transactional
     public PurchaseOrder receivePurchaseOrder(UUID poId, UUID actorStaffId, String currencyCode) {
-        PurchaseOrder po = poMapper.selectById(poId);
+        // Row lock so parallel receives see the new status instead of adding stock twice
+        PurchaseOrder po = poMapper.selectOne(new LambdaQueryWrapper<PurchaseOrder>()
+                .eq(PurchaseOrder::getId, poId).last("FOR UPDATE"));
         if (po == null) {
             throw ApiException.notFound("Purchase order not found: " + poId);
         }
@@ -380,7 +382,8 @@ public class InventoryService {
             stock.setQtyOnHand(MoneyUtils.zeroQty());
             stock.setVersion(0);
             stock.setUpdatedAt(now);
-            outletInventoryMapper.insert(stock);
+            // No row to lock yet: let one concurrent insert win, then everyone locks that row
+            outletInventoryMapper.insertIfAbsent(stock);
             stock = outletInventoryMapper.selectForUpdate(outletId, inventoryItemId);
         }
 
@@ -415,7 +418,9 @@ public class InventoryService {
     }
 
     private StockTransfer requireTransfer(UUID id) {
-        StockTransfer tr = transferMapper.selectById(id);
+        // Row lock so parallel ship/receive calls run one at a time
+        StockTransfer tr = transferMapper.selectOne(new LambdaQueryWrapper<StockTransfer>()
+                .eq(StockTransfer::getId, id).last("FOR UPDATE"));
         if (tr == null) {
             throw ApiException.notFound("Stock transfer not found: " + id);
         }
