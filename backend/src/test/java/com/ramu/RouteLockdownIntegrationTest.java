@@ -11,6 +11,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 class RouteLockdownIntegrationTest extends AbstractPostgresIntegrationTest {
@@ -47,4 +48,20 @@ class RouteLockdownIntegrationTest extends AbstractPostgresIntegrationTest {
 
         assertThat(code).isNotIn(401, 403);
     }
+    @Test
+    void missingPublicRouteReturnsNotFound() throws Exception {
+        mockMvc.perform(get("/api/v1/public/nope"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error.code").value("NOT_FOUND"));
+    }
+
+    @Test
+    void missingApiRouteReturnsNotFoundWhenAuthenticated() throws Exception {
+        String jwt = mintJwt(UUID.randomUUID(), "nobody@ramu.test");
+
+        mockMvc.perform(get("/api/v1/nope").header("Authorization", "Bearer " + jwt))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error.code").value("NOT_FOUND"));
+    }
+
 }

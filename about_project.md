@@ -199,7 +199,16 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
    - Public routes are listed explicitly: `/api/v1/health`, `/api/v1/public/**`, Swagger UI, `/v3/api-docs/**`, and `/actuator/health/**` (includes health probes). `/actuator/info` is no longer public.
    - Other `/api/v1/**` routes still require login. Unlisted paths return `401` without a token and `403` with one.
    - Container error dispatches stay allowed so real errors are not masked as `401`/`403`.
-   - Covered by `RouteLockdownIntegrationTest` (11 cases).
+   - Covered by `RouteLockdownIntegrationTest`.
+3. **Unknown Route Returns 404 (`backend`, `GlobalExceptionHandler`)**
+   - A mistyped public or authenticated URL used to answer `500 INTERNAL_ERROR` and log a stack trace, because Spring's `NoResourceFoundException` fell into the catch-all handler.
+   - It now answers `404` with error code `NOT_FOUND` in the standard API envelope. Unlisted paths outside `/api/v1/**` are still stopped by security first (`401`/`403`).
+   - Covered by two more cases in `RouteLockdownIntegrationTest` (13 total).
+4. **Client Mistakes Return 4xx (`backend`, `GlobalExceptionHandler`)**
+   - Wrong HTTP method, unsupported content type, missing request parameter, and a bad path or query value (e.g. non-UUID id) all used to answer `500 INTERNAL_ERROR` and log a stack trace.
+   - They now answer `405` (with the `Allow` header), `415`, `400`, and `400`. Spring's other built-in 4xx errors keep their own status too.
+   - All use error code `VALIDATION_ERROR` in the standard API envelope, so no new client error codes are needed. Real server faults still answer `500` and are logged.
+   - Covered by `ClientErrorStatusIntegrationTest` (4 cases).
 
 ---
 
@@ -225,4 +234,3 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
 - [ ] **Offline POS Order Queue**: POS needs network to create orders. Queue orders locally with idempotency keys (`IdempotencyService` already supports them) and sync when connection returns. Show pending badge in POS header.
 - [ ] **Sales & Staff Performance Dashboard**: Back-office shows P&L but no hourly sales heatmap, top-item ranking, or per-staff sales/shift productivity. Add charts in `apps/admin` finance view, reuse `PnlSummaryResponse` shape.
 - [ ] **Backend Test Gaps for Security Paths**: Integration tests cover pricing, PIN override, KDS, and table QR, but no tests for cross-outlet access denial. Add these before the remaining hardening changes land.
-- [ ] **Unknown Route Returns 500**: `GlobalExceptionHandler` treats Spring `NoResourceFoundException` as a server error, so a mistyped public or authenticated URL answers `500` instead of `404`. Add a dedicated handler returning `404`.
