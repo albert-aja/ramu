@@ -1114,4 +1114,79 @@ class RamuLocalizationsId extends RamuLocalizations {
 
   @override
   String get tableQrScanAgain => 'Pindai Ulang';
+
+  @override
+  String get financeTabPnl => 'Laba Rugi';
+
+  @override
+  String get financeTabPerformance => 'Performa';
+
+  @override
+  String get perfHeatmapTitle => 'Penjualan per Hari dan Jam';
+
+  @override
+  String get perfTopItemsTitle => 'Menu Terlaris';
+
+  @override
+  String get perfTopItemsHint =>
+      'Diurutkan dari jumlah terjual. Nilai sebelum diskon dan pajak.';
+
+  @override
+  String get perfStaffTitle => 'Produktivitas Staf';
+
+  @override
+  String get perfStaffColumn => 'Staf';
+
+  @override
+  String get perfOrdersColumn => 'Pesanan';
+
+  @override
+  String get perfSalesColumn => 'Penjualan';
+
+  @override
+  String get perfHoursColumn => 'Jam';
+
+  @override
+  String get perfPerHourColumn => 'Penjualan / Jam';
+
+  @override
+  String get perfEmpty =>
+      'Tidak ada penjualan atau shift pada rentang tanggal ini.';
+
+  @override
+  String get perfLow => 'Rendah';
+
+  @override
+  String get perfHigh => 'Tinggi';
+
+  @override
+  String get weekdayMon => 'Sen';
+
+  @override
+  String get weekdayTue => 'Sel';
+
+  @override
+  String get weekdayWed => 'Rab';
+
+  @override
+  String get weekdayThu => 'Kam';
+
+  @override
+  String get weekdayFri => 'Jum';
+
+  @override
+  String get weekdaySat => 'Sab';
+
+  @override
+  String get weekdaySun => 'Min';
+
+  @override
+  String perfCellTooltip(String day, String hour, String sales, int count) {
+    return '$day $hour.00 · $sales · $count pesanan';
+  }
+
+  @override
+  String perfQtySold(int qty) {
+    return '$qty terjual';
+  }
 }

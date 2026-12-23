@@ -3,9 +3,11 @@ package com.ramu.modules.finance.controller;
 import com.ramu.common.ApiResponse;
 import com.ramu.common.PageResponse;
 import com.ramu.config.security.SecurityUtils;
+import com.ramu.modules.finance.dto.PerformanceResponse;
 import com.ramu.modules.finance.dto.PnlSummaryResponse;
 import com.ramu.modules.finance.entity.FinanceLedger;
 import com.ramu.modules.finance.service.FinanceService;
+import com.ramu.modules.finance.service.PerformanceService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -26,6 +28,7 @@ import java.util.UUID;
 public class FinanceController {
 
     private final FinanceService financeService;
+    private final PerformanceService performanceService;
 
     @GetMapping("/ledger")
     @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
@@ -69,6 +72,17 @@ public class FinanceController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate toDate
     ) {
         return ApiResponse.ok(financeService.getPnlSummary(outletId, fromDate, toDate));
+    }
+
+    @GetMapping("/performance")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
+    @Operation(summary = "Hourly sales, top items and staff productivity for a date range")
+    public ApiResponse<PerformanceResponse> performance(
+            @RequestParam(required = false) UUID outletId,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fromDate,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate toDate
+    ) {
+        return ApiResponse.ok(performanceService.getPerformance(outletId, fromDate, toDate));
     }
 
     public record LedgerEntryRequest(

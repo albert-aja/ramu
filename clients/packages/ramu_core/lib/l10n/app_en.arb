@@ -507,5 +507,51 @@
   "tableQrCameraUnavailable": "Camera scanner is unavailable on this device. Enter the table token below instead.",
   "tableQrToggleTorch": "Toggle flashlight",
   "tableQrSwitchCamera": "Switch camera",
-  "tableQrScanAgain": "Scan Again"
+  "tableQrScanAgain": "Scan Again",
+  "financeTabPnl": "Profit & Loss",
+  "financeTabPerformance": "Performance",
+  "perfHeatmapTitle": "Sales by Day and Hour",
+  "perfTopItemsTitle": "Top Items",
+  "perfTopItemsHint": "Ranked by quantity sold. Amounts are before discount and tax.",
+  "perfStaffTitle": "Staff Productivity",
+  "perfStaffColumn": "Staff",
+  "perfOrdersColumn": "Orders",
+  "perfSalesColumn": "Sales",
+  "perfHoursColumn": "Hours",
+  "perfPerHourColumn": "Sales / Hour",
+  "perfEmpty": "No sales or shifts in this date range.",
+  "perfLow": "Low",
+  "perfHigh": "High",
+  "weekdayMon": "Mon",
+  "weekdayTue": "Tue",
+  "weekdayWed": "Wed",
+  "weekdayThu": "Thu",
+  "weekdayFri": "Fri",
+  "weekdaySat": "Sat",
+  "weekdaySun": "Sun",
+  "perfCellTooltip": "{day} {hour}:00 · {sales} · {count} orders",
+  "@perfCellTooltip": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "hour": {
+        "type": "String"
+      },
+      "sales": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "perfQtySold": "{qty} sold",
+  "@perfQtySold": {
+    "placeholders": {
+      "qty": {
+        "type": "int"
+      }
+    }
+  }
 }

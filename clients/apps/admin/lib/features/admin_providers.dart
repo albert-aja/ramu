@@ -38,6 +38,16 @@ final adminPnlProvider = FutureProvider<PnlSummaryDto>((ref) async {
       );
 });
 
+final adminPerformanceProvider = FutureProvider<PerformanceDto>((ref) async {
+  final outletId = ref.watch(adminSelectedOutletIdProvider);
+  final range = ref.watch(adminPnlRangeProvider);
+  return ref.watch(ramuApiClientProvider).fetchPerformance(
+        outletId: outletId,
+        fromDate: range.fromIso,
+        toDate: range.toIso,
+      );
+});
+
 final adminFinanceLedgerProvider =
     FutureProvider<List<FinanceLedgerEntryDto>>((ref) async {
   final outletId = ref.watch(adminSelectedOutletIdProvider);

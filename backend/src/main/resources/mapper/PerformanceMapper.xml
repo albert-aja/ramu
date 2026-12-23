@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ramu.modules.finance.mapper.PerformanceMapper">
+
+    <!-- A sale is a fully paid, not cancelled order; refunded and voided payments do not count. -->
+    <sql id="paidOrders">
+        WITH paid AS (
+            SELECT o.id, o.staff_id, o.paid_at AT TIME ZONE ot.timezone AS local_paid_at, SUM(p.amount) AS amount
+            FROM orders o
+            JOIN outlets ot ON ot.id = o.outlet_id
+            JOIN payments p ON p.order_id = o.id AND p.status = 'paid'
+            WHERE o.paid_at IS NOT NULL
+              AND o.status &lt;&gt; 'cancelled'
+              AND o.business_date BETWEEN #{fromDate} AND #{toDate}
+            <if test="outletId != null">
+              AND o.outlet_id = #{outletId, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}
+            </if>
+            GROUP BY o.id, ot.timezone
+        )
+    </sql>
+
+    <select id="hourlySales" resultType="com.ramu.modules.finance.dto.PerformanceResponse$HourlySales">
+        <include refid="paidOrders"/>
+        SELECT
+            CAST(EXTRACT(ISODOW FROM local_paid_at) AS INTEGER) AS dayOfWeek,
+            CAST(EXTRACT(HOUR FROM local_paid_at) AS INTEGER) AS hour,
+            COUNT(*) AS orderCount,
+            SUM(amount) AS salesAmount
+        FROM paid
+        GROUP BY 1, 2
+        ORDER BY 1, 2
+    </select>
+
+    <select id="topItems" resultType="com.ramu.modules.finance.dto.PerformanceResponse$TopItem">
+        <include refid="paidOrders"/>
+        SELECT
+            i.menu_item_id AS menuItemId,
+            MAX(i.item_name) AS itemName,
+            SUM(i.qty) AS qtySold,
+            SUM(i.line_total) AS salesAmount
+        FROM paid
+        JOIN order_items i ON i.order_id = paid.id
+        GROUP BY i.menu_item_id
+        ORDER BY qtySold DESC, salesAmount DESC, itemName
+        LIMIT 10
+    </select>
+
+    <select id="staffPerformance" resultType="com.ramu.modules.finance.dto.PerformanceResponse$StaffPerformance">
+        <include refid="paidOrders"/>
+        , sales AS (
+            SELECT staff_id, COUNT(*) AS order_count, SUM(amount) AS sales_amount
+            FROM paid
+            WHERE staff_id IS NOT NULL
+            GROUP BY staff_id
+        ), worked AS (
+            SELECT s.staff_id,
+                   CAST(SUM(EXTRACT(EPOCH FROM (s.actual_clock_out - s.actual_clock_in))) / 3600 AS NUMERIC(12,2)) AS hours
+            FROM staff_shifts s
+            JOIN outlets ot ON ot.id = s.outlet_id
+            WHERE s.actual_clock_in IS NOT NULL
+              AND s.actual_clock_out IS NOT NULL
+              AND CAST(s.actual_clock_in AT TIME ZONE ot.timezone AS DATE) BETWEEN #{fromDate} AND #{toDate}
+            <if test="outletId != null">
+              AND s.outlet_id = #{outletId, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}
+            </if>
+            GROUP BY s.staff_id
+        )
+        SELECT
+            st.id AS staffId,
+            st.full_name AS fullName,
+            COALESCE(sales.order_count, 0) AS orderCount,
+            COALESCE(sales.sales_amount, 0) AS salesAmount,
+            COALESCE(worked.hours, 0) AS hoursWorked,
+            CASE WHEN worked.hours &gt; 0
+                 THEN ROUND(COALESCE(sales.sales_amount, 0) / worked.hours, 2)
+                 ELSE 0 END AS salesPerHour
+        FROM sales
+        FULL OUTER JOIN worked ON worked.staff_id = sales.staff_id
+        JOIN staff st ON st.id = COALESCE(sales.staff_id, worked.staff_id)
+        ORDER BY salesAmount DESC, fullName
+    </select>
+
+</mapper>

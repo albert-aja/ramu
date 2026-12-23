@@ -60,6 +60,42 @@ class _FakeAdminApiClient extends RamuApiClient {
       ];
 
   @override
+  Future<PerformanceDto> fetchPerformance({
+    String? outletId,
+    required String fromDate,
+    required String toDate,
+  }) async {
+    return const PerformanceDto(
+      hourly: <HourlySalesDto>[
+        HourlySalesDto(
+          dayOfWeek: 1,
+          hour: 9,
+          orderCount: 2,
+          salesAmount: 70000,
+        ),
+      ],
+      topItems: <TopItemDto>[
+        TopItemDto(
+          menuItemId: 'm1',
+          itemName: 'Latte',
+          qtySold: 3,
+          salesAmount: 60000,
+        ),
+      ],
+      staff: <StaffPerformanceDto>[
+        StaffPerformanceDto(
+          staffId: 's1',
+          fullName: 'Cici Cashier',
+          orderCount: 2,
+          salesAmount: 70000,
+          hoursWorked: 4,
+          salesPerHour: 17500,
+        ),
+      ],
+    );
+  }
+
+  @override
   Future<PnlSummaryDto> fetchPnlSummary({
     String? outletId,
     required String fromDate,
@@ -367,6 +403,35 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Masuk'), findsOneWidget);
+  });
+
+  testWidgets('finance performance tab shows heatmap, top items and staff',
+      (tester) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ramuApiClientProvider.overrideWithValue(_FakeAdminApiClient()),
+          authControllerProvider
+              .overrideWith(() => _FakeAuthController(_ownerSession())),
+        ],
+        child: const RamuAdminApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Performance'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sales by Day and Hour'), findsOneWidget);
+    expect(find.byKey(const ValueKey('heat-1-9')), findsOneWidget);
+    expect(find.text('Latte'), findsOneWidget);
+    expect(find.textContaining('3 sold'), findsOneWidget);
+    expect(find.text('Cici Cashier'), findsOneWidget);
+    expect(find.text('Sales / Hour'), findsOneWidget);
   });
 
   testWidgets('finance P&L renders KPIs and adds manual ledger entry',

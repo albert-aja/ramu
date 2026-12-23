@@ -1297,6 +1297,29 @@ class RamuApiClient {
     }
   }
 
+  Future<PerformanceDto> fetchPerformance({
+    String? outletId,
+    required String fromDate,
+    required String toDate,
+  }) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/admin/finance/performance',
+        queryParameters: <String, dynamic>{
+          if (outletId != null) 'outletId': outletId,
+          'fromDate': fromDate,
+          'toDate': toDate,
+        },
+      );
+      return _unwrap(
+        response,
+        (raw) => PerformanceDto.fromJson(raw! as Map<String, dynamic>),
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
   Future<List<AuditLogDto>> fetchAuditLogs({
     String? outletId,
     String? entityType,

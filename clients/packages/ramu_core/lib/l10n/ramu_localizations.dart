@@ -2136,6 +2136,144 @@ abstract class RamuLocalizations {
   /// In en, this message translates to:
   /// **'Scan Again'**
   String get tableQrScanAgain;
+
+  /// No description provided for @financeTabPnl.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit & Loss'**
+  String get financeTabPnl;
+
+  /// No description provided for @financeTabPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance'**
+  String get financeTabPerformance;
+
+  /// No description provided for @perfHeatmapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales by Day and Hour'**
+  String get perfHeatmapTitle;
+
+  /// No description provided for @perfTopItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top Items'**
+  String get perfTopItemsTitle;
+
+  /// No description provided for @perfTopItemsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked by quantity sold. Amounts are before discount and tax.'**
+  String get perfTopItemsHint;
+
+  /// No description provided for @perfStaffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff Productivity'**
+  String get perfStaffTitle;
+
+  /// No description provided for @perfStaffColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get perfStaffColumn;
+
+  /// No description provided for @perfOrdersColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get perfOrdersColumn;
+
+  /// No description provided for @perfSalesColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get perfSalesColumn;
+
+  /// No description provided for @perfHoursColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get perfHoursColumn;
+
+  /// No description provided for @perfPerHourColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales / Hour'**
+  String get perfPerHourColumn;
+
+  /// No description provided for @perfEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sales or shifts in this date range.'**
+  String get perfEmpty;
+
+  /// No description provided for @perfLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get perfLow;
+
+  /// No description provided for @perfHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get perfHigh;
+
+  /// No description provided for @weekdayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get weekdayMon;
+
+  /// No description provided for @weekdayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get weekdayTue;
+
+  /// No description provided for @weekdayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get weekdayWed;
+
+  /// No description provided for @weekdayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get weekdayThu;
+
+  /// No description provided for @weekdayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get weekdayFri;
+
+  /// No description provided for @weekdaySat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get weekdaySat;
+
+  /// No description provided for @weekdaySun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get weekdaySun;
+
+  /// No description provided for @perfCellTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} {hour}:00 · {sales} · {count} orders'**
+  String perfCellTooltip(String day, String hour, String sales, int count);
+
+  /// No description provided for @perfQtySold.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} sold'**
+  String perfQtySold(int qty);
 }
 
 class _RamuLocalizationsDelegate

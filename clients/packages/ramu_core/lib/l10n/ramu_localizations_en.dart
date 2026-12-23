@@ -1112,4 +1112,78 @@ class RamuLocalizationsEn extends RamuLocalizations {
 
   @override
   String get tableQrScanAgain => 'Scan Again';
+
+  @override
+  String get financeTabPnl => 'Profit & Loss';
+
+  @override
+  String get financeTabPerformance => 'Performance';
+
+  @override
+  String get perfHeatmapTitle => 'Sales by Day and Hour';
+
+  @override
+  String get perfTopItemsTitle => 'Top Items';
+
+  @override
+  String get perfTopItemsHint =>
+      'Ranked by quantity sold. Amounts are before discount and tax.';
+
+  @override
+  String get perfStaffTitle => 'Staff Productivity';
+
+  @override
+  String get perfStaffColumn => 'Staff';
+
+  @override
+  String get perfOrdersColumn => 'Orders';
+
+  @override
+  String get perfSalesColumn => 'Sales';
+
+  @override
+  String get perfHoursColumn => 'Hours';
+
+  @override
+  String get perfPerHourColumn => 'Sales / Hour';
+
+  @override
+  String get perfEmpty => 'No sales or shifts in this date range.';
+
+  @override
+  String get perfLow => 'Low';
+
+  @override
+  String get perfHigh => 'High';
+
+  @override
+  String get weekdayMon => 'Mon';
+
+  @override
+  String get weekdayTue => 'Tue';
+
+  @override
+  String get weekdayWed => 'Wed';
+
+  @override
+  String get weekdayThu => 'Thu';
+
+  @override
+  String get weekdayFri => 'Fri';
+
+  @override
+  String get weekdaySat => 'Sat';
+
+  @override
+  String get weekdaySun => 'Sun';
+
+  @override
+  String perfCellTooltip(String day, String hour, String sales, int count) {
+    return '$day $hour:00 · $sales · $count orders';
+  }
+
+  @override
+  String perfQtySold(int qty) {
+    return '$qty sold';
+  }
 }

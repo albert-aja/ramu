@@ -210,6 +210,17 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
    - All use error code `VALIDATION_ERROR` in the standard API envelope, so no new client error codes are needed. Real server faults still answer `500` and are logged.
    - Covered by `ClientErrorStatusIntegrationTest` (4 cases).
 
+### Phase 8 — Business Insights
+1. **Sales & Staff Performance Dashboard (`backend` + `ramu_core` + `apps/admin`)**
+   - **Where**: Back-Office → Finance now has two tabs, **Profit & Loss** (as before) and **Performance**. The outlet filter and From/To dates apply to both.
+   - **Sales by day and hour**: heatmap of weekday rows by hour columns, darker meaning more sales, with a Low–High key and a tooltip per cell (day, hour, sales, order count). Hours follow the outlet's timezone.
+   - **Top items**: up to 10 menu items ranked by quantity sold, with quantity and item sales (before discount and tax).
+   - **Staff productivity**: table of orders, sales, clocked hours and sales per hour. Sales count for the staff member who created the order; mobile and QR orders count in the heatmap and top items only. Staff with a clocked shift but no sales are listed too. Sales per hour shows `—` when no hours were clocked.
+   - **What counts as a sale**: a fully paid order that is not cancelled; refunded and voided payments are left out. The date range uses the order's business date.
+   - **API**: `GET /api/v1/admin/finance/performance?outletId&fromDate&toDate` for owners and managers. A manager assigned to an outlet only sees that outlet (`403` for any other).
+   - All labels are in English and Indonesian ARB files.
+   - Covered by `SalesPerformanceIntegrationTest` (4 cases) and a new admin widget test.
+
 ---
 
 ## Todo List (Next Phases)
@@ -232,5 +243,4 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
 - [ ] **Reservation Reminders**: Send push or in-app reminder to customers before reservation time and auto-release table if no-show after grace period. Status set already exists in `ReservationService`; needs scheduler + notification endpoint.
 - [ ] **Refund Dialog in POS**: Backend already has `POST /payments/{paymentId}/refund` (manager PIN + reason, full refund only), but no Flutter client calls it. Add POS refund dialog (EN/ID strings in ARB files), then consider partial-amount refunds in `PaymentService.refundPayment`.
 - [ ] **Offline POS Order Queue**: POS needs network to create orders. Queue orders locally with idempotency keys (`IdempotencyService` already supports them) and sync when connection returns. Show pending badge in POS header.
-- [ ] **Sales & Staff Performance Dashboard**: Back-office shows P&L but no hourly sales heatmap, top-item ranking, or per-staff sales/shift productivity. Add charts in `apps/admin` finance view, reuse `PnlSummaryResponse` shape.
 - [ ] **Backend Test Gaps for Security Paths**: Integration tests cover pricing, PIN override, KDS, and table QR, but no tests for cross-outlet access denial. Add these before the remaining hardening changes land.

@@ -4,6 +4,7 @@ import 'package:ramu_core/ramu_core.dart';
 
 import '../../shared/admin_l10n_helpers.dart';
 import '../admin_providers.dart';
+import 'admin_performance_tab.dart';
 
 class AdminFinanceView extends ConsumerWidget {
   const AdminFinanceView({
@@ -15,16 +16,11 @@ class AdminFinanceView extends ConsumerWidget {
   final List<OutletDto> outlets;
   final OutletDto defaultOutlet;
 
-  Future<void> _openAddEntryDialog(
-    BuildContext context,
-    WidgetRef ref,
-  ) async {
+  Future<void> _openAddEntryDialog(BuildContext context, WidgetRef ref) async {
     final saved = await showDialog<bool>(
       context: context,
-      builder: (_) => _AddLedgerEntryDialog(
-        outlets: outlets,
-        defaultOutlet: defaultOutlet,
-      ),
+      builder: (_) =>
+          _AddLedgerEntryDialog(outlets: outlets, defaultOutlet: defaultOutlet),
     );
     if (saved == true && context.mounted) {
       ref.invalidate(adminPnlProvider);
@@ -80,8 +76,9 @@ class AdminFinanceView extends ConsumerWidget {
                     lastDate: DateTime(2030),
                   );
                   if (picked != null) {
-                    ref.read(adminPnlRangeProvider.notifier).state =
-                        AdminDateRange(
+                    ref
+                        .read(adminPnlRangeProvider.notifier)
+                        .state = AdminDateRange(
                       fromDate: range.fromDate,
                       toDate: picked,
                     );
@@ -95,6 +92,7 @@ class AdminFinanceView extends ConsumerWidget {
                 onPressed: () {
                   ref.invalidate(adminPnlProvider);
                   ref.invalidate(adminFinanceLedgerProvider);
+                  ref.invalidate(adminPerformanceProvider);
                 },
                 icon: const Icon(Icons.refresh),
               ),
@@ -105,142 +103,188 @@ class AdminFinanceView extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          pnlAsync.when(
-            loading: () => const LinearProgressIndicator(),
-            error: (e, _) => Text(l10n.errorGeneric(e.toString())),
-            data: (pnl) {
-              final maxCat = pnl.breakdown.fold<double>(
-                1,
-                (acc, r) => r.totalAmount > acc ? r.totalAmount : acc,
-              );
-              return Column(
+          const SizedBox(height: 8),
+          Expanded(
+            child: DefaultTabController(
+              length: 2,
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 12,
-                    children: [
-                      _KpiCard(
-                        label: l10n.totalIncome,
-                        value: CurrencyFormatter.formatMoney(
-                          pnl.totalIncome,
-                          currency,
-                        ),
-                        color: Colors.green.shade700,
-                      ),
-                      _KpiCard(
-                        label: l10n.totalExpense,
-                        value: CurrencyFormatter.formatMoney(
-                          pnl.totalExpense,
-                          currency,
-                        ),
-                        color: Colors.red.shade700,
-                      ),
-                      _KpiCard(
-                        label: l10n.netProfit,
-                        value: CurrencyFormatter.formatMoney(
-                          pnl.netProfit,
-                          currency,
-                        ),
-                        color: pnl.netProfit >= 0
-                            ? Colors.blue.shade800
-                            : Colors.red.shade800,
-                        mascotPose: RamuMascotPose.managerFinance,
-                      ),
+                  TabBar(
+                    isScrollable: true,
+                    tabAlignment: TabAlignment.start,
+                    tabs: [
+                      Tab(text: l10n.financeTabPnl),
+                      Tab(text: l10n.financeTabPerformance),
                     ],
                   ),
-                  if (pnl.breakdown.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    Text(
-                      l10n.pnlBreakdownTitle,
-                      style: Theme.of(context).textTheme.titleSmall,
+                  Expanded(
+                    child: TabBarView(
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const SizedBox(height: 16),
+                            pnlAsync.when(
+                              loading: () => const LinearProgressIndicator(),
+                              error: (e, _) =>
+                                  Text(l10n.errorGeneric(e.toString())),
+                              data: (pnl) {
+                                final maxCat = pnl.breakdown.fold<double>(
+                                  1,
+                                  (acc, r) =>
+                                      r.totalAmount > acc ? r.totalAmount : acc,
+                                );
+                                return Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Wrap(
+                                      spacing: 12,
+                                      runSpacing: 12,
+                                      children: [
+                                        _KpiCard(
+                                          label: l10n.totalIncome,
+                                          value: CurrencyFormatter.formatMoney(
+                                            pnl.totalIncome,
+                                            currency,
+                                          ),
+                                          color: Colors.green.shade700,
+                                        ),
+                                        _KpiCard(
+                                          label: l10n.totalExpense,
+                                          value: CurrencyFormatter.formatMoney(
+                                            pnl.totalExpense,
+                                            currency,
+                                          ),
+                                          color: Colors.red.shade700,
+                                        ),
+                                        _KpiCard(
+                                          label: l10n.netProfit,
+                                          value: CurrencyFormatter.formatMoney(
+                                            pnl.netProfit,
+                                            currency,
+                                          ),
+                                          color: pnl.netProfit >= 0
+                                              ? Colors.blue.shade800
+                                              : Colors.red.shade800,
+                                          mascotPose:
+                                              RamuMascotPose.managerFinance,
+                                        ),
+                                      ],
+                                    ),
+                                    if (pnl.breakdown.isNotEmpty) ...[
+                                      const SizedBox(height: 16),
+                                      Text(
+                                        l10n.pnlBreakdownTitle,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.titleSmall,
+                                      ),
+                                      const SizedBox(height: 6),
+                                      for (final row in pnl.breakdown) ...[
+                                        Row(
+                                          children: [
+                                            SizedBox(
+                                              width: 140,
+                                              child: Text(
+                                                '${row.entryType == 'income' ? l10n.entryTypeIncome : l10n.entryTypeExpense} • ${row.category}',
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: LinearProgressIndicator(
+                                                value:
+                                                    (row.totalAmount / maxCat)
+                                                        .clamp(0.0, 1.0),
+                                                color: row.entryType == 'income'
+                                                    ? Colors.green
+                                                    : Colors.redAccent,
+                                              ),
+                                            ),
+                                            const SizedBox(width: 12),
+                                            Text(
+                                              CurrencyFormatter.formatMoney(
+                                                row.totalAmount,
+                                                currency,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 6),
+                                      ],
+                                    ],
+                                  ],
+                                );
+                              },
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              l10n.ledgerTitle,
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 6),
+                            Expanded(
+                              child: ledgerAsync.when(
+                                loading: () => const Center(
+                                  child: CircularProgressIndicator(),
+                                ),
+                                error: (e, _) => Center(
+                                  child: Text(l10n.errorGeneric(e.toString())),
+                                ),
+                                data: (entries) {
+                                  if (entries.isEmpty) {
+                                    return RamuMascotEmptyState(
+                                      pose: RamuMascotPose.managerFinance,
+                                      message: l10n.pnlEmpty,
+                                      mascotSize: 92,
+                                    );
+                                  }
+                                  return ListView.builder(
+                                    itemCount: entries.length,
+                                    itemBuilder: (context, idx) {
+                                      final e = entries[idx];
+                                      return Card(
+                                        margin: const EdgeInsets.only(
+                                          bottom: 8,
+                                        ),
+                                        child: ListTile(
+                                          leading: Icon(
+                                            e.isIncome
+                                                ? Icons.arrow_downward
+                                                : Icons.arrow_upward,
+                                            color: e.isIncome
+                                                ? Colors.green.shade700
+                                                : Colors.red.shade700,
+                                          ),
+                                          title: Text(
+                                            '${e.category} ${e.description != null ? '— ${e.description}' : ''}',
+                                          ),
+                                          subtitle: Text(e.entryDate),
+                                          trailing: Text(
+                                            '${e.isIncome ? '+' : '-'}${CurrencyFormatter.formatMoney(e.amount, e.currencyCode)}',
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              color: e.isIncome
+                                                  ? Colors.green.shade700
+                                                  : Colors.red.shade700,
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                        AdminPerformanceTab(currency: currency),
+                      ],
                     ),
-                    const SizedBox(height: 6),
-                    for (final row in pnl.breakdown) ...[
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: 140,
-                            child: Text(
-                              '${row.entryType == 'income' ? l10n.entryTypeIncome : l10n.entryTypeExpense} • ${row.category}',
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          Expanded(
-                            child: LinearProgressIndicator(
-                              value: (row.totalAmount / maxCat).clamp(0.0, 1.0),
-                              color: row.entryType == 'income'
-                                  ? Colors.green
-                                  : Colors.redAccent,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Text(
-                            CurrencyFormatter.formatMoney(
-                              row.totalAmount,
-                              currency,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                    ],
-                  ],
+                  ),
                 ],
-              );
-            },
-          ),
-          const SizedBox(height: 16),
-          Text(
-            l10n.ledgerTitle,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: 6),
-          Expanded(
-            child: ledgerAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) =>
-                  Center(child: Text(l10n.errorGeneric(e.toString()))),
-              data: (entries) {
-                if (entries.isEmpty) {
-                  return RamuMascotEmptyState(
-                    pose: RamuMascotPose.managerFinance,
-                    message: l10n.pnlEmpty,
-                    mascotSize: 92,
-                  );
-                }
-                return ListView.builder(
-                  itemCount: entries.length,
-                  itemBuilder: (context, idx) {
-                    final e = entries[idx];
-                    return Card(
-                      margin: const EdgeInsets.only(bottom: 8),
-                      child: ListTile(
-                        leading: Icon(
-                          e.isIncome ? Icons.arrow_downward : Icons.arrow_upward,
-                          color: e.isIncome
-                              ? Colors.green.shade700
-                              : Colors.red.shade700,
-                        ),
-                        title: Text(
-                          '${e.category} ${e.description != null ? '— ${e.description}' : ''}',
-                        ),
-                        subtitle: Text(e.entryDate),
-                        trailing: Text(
-                          '${e.isIncome ? '+' : '-'}${CurrencyFormatter.formatMoney(e.amount, e.currencyCode)}',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: e.isIncome
-                                ? Colors.green.shade700
-                                : Colors.red.shade700,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                );
-              },
+              ),
             ),
           ),
         ],
@@ -272,9 +316,9 @@ class _KpiCard extends StatelessWidget {
         Text(
           value,
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: color,
-              ),
+            fontWeight: FontWeight.bold,
+            color: color,
+          ),
         ),
       ],
     );
@@ -288,11 +332,7 @@ class _KpiCard extends StatelessWidget {
                   children: [
                     Expanded(child: textBlock),
                     const SizedBox(width: 8),
-                    RamuMascot(
-                      pose: mascotPose!,
-                      size: 48,
-                      borderRadius: 10,
-                    ),
+                    RamuMascot(pose: mascotPose!, size: 48, borderRadius: 10),
                   ],
                 )
               : textBlock,
@@ -319,8 +359,9 @@ class _AddLedgerEntryDialog extends ConsumerStatefulWidget {
 class _AddLedgerEntryDialogState extends ConsumerState<_AddLedgerEntryDialog> {
   late String _outletId;
   String _entryType = 'expense';
-  final TextEditingController _categoryController =
-      TextEditingController(text: 'utilities');
+  final TextEditingController _categoryController = TextEditingController(
+    text: 'utilities',
+  );
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _descController = TextEditingController();
   bool _submitting = false;
@@ -343,7 +384,9 @@ class _AddLedgerEntryDialogState extends ConsumerState<_AddLedgerEntryDialog> {
   Future<void> _submit() async {
     final l10n = RamuLocalizations.of(context);
     final amount = double.tryParse(_amountController.text.trim());
-    if (amount == null || amount <= 0 || _categoryController.text.trim().isEmpty) {
+    if (amount == null ||
+        amount <= 0 ||
+        _categoryController.text.trim().isEmpty) {
       setState(() => _error = l10n.invalidNumberError);
       return;
     }
@@ -352,7 +395,9 @@ class _AddLedgerEntryDialogState extends ConsumerState<_AddLedgerEntryDialog> {
       _error = null;
     });
     try {
-      await ref.read(ramuApiClientProvider).createFinanceLedgerEntry(
+      await ref
+          .read(ramuApiClientProvider)
+          .createFinanceLedgerEntry(
             outletId: _outletId,
             entryType: _entryType,
             category: _categoryController.text.trim(),
@@ -431,8 +476,9 @@ class _AddLedgerEntryDialogState extends ConsumerState<_AddLedgerEntryDialog> {
               const SizedBox(height: 10),
               TextField(
                 controller: _amountController,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: InputDecoration(
                   labelText: l10n.amountLabel,
                   border: const OutlineInputBorder(),
@@ -461,7 +507,9 @@ class _AddLedgerEntryDialogState extends ConsumerState<_AddLedgerEntryDialog> {
       ),
       actions: [
         TextButton(
-          onPressed: _submitting ? null : () => Navigator.of(context).pop(false),
+          onPressed: _submitting
+              ? null
+              : () => Navigator.of(context).pop(false),
           child: Text(l10n.cancel),
         ),
         FilledButton(
