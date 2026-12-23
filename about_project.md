@@ -188,6 +188,19 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
    - Wired across **Management Back-Office** (`AdminLoginScreen` header, `AdminFinanceView` `Net Profit` KPI card + empty ledger, `AdminInventoryView` low-stock rows + empty recipes/POs/transfers, `AdminMenuView` `86` item leading, `AdminAuditView` empty logs).
    - Verified with zero analyzer issues and passing tests across all 4 packages/apps (`ramu_core` 20/20 incl. asset-existence & widget tests, `mobile` 13/13, `pos` 4/4, `admin` 4/4 — **41/41** total).
 
+### Phase 7 — Security Hardening
+1. **Staff Clock-In/Out Ownership Check (`backend`, `HrService`)**
+   - `POST /api/v1/pos/shifts/{id}/clock-in` and `/clock-out` used to accept any logged-in staff, so one person could clock another in or out.
+   - Now allowed only for: the staff member who owns the shift, a manager of the shift's outlet (a manager with no outlet counts for all outlets), or an owner. This keeps the Back-Office HR screen working for managers and owners.
+   - Anyone else gets `403` with error code `FORBIDDEN`, and the shift is left unchanged.
+   - Covered by `ShiftClockOwnershipIntegrationTest` (6 cases: own shift, coworker clock-in, coworker clock-out, same-outlet manager, other-outlet manager, owner).
+2. **Deny-By-Default Routing (`backend`, `SecurityConfig`)**
+   - The catch-all rule was `.anyRequest().permitAll()`, so every path outside `/api/v1/**` was open. It is now `denyAll()`.
+   - Public routes are listed explicitly: `/api/v1/health`, `/api/v1/public/**`, Swagger UI, `/v3/api-docs/**`, and `/actuator/health/**` (includes health probes). `/actuator/info` is no longer public.
+   - Other `/api/v1/**` routes still require login. Unlisted paths return `401` without a token and `403` with one.
+   - Container error dispatches stay allowed so real errors are not masked as `401`/`403`.
+   - Covered by `RouteLockdownIntegrationTest` (11 cases).
+
 ---
 
 ## Todo List (Next Phases)
@@ -201,4 +214,15 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
 - [ ] **Mascot Transparent PNG/WebP Optimization**: Convert `assets/mascots/*.jpg` to transparent-background compressed WebP/SVG assets so mascots blend cleanly on dark-mode surfaces, tinted cards, and smaller mobile bundles.
 - [ ] **Supabase Storage Upload Endpoint**: Add signed upload URL / multipart upload service for `menu-images`, `promo-banners`, and `merch-images` in the backend back-office API.
 - [ ] **Performance & Observability**: Add Micrometer/Prometheus metrics, structured JSON logging with request correlation IDs, and DB query latency checks for peak-hour POS/KDS traffic.
-- [ ] **Security Hardening**: Add rate limiting on `/api/v1/auth/verify-manager-pin` and lockout backoff after repeated invalid manager PIN attempts.
+- [ ] **Outlet Scope Enforcement on POS Endpoints**: Several `@PreAuthorize("hasRole('STAFF')")` endpoints accept `outletId` / `orderId` without checking the caller is assigned to that outlet. Add shared outlet-access guard and integration tests for cross-outlet denial.
+- [ ] **Per-User Manager PIN + Lockout**: `ManagerPinService` checks PIN against every owner/manager hash (BCrypt loop, costly under load) and has no attempt limit. Move to per-user PIN verification with failed-attempt counter, temporary lock, rate limit on `/api/v1/auth/verify-manager-pin`, and audit entry on each failure.
+- [ ] **Table QR Token Hardening**: Guest `POST /api/v1/public/table-qr/{token}/orders` has no rate limit, and dev seeder builds tokens from outlet code + 8-char UUID prefix. Generate full-entropy random tokens (32+ bytes), add per-IP/per-token rate limit, and allow rotation when a QR is reprinted.
+- [ ] **Dev-Only Seed Credentials Guard**: `DevDataSeeder` seeds all staff with the same PIN `123456`. Keep seeder behind `dev` profile only, add startup check that refuses to run seeder outside `dev`/`test`, and randomize PINs per run.
+- [ ] **Audit Log Coverage Gaps**: Audit writes exist for orders, payments, inventory, loyalty, and auth, but not for `FinanceService` manual ledger entries, HR staff/shift edits, menu/price changes, or promo edits. Add audit hooks so price and money changes are traceable.
+- [ ] **Customer Order Split Bill & Tip**: Let dine-in table guests split one bill by item or equal share and add optional tip line. Reuse existing `split_payment_dialog` logic on POS and expose in mobile checkout (EN/ID strings in ARB files).
+- [ ] **Reservation Reminders**: Send push or in-app reminder to customers before reservation time and auto-release table if no-show after grace period. Status set already exists in `ReservationService`; needs scheduler + notification endpoint.
+- [ ] **Refund Dialog in POS**: Backend already has `POST /payments/{paymentId}/refund` (manager PIN + reason, full refund only), but no Flutter client calls it. Add POS refund dialog (EN/ID strings in ARB files), then consider partial-amount refunds in `PaymentService.refundPayment`.
+- [ ] **Offline POS Order Queue**: POS needs network to create orders. Queue orders locally with idempotency keys (`IdempotencyService` already supports them) and sync when connection returns. Show pending badge in POS header.
+- [ ] **Sales & Staff Performance Dashboard**: Back-office shows P&L but no hourly sales heatmap, top-item ranking, or per-staff sales/shift productivity. Add charts in `apps/admin` finance view, reuse `PnlSummaryResponse` shape.
+- [ ] **Backend Test Gaps for Security Paths**: Integration tests cover pricing, PIN override, KDS, and table QR, but no tests for cross-outlet access denial. Add these before the remaining hardening changes land.
+- [ ] **Unknown Route Returns 500**: `GlobalExceptionHandler` treats Spring `NoResourceFoundException` as a server error, so a mistyped public or authenticated URL answers `500` instead of `404`. Add a dedicated handler returning `404`.

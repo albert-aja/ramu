@@ -3,6 +3,8 @@ package com.ramu.modules.hr.service;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.ramu.common.ApiException;
 import com.ramu.common.ErrorCode;
+import com.ramu.config.security.RamuPrincipal;
+import com.ramu.config.security.SecurityUtils;
 import com.ramu.modules.hr.dto.ShiftRequest;
 import com.ramu.modules.hr.dto.StaffDto;
 import com.ramu.modules.hr.dto.StaffRequest;
@@ -105,6 +107,7 @@ public class HrService {
 
     public StaffShift clockIn(UUID shiftId) {
         StaffShift shift = requireShift(shiftId);
+        requireClockAccess(shift);
         if (!"scheduled".equals(shift.getStatus())) {
             throw ApiException.conflict(ErrorCode.CONFLICT, "Shift cannot be clocked in from status: " + shift.getStatus());
         }
@@ -118,6 +121,7 @@ public class HrService {
 
     public StaffShift clockOut(UUID shiftId) {
         StaffShift shift = requireShift(shiftId);
+        requireClockAccess(shift);
         if (!"clocked_in".equals(shift.getStatus())) {
             throw ApiException.conflict(ErrorCode.CONFLICT, "Shift cannot be clocked out from status: " + shift.getStatus());
         }
@@ -127,6 +131,18 @@ public class HrService {
         shift.setUpdatedAt(now);
         shiftMapper.updateById(shift);
         return shift;
+    }
+
+    /** Own shift only; owners may act on any shift, managers on shifts of their outlet. */
+    private void requireClockAccess(StaffShift shift) {
+        RamuPrincipal principal = SecurityUtils.currentPrincipal();
+        boolean own = shift.getStaffId().equals(principal.staffId());
+        boolean owner = "owner".equals(principal.role());
+        boolean outletManager = "manager".equals(principal.role())
+                && (principal.outletId() == null || principal.outletId().equals(shift.getOutletId()));
+        if (!own && !owner && !outletManager) {
+            throw ApiException.forbidden(ErrorCode.FORBIDDEN, "Not allowed to clock this shift");
+        }
     }
 
     private StaffShift requireShift(UUID shiftId) {
