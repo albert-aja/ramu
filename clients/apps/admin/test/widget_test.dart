@@ -244,6 +244,17 @@ class _FakeAdminApiClient extends RamuApiClient {
         ],
       );
 
+  int? savedDailyCap;
+
+  @override
+  Future<void> setDailyCap({
+    required String outletId,
+    required String menuItemId,
+    required int portionsLeft,
+  }) async {
+    savedDailyCap = portionsLeft;
+  }
+
   @override
   Future<void> updateOutletMenuAvailability({
     required String outletId,
@@ -522,6 +533,13 @@ void main() {
     await tester.tap(find.byType(Switch).first);
     await tester.pumpAndSettle();
     expect(api.toggledAvailability, isFalse);
+
+    await tester.tap(find.text('Daily cap'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '12');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(api.savedDailyCap, 12);
   });
 
   testWidgets('HR clock-in, promos/rewards, and audit logs render properly',

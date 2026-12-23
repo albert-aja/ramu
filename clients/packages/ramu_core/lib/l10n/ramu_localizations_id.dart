@@ -1189,4 +1189,28 @@ class RamuLocalizationsId extends RamuLocalizations {
   String perfQtySold(int qty) {
     return '$qty terjual';
   }
+
+  @override
+  String get soldOutToday => 'Habis hari ini';
+
+  @override
+  String portionsLeftToday(int count) {
+    return 'Sisa $count hari ini';
+  }
+
+  @override
+  String get dailyCapAction => 'Batas harian';
+
+  @override
+  String get dailyCapFieldLabel => 'Sisa porsi yang dijual hari ini';
+
+  @override
+  String get dailyCapRemoveAction => 'Hapus batas';
+
+  @override
+  String get dailyCapUpdatedToast => 'Batas harian diperbarui';
+
+  @override
+  String get dailyLimitReachedError =>
+      'Porsi hari ini tidak cukup. Menu diperbarui.';
 }

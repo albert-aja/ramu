@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ramu.modules.menu.mapper.DailyStockMapper">
+
+    <!-- A select that writes: UPDATE ... RETURNING must skip the cache and flush it -->
+    <select id="reserve" resultType="java.util.UUID" flushCache="true" useCache="false">
+        UPDATE outlet_menu_daily_stock
+        SET sold_qty = sold_qty + #{qty}, updated_at = now()
+        WHERE outlet_id = #{outletId, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}
+          AND menu_item_id = #{menuItemId, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}
+          AND business_date = #{businessDate}
+          AND sold_qty + #{qty} &lt;= limit_qty
+        RETURNING id
+    </select>
+
+    <select id="countCaps" resultType="int">
+        SELECT count(*) FROM outlet_menu_daily_stock
+        WHERE outlet_id = #{outletId, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}
+          AND menu_item_id = #{menuItemId, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}
+          AND business_date = #{businessDate}
+    </select>
+
+    <update id="release">
+        UPDATE outlet_menu_daily_stock
+        SET sold_qty = GREATEST(sold_qty - #{qty}, 0), updated_at = now()
+        WHERE id = #{id, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}
+    </update>
+
+    <insert id="setPortionsLeft">
+        INSERT INTO outlet_menu_daily_stock (outlet_id, menu_item_id, business_date, limit_qty)
+        VALUES (#{outletId, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}, #{menuItemId, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}, #{businessDate}, #{portionsLeft})
+        ON CONFLICT (outlet_id, menu_item_id, business_date)
+        DO UPDATE SET limit_qty = outlet_menu_daily_stock.sold_qty + EXCLUDED.limit_qty, updated_at = now()
+    </insert>
+
+    <delete id="deleteCap">
+        DELETE FROM outlet_menu_daily_stock
+        WHERE outlet_id = #{outletId, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}
+          AND menu_item_id = #{menuItemId, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}
+          AND business_date = #{businessDate}
+    </delete>
+
+    <select id="portionsLeft" resultType="com.ramu.modules.menu.mapper.PortionsLeftRow">
+        SELECT menu_item_id, limit_qty - sold_qty AS portions_left
+        FROM outlet_menu_daily_stock
+        WHERE outlet_id = #{outletId, jdbcType=OTHER, typeHandler=com.ramu.config.mybatis.PostgresUuidTypeHandler}
+          AND business_date = #{businessDate}
+    </select>
+
+</mapper>

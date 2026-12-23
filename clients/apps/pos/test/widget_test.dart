@@ -68,6 +68,7 @@ class _FakeRamuApiClient extends RamuApiClient {
                 basePrice: 40000,
                 effectivePrice: 40000,
                 isAvailable: true,
+                portionsLeft: 3,
                 modifiers: <ModifierOptionDto>[],
               ),
               MenuItemDto(
@@ -77,6 +78,16 @@ class _FakeRamuApiClient extends RamuApiClient {
                 basePrice: 35000,
                 effectivePrice: 35000,
                 isAvailable: false,
+                modifiers: <ModifierOptionDto>[],
+              ),
+              MenuItemDto(
+                id: 'item-capped',
+                sku: 'KIT-SPECIAL',
+                name: 'Daily Rendang',
+                basePrice: 60000,
+                effectivePrice: 60000,
+                isAvailable: true,
+                portionsLeft: 0,
                 modifiers: <ModifierOptionDto>[],
               ),
             ],
@@ -311,6 +322,8 @@ void main() {
 
     expect(find.text('Iced Oat Latte'), findsOneWidget);
     expect(find.text('86 / Sold Out'), findsOneWidget);
+    expect(find.text('3 left today'), findsOneWidget);
+    expect(find.text('Sold out today'), findsOneWidget);
     expect(find.byType(RamuMascot), findsWidgets);
 
     // Tap 86'd item -> cart stays empty

@@ -69,7 +69,7 @@ class _MobileMenuTabState extends ConsumerState<MobileMenuTab> {
   }
 
   Future<void> _onTapItem(MenuItemDto item) async {
-    if (!item.isAvailable) return;
+    if (!item.canOrder) return;
     if (item.modifiers.isEmpty) {
       ref.read(mobileCartProvider.notifier).addItem(
             menuItem: item,
@@ -232,7 +232,7 @@ class _MobileMenuTabState extends ConsumerState<MobileMenuTab> {
                             itemCount: items.length,
                             itemBuilder: (context, idx) {
                               final item = items[idx];
-                              final disabled = !item.isAvailable;
+                              final disabled = !item.canOrder;
                               return Card(
                                 margin: const EdgeInsets.only(bottom: 10),
                                 color: disabled
@@ -301,9 +301,21 @@ class _MobileMenuTabState extends ConsumerState<MobileMenuTab> {
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
+                                          if (!disabled &&
+                                              item.portionsLeft != null)
+                                            Text(
+                                              l10n.portionsLeftToday(
+                                                item.portionsLeft!,
+                                              ),
+                                              style: const TextStyle(
+                                                fontSize: 12,
+                                              ),
+                                            ),
                                           if (disabled)
                                             Text(
-                                              l10n.soldOut86,
+                                              item.isAvailable
+                                                  ? l10n.soldOutToday
+                                                  : l10n.soldOut86,
                                               style: TextStyle(
                                                 color: Theme.of(context)
                                                     .colorScheme

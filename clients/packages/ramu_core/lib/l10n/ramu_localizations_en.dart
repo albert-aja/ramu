@@ -1186,4 +1186,28 @@ class RamuLocalizationsEn extends RamuLocalizations {
   String perfQtySold(int qty) {
     return '$qty sold';
   }
+
+  @override
+  String get soldOutToday => 'Sold out today';
+
+  @override
+  String portionsLeftToday(int count) {
+    return '$count left today';
+  }
+
+  @override
+  String get dailyCapAction => 'Daily cap';
+
+  @override
+  String get dailyCapFieldLabel => 'Portions left to sell today';
+
+  @override
+  String get dailyCapRemoveAction => 'Remove cap';
+
+  @override
+  String get dailyCapUpdatedToast => 'Daily cap updated';
+
+  @override
+  String get dailyLimitReachedError =>
+      'Not enough portions left today. Menu refreshed.';
 }

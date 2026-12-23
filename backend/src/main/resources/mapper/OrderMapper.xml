@@ -9,6 +9,14 @@
         FOR UPDATE
     </select>
 
+    <select id="selectStaleHoldingOrderIds" resultType="java.util.UUID">
+        SELECT o.id
+        FROM orders o
+        WHERE o.status = 'pending_payment'
+          AND o.updated_at &lt; #{cutoff}
+          AND EXISTS (SELECT 1 FROM order_items i WHERE i.order_id = o.id AND i.daily_stock_id IS NOT NULL)
+    </select>
+
     <select id="nextTicketNumber" resultType="java.lang.Integer">
         INSERT INTO outlet_ticket_sequences (outlet_id, business_date, last_number)
         VALUES (

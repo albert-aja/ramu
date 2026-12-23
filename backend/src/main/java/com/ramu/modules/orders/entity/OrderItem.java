@@ -19,6 +19,9 @@ public class OrderItem {
 
     private UUID menuItemId;
 
+    /** Cap row this line took portions from; null when the item was uncapped. */
+    private UUID dailyStockId;
+
     private String itemName;
 
     private String station;

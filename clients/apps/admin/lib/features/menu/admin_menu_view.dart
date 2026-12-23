@@ -102,6 +102,74 @@ class AdminMenuView extends ConsumerWidget {
     }
   }
 
+  Future<void> _editDailyCap(
+    BuildContext context,
+    WidgetRef ref,
+    MenuItemDto item,
+  ) async {
+    final l10n = RamuLocalizations.of(context);
+    var input = item.portionsLeft?.toString() ?? '';
+    final action = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('${item.name} — ${l10n.dailyCapAction}'),
+        content: TextFormField(
+          initialValue: input,
+          onChanged: (v) => input = v,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(
+            labelText: l10n.dailyCapFieldLabel,
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          if (item.portionsLeft != null)
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop('remove'),
+              child: Text(l10n.dailyCapRemoveAction),
+            ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop('save'),
+            child: Text(l10n.save),
+          ),
+        ],
+      ),
+    );
+    final portions = int.tryParse(input.trim());
+    if (action == null ||
+        (action == 'save' && (portions == null || portions < 0)) ||
+        !context.mounted) {
+      return;
+    }
+
+    try {
+      final api = ref.read(ramuApiClientProvider);
+      if (action == 'remove') {
+        await api.removeDailyCap(outletId: outlet.id, menuItemId: item.id);
+      } else {
+        await api.setDailyCap(
+          outletId: outlet.id,
+          menuItemId: item.id,
+          portionsLeft: portions!,
+        );
+      }
+      ref.invalidate(adminOutletMenuProvider(outlet.id));
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.dailyCapUpdatedToast)),
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.errorGeneric(e.toString()))),
+      );
+    }
+  }
+
   Future<void> _addMenuItem(
     BuildContext context,
     WidgetRef ref,
@@ -279,7 +347,8 @@ class AdminMenuView extends ConsumerWidget {
                           title: Text(item.name),
                           subtitle: Text(
                             '${l10n.basePriceLabel}: ${CurrencyFormatter.formatMoney(item.basePrice, outlet.currencyCode)}'
-                            '${item.hasPriceOverride ? ' • ${l10n.priceOverrideLabel}: ${CurrencyFormatter.formatMoney(item.effectivePrice, outlet.currencyCode)}' : ''}',
+                            '${item.hasPriceOverride ? ' • ${l10n.priceOverrideLabel}: ${CurrencyFormatter.formatMoney(item.effectivePrice, outlet.currencyCode)}' : ''}'
+                            '${item.portionsLeft != null ? ' • ${l10n.portionsLeftToday(item.portionsLeft!)}' : ''}',
                           ),
                           trailing: Wrap(
                             spacing: 8,
@@ -289,6 +358,11 @@ class AdminMenuView extends ConsumerWidget {
                                 onPressed: () =>
                                     _editPriceOverride(context, ref, item),
                                 child: Text(l10n.priceOverrideLabel),
+                              ),
+                              OutlinedButton(
+                                onPressed: () =>
+                                    _editDailyCap(context, ref, item),
+                                child: Text(l10n.dailyCapAction),
                               ),
                               Switch(
                                 value: item.isAvailable,

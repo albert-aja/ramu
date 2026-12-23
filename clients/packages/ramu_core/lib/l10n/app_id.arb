@@ -361,5 +361,15 @@
   "weekdaySat": "Sab",
   "weekdaySun": "Min",
   "perfCellTooltip": "{day} {hour}.00 · {sales} · {count} pesanan",
-  "perfQtySold": "{qty} terjual"
+  "perfQtySold": "{qty} terjual",
+  "soldOutToday": "Habis hari ini",
+  "portionsLeftToday": "Sisa {count} hari ini",
+  "@portionsLeftToday": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "dailyCapAction": "Batas harian",
+  "dailyCapFieldLabel": "Sisa porsi yang dijual hari ini",
+  "dailyCapRemoveAction": "Hapus batas",
+  "dailyCapUpdatedToast": "Batas harian diperbarui",
+  "dailyLimitReachedError": "Porsi hari ini tidak cukup. Menu diperbarui."
 }

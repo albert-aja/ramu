@@ -2274,6 +2274,48 @@ abstract class RamuLocalizations {
   /// In en, this message translates to:
   /// **'{qty} sold'**
   String perfQtySold(int qty);
+
+  /// No description provided for @soldOutToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold out today'**
+  String get soldOutToday;
+
+  /// No description provided for @portionsLeftToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left today'**
+  String portionsLeftToday(int count);
+
+  /// No description provided for @dailyCapAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily cap'**
+  String get dailyCapAction;
+
+  /// No description provided for @dailyCapFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Portions left to sell today'**
+  String get dailyCapFieldLabel;
+
+  /// No description provided for @dailyCapRemoveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove cap'**
+  String get dailyCapRemoveAction;
+
+  /// No description provided for @dailyCapUpdatedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily cap updated'**
+  String get dailyCapUpdatedToast;
+
+  /// No description provided for @dailyLimitReachedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough portions left today. Menu refreshed.'**
+  String get dailyLimitReachedError;
 }
 
 class _RamuLocalizationsDelegate

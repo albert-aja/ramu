@@ -24,6 +24,7 @@ public class MenuService {
     private final ModifierOptionMapper modifierMapper;
     private final MenuItemModifierLinkMapper linkMapper;
     private final OutletMenuAvailabilityMapper availabilityMapper;
+    private final DailyStockService dailyStockService;
 
     public OutletMenuResponse getOutletMenu(UUID outletId) {
         List<MenuCategory> categories = categoryMapper.selectList(new LambdaQueryWrapper<MenuCategory>()
@@ -55,6 +56,7 @@ public class MenuService {
         }
         Map<UUID, OutletMenuAvailability> availByItem = avails.stream()
                 .collect(Collectors.toMap(OutletMenuAvailability::getMenuItemId, a -> a));
+        Map<UUID, Integer> portionsLeft = dailyStockService.portionsLeftToday(outletId);
         Map<UUID, List<MenuItem>> itemsByCat = items.stream()
                 .collect(Collectors.groupingBy(MenuItem::getCategoryId));
 
@@ -75,7 +77,8 @@ public class MenuService {
                                 effective,
                                 isAvailable,
                                 it.getImageStoragePath(),
-                                modsByItem.getOrDefault(it.getId(), List.of())
+                                modsByItem.getOrDefault(it.getId(), List.of()),
+                                portionsLeft.get(it.getId())
                         );
                     }).toList();
             return new OutletMenuResponse.CategoryView(cat.getId(), cat.getName(), cat.getStation(), cat.getSortOrder(), itemViews);

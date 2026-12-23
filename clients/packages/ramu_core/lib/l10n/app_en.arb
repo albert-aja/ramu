@@ -532,26 +532,24 @@
   "perfCellTooltip": "{day} {hour}:00 · {sales} · {count} orders",
   "@perfCellTooltip": {
     "placeholders": {
-      "day": {
-        "type": "String"
-      },
-      "hour": {
-        "type": "String"
-      },
-      "sales": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
+      "day": { "type": "String" },
+      "hour": { "type": "String" },
+      "sales": { "type": "String" },
+      "count": { "type": "int" }
     }
   },
   "perfQtySold": "{qty} sold",
   "@perfQtySold": {
-    "placeholders": {
-      "qty": {
-        "type": "int"
-      }
-    }
-  }
+    "placeholders": { "qty": { "type": "int" } }
+  },
+  "soldOutToday": "Sold out today",
+  "portionsLeftToday": "{count} left today",
+  "@portionsLeftToday": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "dailyCapAction": "Daily cap",
+  "dailyCapFieldLabel": "Portions left to sell today",
+  "dailyCapRemoveAction": "Remove cap",
+  "dailyCapUpdatedToast": "Daily cap updated",
+  "dailyLimitReachedError": "Not enough portions left today. Menu refreshed."
 }

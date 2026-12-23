@@ -109,14 +109,17 @@ class _MobileCartCheckoutSheetState
       }
       ref.invalidate(customerOrdersProvider);
       ref.invalidate(customerLoyaltyProvider);
+      ref.invalidate(mobileOutletMenuProvider(widget.outlet.id));
 
       if (!mounted) return;
       setState(() => _submitting = false);
       Navigator.of(context).pop(detail);
     } catch (e) {
       if (!mounted) return;
+      final soldOut = e is RamuApiException && e.code == 'DAILY_LIMIT_REACHED';
+      if (soldOut) ref.invalidate(mobileOutletMenuProvider(widget.outlet.id));
       setState(() {
-        _error = e.toString();
+        _error = soldOut ? RamuLocalizations.of(context).dailyLimitReachedError : e.toString();
         _submitting = false;
       });
     }

@@ -34,6 +34,7 @@ class MenuItemDto {
     required this.modifiers,
     this.description,
     this.imageStoragePath,
+    this.portionsLeft,
   });
 
   factory MenuItemDto.fromJson(Map<String, dynamic> json) {
@@ -47,6 +48,7 @@ class MenuItemDto {
       effectivePrice: (json['effectivePrice'] as num).toDouble(),
       isAvailable: (json['isAvailable'] as bool?) ?? true,
       imageStoragePath: json['imageStoragePath'] as String?,
+      portionsLeft: (json['portionsLeft'] as num?)?.toInt(),
       modifiers: rawMods
           .map((e) => ModifierOptionDto.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -62,6 +64,14 @@ class MenuItemDto {
   final bool isAvailable;
   final String? imageStoragePath;
   final List<ModifierOptionDto> modifiers;
+
+  /// Portions left today; null when the item has no daily cap.
+  final int? portionsLeft;
+
+  bool get isSoldOutToday => portionsLeft != null && portionsLeft! <= 0;
+
+  /// Neither 86'd nor out of today's portions.
+  bool get canOrder => isAvailable && !isSoldOutToday;
 
   bool get hasPriceOverride => effectivePrice != basePrice;
 }

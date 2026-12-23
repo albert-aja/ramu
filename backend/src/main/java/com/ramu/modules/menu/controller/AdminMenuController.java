@@ -20,6 +20,27 @@ import java.util.UUID;
 public class AdminMenuController {
 
     private final MenuService menuService;
+    private final com.ramu.modules.menu.service.DailyStockService dailyStockService;
+
+    @PutMapping("/outlets/{outletId}/menu-items/{itemId}/daily-cap")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
+    @Operation(summary = "Set how many portions are left to sell today")
+    public ApiResponse<Void> setDailyCap(
+            @PathVariable UUID outletId,
+            @PathVariable UUID itemId,
+            @Valid @RequestBody DailyCapRequest req
+    ) {
+        dailyStockService.setPortionsLeft(outletId, itemId, req.portionsLeft());
+        return ApiResponse.ok(null);
+    }
+
+    @DeleteMapping("/outlets/{outletId}/menu-items/{itemId}/daily-cap")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
+    @Operation(summary = "Remove today's portion cap")
+    public ApiResponse<Void> removeDailyCap(@PathVariable UUID outletId, @PathVariable UUID itemId) {
+        dailyStockService.removeCap(outletId, itemId);
+        return ApiResponse.ok(null);
+    }
 
     @PostMapping("/menu/categories")
     @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")

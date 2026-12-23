@@ -34,7 +34,7 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
   }
 
   Future<void> _onTapItem(MenuItemDto item) async {
-    if (!item.isAvailable) {
+    if (!item.canOrder) {
       return;
     }
     if (item.modifiers.isEmpty) {
@@ -101,6 +101,7 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
       _couponController.clear();
       _notesController.clear();
       ref.invalidate(posOrdersProvider(widget.outletId));
+      ref.invalidate(outletMenuProvider(widget.outletId));
 
       if (!mounted) return;
       setState(() => _submitting = false);
@@ -128,8 +129,16 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
       }
     } catch (e) {
       if (!mounted) return;
+      final soldOut = e is RamuApiException && e.code == 'DAILY_LIMIT_REACHED';
+      if (soldOut) ref.invalidate(outletMenuProvider(widget.outletId));
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.errorGeneric(e.toString()))),
+        SnackBar(
+          content: Text(
+            soldOut
+                ? l10n.dailyLimitReachedError
+                : l10n.errorGeneric(e.toString()),
+          ),
+        ),
       );
     } finally {
       if (mounted) {
@@ -486,7 +495,7 @@ class _MenuItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = RamuLocalizations.of(context);
-    final disabled = !item.isAvailable;
+    final disabled = !item.canOrder;
     final theme = Theme.of(context);
 
     return Card(
@@ -502,7 +511,7 @@ class _MenuItemCard extends StatelessWidget {
             children: [
               Text(
                 item.name,
-                maxLines: 2,
+                maxLines: item.portionsLeft != null ? 1 : 2,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.titleSmall?.copyWith(
                   color: disabled ? theme.disabledColor : null,
@@ -535,11 +544,22 @@ class _MenuItemCard extends StatelessWidget {
                             color: disabled ? theme.disabledColor : null,
                           ),
                         ),
+                        if (!disabled && item.portionsLeft != null)
+                          Text(
+                            l10n.portionsLeftToday(item.portionsLeft!),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall,
+                          ),
                         if (disabled)
                           Padding(
                             padding: const EdgeInsets.only(top: 4),
                             child: Text(
-                              l10n.soldOut86,
+                              item.isAvailable
+                                  ? l10n.soldOutToday
+                                  : l10n.soldOut86,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.labelSmall?.copyWith(
                                 color: theme.colorScheme.error,
                                 fontWeight: FontWeight.bold,

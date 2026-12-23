@@ -126,6 +126,7 @@ class _FakeMobileApiClient extends RamuApiClient {
                 basePrice: 42000,
                 effectivePrice: 42000,
                 isAvailable: true,
+                portionsLeft: 3,
                 imageStoragePath: 'menu-images/iced-oat-latte.jpg',
                 modifiers: <ModifierOptionDto>[],
               ),
@@ -357,6 +358,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('3 left today'), findsOneWidget);
 
     expect(find.text('Matcha Cake'), findsOneWidget);
     expect(find.byType(RamuMascot), findsWidgets);

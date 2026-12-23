@@ -25,7 +25,9 @@ public record OutletMenuResponse(
             BigDecimal effectivePrice,
             Boolean isAvailable,
             String imageStoragePath,
-            List<ModifierView> modifiers
+            List<ModifierView> modifiers,
+            /** Null when the item has no cap today. */
+            Integer portionsLeft
     ) {}
 
     public record ModifierView(

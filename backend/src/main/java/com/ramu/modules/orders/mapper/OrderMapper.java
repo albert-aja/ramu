@@ -6,6 +6,8 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.UUID;
 
 @Mapper
@@ -17,4 +19,6 @@ public interface OrderMapper extends BaseMapper<Order> {
             @Param("outletId") UUID outletId,
             @Param("businessDate") LocalDate businessDate
     );
+
+    List<UUID> selectStaleHoldingOrderIds(@Param("cutoff") OffsetDateTime cutoff);
 }

@@ -7,6 +7,13 @@ import java.util.UUID;
 
 public class MenuRequests {
 
+    public record DailyCapRequest(
+            @jakarta.validation.constraints.NotNull
+            @jakarta.validation.constraints.Min(0)
+            @jakarta.validation.constraints.Max(9999)
+            Integer portionsLeft
+    ) {}
+
     public record CategoryRequest(
             @NotBlank @Size(max = 100) String name,
             @NotBlank @Pattern(regexp = "bar|kitchen|retail") String station,

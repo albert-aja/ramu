@@ -619,6 +619,34 @@ class RamuApiClient {
     }
   }
 
+  Future<void> setDailyCap({
+    required String outletId,
+    required String menuItemId,
+    required int portionsLeft,
+  }) async {
+    try {
+      await _dio.put<Map<String, dynamic>>(
+        '/admin/outlets/$outletId/menu-items/$menuItemId/daily-cap',
+        data: <String, dynamic>{'portionsLeft': portionsLeft},
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
+  Future<void> removeDailyCap({
+    required String outletId,
+    required String menuItemId,
+  }) async {
+    try {
+      await _dio.delete<Map<String, dynamic>>(
+        '/admin/outlets/$outletId/menu-items/$menuItemId/daily-cap',
+      );
+    } on DioException catch (e) {
+      _rethrowDio(e);
+    }
+  }
+
   Future<void> createMenuItem({
     required String categoryId,
     required String sku,

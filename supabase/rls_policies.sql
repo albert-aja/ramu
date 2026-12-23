@@ -52,6 +52,7 @@ ALTER TABLE public.menu_items                ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.modifier_options          ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.menu_item_modifier_links  ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.outlet_menu_availability  ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.outlet_menu_daily_stock   ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.inventory_items           ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.outlet_inventory          ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.recipe_items              ENABLE ROW LEVEL SECURITY;

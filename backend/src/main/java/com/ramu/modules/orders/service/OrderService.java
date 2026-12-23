@@ -5,6 +5,7 @@ import com.ramu.common.ApiException;
 import com.ramu.common.ErrorCode;
 import com.ramu.common.MoneyUtils;
 import com.ramu.common.idempotency.IdempotencyService;
+import com.ramu.modules.menu.service.DailyStockService;
 import com.ramu.modules.audit.service.AuditService;
 import com.ramu.modules.finance.service.FinanceService;
 import com.ramu.modules.hr.entity.Staff;
@@ -58,6 +59,7 @@ public class OrderService {
     private final AuditService auditService;
     private final KdsService kdsService;
     private final IdempotencyService idempotencyService;
+    private final DailyStockService dailyStockService;
 
     /**
      * Creates an order with strictly server-side BigDecimal pricing, outlet 86 check,
@@ -118,6 +120,7 @@ public class OrderService {
         order.setTaxAmount(priced.tax());
         order.setTotalAmount(priced.total());
         orderMapper.insert(order);
+        dailyStockService.exchange(outlet.getId(), businessDate, List.of(), lineItems(priced));
 
         for (OrderItemDetail detail : priced.details()) {
             detail.item().setOrderId(order.getId());
@@ -162,6 +165,7 @@ public class OrderService {
         }
 
         // Remove old line items & modifiers
+        List<OrderItem> oldItems = orderItems(orderId);
         orderItemMapper.delete(new LambdaQueryWrapper<OrderItem>().eq(OrderItem::getOrderId, orderId));
 
         Outlet outlet = outletService.getById(order.getOutletId());
@@ -176,6 +180,7 @@ public class OrderService {
         order.setTotalAmount(priced.total());
         order.setUpdatedAt(now);
         orderMapper.updateById(order);
+        dailyStockService.exchange(order.getOutletId(), order.getBusinessDate(), oldItems, lineItems(priced));
 
         for (OrderItemDetail detail : priced.details()) {
             detail.item().setOrderId(order.getId());
@@ -193,6 +198,39 @@ public class OrderService {
             couponMapper.updateById(coupon);
         }
         return new OrderDetailResponse(order, priced.details());
+    }
+
+    /** Cancels one abandoned unpaid order. Rechecks under lock because it may have just been paid. */
+    @Transactional
+    public void expireUnpaidOrder(UUID orderId, OffsetDateTime cutoff) {
+        Order order = orderMapper.selectByIdForUpdate(orderId);
+        if (order == null || !"pending_payment".equals(order.getStatus()) || !order.getUpdatedAt().isBefore(cutoff)) {
+            return;
+        }
+        OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
+        releasePortions(order);
+        if (order.getAppliedCouponId() != null) {
+            releaseCoupon(order.getAppliedCouponId(), now);
+        }
+        String reason = "Unpaid order expired";
+        order.setStatus("cancelled");
+        order.setCancelledAt(now);
+        order.setCancelReason(reason);
+        order.setUpdatedAt(now);
+        orderMapper.updateById(order);
+        kdsService.publishEvent(order, null, null, "ORDER_CANCELLED", Map.of("reason", reason));
+    }
+
+    private void releasePortions(Order order) {
+        dailyStockService.exchange(order.getOutletId(), order.getBusinessDate(), orderItems(order.getId()), List.of());
+    }
+
+    private List<OrderItem> orderItems(UUID orderId) {
+        return orderItemMapper.selectList(new LambdaQueryWrapper<OrderItem>().eq(OrderItem::getOrderId, orderId));
+    }
+
+    private static List<OrderItem> lineItems(PricedOrder priced) {
+        return priced.details().stream().map(OrderItemDetail::item).toList();
     }
 
     @Transactional
@@ -221,6 +259,11 @@ public class OrderService {
                     order.getCurrencyCode(), LocalDate.now(ZoneOffset.UTC),
                     "Void payment for order " + order.getDisplayCode() + ": " + req.reason(),
                     "payment", p.getId(), approver.getId());
+        }
+
+        // Portions come back only if the kitchen has not started on them
+        if ("pending_payment".equals(order.getStatus()) || "queued".equals(order.getStatus())) {
+            releasePortions(order);
         }
 
         if (order.getAppliedCouponId() != null) {

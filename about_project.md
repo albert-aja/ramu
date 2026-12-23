@@ -221,6 +221,21 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
    - All labels are in English and Indonesian ARB files.
    - Covered by `SalesPerformanceIntegrationTest` (4 cases) and a new admin widget test.
 
+### Phase 9 — Peak-Hour Stock Safety (`backend` + `ramu_core` + `apps/admin` + `apps/pos` + `apps/mobile`)
+
+- **Daily Portion Cap for Limited Specials**: A manager or owner sets how many portions of a menu item are left to sell today, per outlet. No cap means unlimited.
+  - **Data**: `V4__daily_portion_cap.sql` adds `outlet_menu_daily_stock` (outlet, item, business date in outlet timezone, `limit_qty`, `sold_qty`, `CHECK (sold_qty <= limit_qty)`) and `order_items.daily_stock_id`, which marks the lines that actually took portions.
+  - **Reservation**: Portions are taken when the order is created (not at payment) with one conditional `UPDATE ... RETURNING`, so parallel orders cannot oversell. Lines of one item are summed, items are processed in id order to avoid deadlocks, and a short stock rolls back the whole order with `409 DAILY_LIMIT_REACHED`.
+  - **Modify / void**: Modifying an unpaid order moves only the difference. Voiding returns portions while the order is `pending_payment` or `queued`; once the kitchen has started, portions stay used. A refund alone does not return portions.
+  - **Orders taken before the cap**: They are not counted and never give portions back, so the number entered means "left from now".
+  - **Unpaid order expiry**: `OrderExpiryJob` runs every minute and cancels `pending_payment` orders older than 15 minutes (`ramu.orders.unpaid-hold-minutes`) that hold capped portions. Orders without capped items are never expired.
+  - **API**: `PUT /api/v1/admin/outlets/{outletId}/menu-items/{itemId}/daily-cap` `{ "portionsLeft": n }`, `DELETE` on the same path to remove the cap. Outlet menu responses carry `portionsLeft` (null when uncapped). Caps reset each business day.
+  - **Admin UI**: `Daily cap` button on each item in Menu & 86, with the remaining count in the item subtitle.
+  - **POS & mobile (incl. table QR)**: Cards show "N left today" or "Sold out today" (EN/ID) and block ordering at zero. The menu refreshes after an order, and on a sold-out rejection with a localized message. Counts are not pushed live to other devices.
+  - **Deploy note**: Run the updated `supabase/rls_policies.sql` so RLS is enabled on `outlet_menu_daily_stock`.
+- **Stock Race Fixes**: Purchase order receive and stock transfer ship/receive now lock their row `FOR UPDATE` before checking status, so a double click cannot move stock or book the expense twice. First-ever stock movements use `INSERT ... ON CONFLICT DO NOTHING` before locking.
+- **Tests**: `StockRaceIntegrationTest` (3) and `DailyCapIntegrationTest` (9) run parallel calls against real PostgreSQL; POS, mobile and admin widget tests cover the new labels and dialog.
+
 ---
 
 ## Todo List (Next Phases)
@@ -243,4 +258,5 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
 - [ ] **Reservation Reminders**: Send push or in-app reminder to customers before reservation time and auto-release table if no-show after grace period. Status set already exists in `ReservationService`; needs scheduler + notification endpoint.
 - [ ] **Refund Dialog in POS**: Backend already has `POST /payments/{paymentId}/refund` (manager PIN + reason, full refund only), but no Flutter client calls it. Add POS refund dialog (EN/ID strings in ARB files), then consider partial-amount refunds in `PaymentService.refundPayment`.
 - [ ] **Offline POS Order Queue**: POS needs network to create orders. Queue orders locally with idempotency keys (`IdempotencyService` already supports them) and sync when connection returns. Show pending badge in POS header.
+- [ ] **Live Portion Counts**: POS and mobile see remaining portions only after a refresh. Push `outlet_menu_daily_stock` changes over Supabase Realtime.
 - [ ] **Backend Test Gaps for Security Paths**: Integration tests cover pricing, PIN override, KDS, and table QR, but no tests for cross-outlet access denial. Add these before the remaining hardening changes land.
