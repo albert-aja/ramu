@@ -2316,6 +2316,24 @@ abstract class RamuLocalizations {
   /// In en, this message translates to:
   /// **'Not enough portions left today. Menu refreshed.'**
   String get dailyLimitReachedError;
+
+  /// No description provided for @homeHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like today?'**
+  String get homeHeadline;
+
+  /// No description provided for @menuSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search food and drinks'**
+  String get menuSearchHint;
+
+  /// No description provided for @menuNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches your search.'**
+  String get menuNoMatch;
 }
 
 class _RamuLocalizationsDelegate

@@ -27,7 +27,8 @@ class _AdminShellScreenState extends ConsumerState<AdminShellScreen> {
     final l10n = RamuLocalizations.of(context);
     final auth = ref.watch(authControllerProvider);
     final staff = auth.profile?.staff;
-    final isAllowed = staff != null &&
+    final isAllowed =
+        staff != null &&
         (staff.role == StaffRole.owner || staff.role == StaffRole.manager);
 
     if (!isAllowed) {
@@ -50,9 +51,8 @@ class _AdminShellScreenState extends ConsumerState<AdminShellScreen> {
 
     final outletsAsync = ref.watch(adminOutletsProvider);
     return outletsAsync.when(
-      loading: () => const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      ),
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
       error: (e, _) => Scaffold(
         appBar: AppBar(title: Text(l10n.appTitleAdmin)),
         body: Center(child: Text(l10n.errorGeneric(e.toString()))),
@@ -67,11 +67,11 @@ class _AdminShellScreenState extends ConsumerState<AdminShellScreen> {
         final selectedId = ref.watch(adminSelectedOutletIdProvider);
         final scopedOutlet = selectedId == null
             ? (staff.outletId != null
-                ? outlets.firstWhere(
-                    (o) => o.id == staff.outletId,
-                    orElse: () => outlets.first,
-                  )
-                : outlets.first)
+                  ? outlets.firstWhere(
+                      (o) => o.id == staff.outletId,
+                      orElse: () => outlets.first,
+                    )
+                  : outlets.first)
             : outlets.firstWhere(
                 (o) => o.id == selectedId,
                 orElse: () => outlets.first,
@@ -111,22 +111,34 @@ class _AdminShellScreenState extends ConsumerState<AdminShellScreen> {
         ];
 
         final content = switch (_selectedIndex) {
-          0 => AdminFinanceView(
-              outlets: outlets,
-              defaultOutlet: scopedOutlet,
-            ),
-          1 => AdminInventoryView(
-              outlets: outlets,
-              activeOutlet: scopedOutlet,
-            ),
+          0 => AdminFinanceView(outlets: outlets, defaultOutlet: scopedOutlet),
+          1 => AdminInventoryView(outlets: outlets, activeOutlet: scopedOutlet),
           2 => AdminMenuView(outlet: scopedOutlet),
-          3 => AdminHrView(
-              outlets: outlets,
-              defaultOutlet: scopedOutlet,
-            ),
+          3 => AdminHrView(outlets: outlets, defaultOutlet: scopedOutlet),
           4 => AdminPromosRewardsView(outlets: outlets),
           _ => const AdminAuditView(),
         };
+
+        // Titled page with a readable width, so wide screens do not stretch rows.
+        final page = Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1120),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
+                  child: Text(
+                    (destinations[_selectedIndex].label as Text).data ?? '',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ),
+                Expanded(child: content),
+              ],
+            ),
+          ),
+        );
 
         return Scaffold(
           appBar: AppBar(
@@ -150,9 +162,11 @@ class _AdminShellScreenState extends ConsumerState<AdminShellScreen> {
                             child: Text(o.code),
                           ),
                       ],
-                      onChanged: (val) => ref
-                          .read(adminSelectedOutletIdProvider.notifier)
-                          .state = val,
+                      onChanged: (val) =>
+                          ref
+                                  .read(adminSelectedOutletIdProvider.notifier)
+                                  .state =
+                              val,
                     ),
                   )
                 else
@@ -185,19 +199,28 @@ class _AdminShellScreenState extends ConsumerState<AdminShellScreen> {
                   children: [
                     NavigationRail(
                       extended: constraints.maxWidth >= 1150,
+                      minExtendedWidth: 232,
+                      leading: const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 12),
+                        child: RamuMascot(
+                          pose: RamuMascotPose.managerFinance,
+                          size: 48,
+                          borderRadius: 14,
+                        ),
+                      ),
                       selectedIndex: _selectedIndex,
                       onDestinationSelected: (idx) =>
                           setState(() => _selectedIndex = idx),
                       destinations: destinations,
                     ),
                     const VerticalDivider(width: 1),
-                    Expanded(child: content),
+                    Expanded(child: page),
                   ],
                 );
               }
               return Column(
                 children: [
-                  Expanded(child: content),
+                  Expanded(child: page),
                   NavigationBar(
                     selectedIndex: _selectedIndex,
                     onDestinationSelected: (idx) =>

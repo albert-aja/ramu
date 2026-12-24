@@ -297,9 +297,9 @@ class _MobileRewardsTabState extends ConsumerState<MobileRewardsTab> {
         children: [
           Card(
             margin: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-            color: Theme.of(context).colorScheme.primaryContainer,
+            color: Theme.of(context).colorScheme.surfaceContainerHighest,
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(20),
               child: Row(
                 children: [
                   const RamuMascot(
@@ -319,8 +319,11 @@ class _MobileRewardsTabState extends ConsumerState<MobileRewardsTab> {
                         l10n.pointsUnit(loyalty.pointsBalance),
                         style: Theme.of(context)
                             .textTheme
-                            .headlineSmall
-                            ?.copyWith(fontWeight: FontWeight.bold),
+                            .displaySmall
+                            ?.copyWith(
+                              color: Theme.of(context).colorScheme.primary,
+                              fontWeight: FontWeight.w700,
+                            ),
                       ),
                     ],
                   ),

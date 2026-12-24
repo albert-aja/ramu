@@ -236,6 +236,28 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
 - **Stock Race Fixes**: Purchase order receive and stock transfer ship/receive now lock their row `FOR UPDATE` before checking status, so a double click cannot move stock or book the expense twice. First-ever stock movements use `INSERT ... ON CONFLICT DO NOTHING` before locking.
 - **Tests**: `StockRaceIntegrationTest` (3) and `DailyCapIntegrationTest` (9) run parallel calls against real PostgreSQL; POS, mobile and admin widget tests cover the new labels and dialog.
 
+### Phase 9 — Matte Cream Redesign
+1. **Shared minimalist theme (`ramu_core`, all three apps)**
+   - `RamuTheme` (`lib/src/theme/ramu_theme.dart`): matte cream is the main color on canvas, cards, bars, sheets and dialogs; deep green is only an accent (primary buttons, selected chips, add button); caramel marks points and location.
+   - Flat surfaces with thin borders instead of shadows, rounded corners, consistent buttons, inputs, chips and navigation. Debug banner removed. Colors are defined in this one file.
+   - Login headings are centred on POS and Back-Office.
+2. **Customer app home (`apps/mobile`, Menu tab)**
+   - Cream header with outlet (or table from QR), headline, and a new search over item names and descriptions.
+   - Latest promo card (opens Promos) and, for signed-in members, a points card (opens Rewards). Both are hidden while searching.
+   - Category pills and a photo-first two-column grid for food and drinks; sold-out items are dimmed. Floating cart bar shows item count and estimated total.
+3. **Item sheet and Rewards (`apps/mobile`)**
+   - Large photo, name and price, options as tappable chips, and a fixed bottom bar with quantity and a live total on **Add to Order**.
+   - Larger points balance card.
+   - New strings are in the English and Indonesian ARB files.
+4. **POS register, kitchen and pickup screens (`apps/pos`)**
+   - Register: search by item name, photo-first product cards, and a mascot in the photo area for sold-out items.
+   - Kitchen (KDS): each ticket has a top color band by order status (preparing orange, ready green, otherwise grey), larger ticket number and item names, and solid action buttons that are easier to tap.
+   - Open Orders and Pickup Board take the new theme without layout changes.
+5. **Back-Office layout (`apps/admin`)**
+   - Every section has a page title, and content is capped at a readable width on wide screens. The sidebar has the manager mascot on top and a wider expanded state.
+   - Finance: equal-width summary cards with larger numbers, and the category breakdown in its own card. Performance groups the heatmap, top items and staff table into cards, with larger heatmap cells.
+   - Inventory, Menu, HR, Promos and Audit Logs keep their content and take the new theme and width.
+
 ---
 
 ## Todo List (Next Phases)
@@ -260,3 +282,4 @@ Ramu is a unified **multi-outlet cafe management and ordering platform** built w
 - [ ] **Offline POS Order Queue**: POS needs network to create orders. Queue orders locally with idempotency keys (`IdempotencyService` already supports them) and sync when connection returns. Show pending badge in POS header.
 - [ ] **Live Portion Counts**: POS and mobile see remaining portions only after a refresh. Push `outlet_menu_daily_stock` changes over Supabase Realtime.
 - [ ] **Backend Test Gaps for Security Paths**: Integration tests cover pricing, PIN override, KDS, and table QR, but no tests for cross-outlet access denial. Add these before the remaining hardening changes land.
+- [ ] **Menu Photography & Headline Font**: The redesign is built around photos; upload real food and drink images (needs the Storage upload endpoint). Optionally bundle a serif font for headlines.

@@ -22,6 +22,7 @@ class PosRegisterView extends ConsumerStatefulWidget {
 
 class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
   String? _selectedCategoryId;
+  String _query = '';
   bool _submitting = false;
   final TextEditingController _couponController = TextEditingController();
   final TextEditingController _notesController = TextEditingController();
@@ -38,7 +39,9 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
       return;
     }
     if (item.modifiers.isEmpty) {
-      ref.read(cartProvider.notifier).addItem(
+      ref
+          .read(cartProvider.notifier)
+          .addItem(
             menuItem: item,
             qty: 1,
             modifiers: const <ModifierOptionDto>[],
@@ -47,13 +50,13 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
     }
     final result = await showDialog<ModifierSelectionResult>(
       context: context,
-      builder: (_) => ModifierPickerDialog(
-        item: item,
-        currencyCode: widget.currencyCode,
-      ),
+      builder: (_) =>
+          ModifierPickerDialog(item: item, currencyCode: widget.currencyCode),
     );
     if (result != null && mounted) {
-      ref.read(cartProvider.notifier).addItem(
+      ref
+          .read(cartProvider.notifier)
+          .addItem(
             menuItem: item,
             qty: result.qty,
             modifiers: result.selectedModifiers,
@@ -92,10 +95,9 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
             .toList(),
       );
 
-      final detail = await ref.read(ramuApiClientProvider).createPosOrder(
-            payload,
-            idempotencyKey: IdempotencyKey.generate(),
-          );
+      final detail = await ref
+          .read(ramuApiClientProvider)
+          .createPosOrder(payload, idempotencyKey: IdempotencyKey.generate());
 
       ref.read(cartProvider.notifier).clear();
       _couponController.clear();
@@ -106,7 +108,9 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
       if (!mounted) return;
       setState(() => _submitting = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.orderCreatedToast(detail.order.displayCode))),
+        SnackBar(
+          content: Text(l10n.orderCreatedToast(detail.order.displayCode)),
+        ),
       );
 
       if (payNow) {
@@ -152,14 +156,29 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
     final filteredCategories = _selectedCategoryId == null
         ? menu.categories
         : menu.categories.where((c) => c.id == _selectedCategoryId).toList();
-    final items = filteredCategories.expand((c) => c.items).toList();
+    final query = _query.trim().toLowerCase();
+    final items = filteredCategories
+        .expand((c) => c.items)
+        .where((i) => query.isEmpty || i.name.toLowerCase().contains(query))
+        .toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: TextFormField(
+            initialValue: _query,
+            onChanged: (value) => setState(() => _query = value),
+            decoration: InputDecoration(
+              hintText: l10n.menuSearchHint,
+              prefixIcon: const Icon(Icons.search),
+            ),
+          ),
+        ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
           child: Row(
             children: [
               Padding(
@@ -187,13 +206,13 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
           child: items.isEmpty
               ? RamuMascotEmptyState(
                   pose: RamuMascotPose.baristaWelcome,
-                  message: l10n.menuEmpty,
+                  message: query.isEmpty ? l10n.menuEmpty : l10n.menuNoMatch,
                 )
               : GridView.builder(
                   padding: const EdgeInsets.all(12),
                   gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: 220,
-                    mainAxisExtent: 144,
+                    maxCrossAxisExtent: 210,
+                    mainAxisExtent: 220,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
                   ),
@@ -271,7 +290,9 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
                   for (final t in tables)
                     DropdownMenuItem<String?>(
                       value: t.id,
-                      child: Text(l10n.tableOptionLabel(t.tableCode, t.capacity)),
+                      child: Text(
+                        l10n.tableOptionLabel(t.tableCode, t.capacity),
+                      ),
                     ),
                 ],
                 onChanged: cartNotifier.setDiningTable,
@@ -360,10 +381,9 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
                     cart.estimatedSubtotal,
                     widget.currencyCode,
                   ),
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleMedium
-                      ?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -412,7 +432,7 @@ class _PosRegisterViewState extends ConsumerState<PosRegisterView> {
     final menuAsync = ref.watch(outletMenuProvider(widget.outletId));
     final tables =
         ref.watch(outletTablesProvider(widget.outletId)).valueOrNull ??
-            const <DiningTableDto>[];
+        const <DiningTableDto>[];
     final cart = ref.watch(cartProvider);
 
     return menuAsync.when(
@@ -499,88 +519,109 @@ class _MenuItemCard extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Card(
+      margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       color: disabled ? theme.colorScheme.surfaceContainerHighest : null,
       child: InkWell(
         onTap: disabled ? null : onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                item.name,
-                maxLines: item.portionsLeft != null ? 1 : 2,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: disabled ? theme.disabledColor : null,
-                ),
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              height: 96,
+              child: disabled
+                  ? const Center(
+                      child: RamuMascot(
+                        pose: RamuMascotPose.kitchenSoldOut,
+                        size: 72,
+                        borderRadius: 14,
+                      ),
+                    )
+                  : RamuStorageImage(
+                      storagePath: item.imageStoragePath,
+                      defaultBucket: RamuStorageBuckets.menuImages,
+                      width: double.infinity,
+                      height: 96,
+                      borderRadius: BorderRadius.zero,
+                      fallbackIcon: Icons.restaurant_menu,
+                      fallbackIconSize: 32,
+                      semanticLabel: item.name,
+                    ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      item.name,
+                      maxLines: item.portionsLeft != null ? 1 : 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: disabled ? theme.disabledColor : null,
+                      ),
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        if (item.hasPriceOverride)
-                          Text(
-                            CurrencyFormatter.formatMoney(
-                              item.basePrice,
-                              currencyCode,
-                            ),
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              decoration: TextDecoration.lineThrough,
-                            ),
-                          ),
-                        Text(
-                          CurrencyFormatter.formatMoney(
-                            item.effectivePrice,
-                            currencyCode,
-                          ),
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: disabled ? theme.disabledColor : null,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (item.hasPriceOverride)
+                                Text(
+                                  CurrencyFormatter.formatMoney(
+                                    item.basePrice,
+                                    currencyCode,
+                                  ),
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    decoration: TextDecoration.lineThrough,
+                                  ),
+                                ),
+                              Text(
+                                CurrencyFormatter.formatMoney(
+                                  item.effectivePrice,
+                                  currencyCode,
+                                ),
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: disabled ? theme.disabledColor : null,
+                                ),
+                              ),
+                              if (!disabled && item.portionsLeft != null)
+                                Text(
+                                  l10n.portionsLeftToday(item.portionsLeft!),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.labelSmall,
+                                ),
+                              if (disabled)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 4),
+                                  child: Text(
+                                    item.isAvailable
+                                        ? l10n.soldOutToday
+                                        : l10n.soldOut86,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.labelSmall?.copyWith(
+                                      color: theme.colorScheme.error,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
-                        if (!disabled && item.portionsLeft != null)
-                          Text(
-                            l10n.portionsLeftToday(item.portionsLeft!),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.labelSmall,
-                          ),
-                        if (disabled)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 4),
-                            child: Text(
-                              item.isAvailable
-                                  ? l10n.soldOutToday
-                                  : l10n.soldOut86,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: theme.colorScheme.error,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
                       ],
                     ),
-                  ),
-                  if (disabled) ...[
-                    const SizedBox(width: 8),
-                    const RamuMascot(
-                      pose: RamuMascotPose.kitchenSoldOut,
-                      size: 44,
-                      borderRadius: 8,
-                    ),
                   ],
-                ],
+                ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

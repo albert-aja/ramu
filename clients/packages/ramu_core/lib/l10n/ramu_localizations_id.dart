@@ -1213,4 +1213,13 @@ class RamuLocalizationsId extends RamuLocalizations {
   @override
   String get dailyLimitReachedError =>
       'Porsi hari ini tidak cukup. Menu diperbarui.';
+
+  @override
+  String get homeHeadline => 'Mau pesan apa hari ini?';
+
+  @override
+  String get menuSearchHint => 'Cari makanan dan minuman';
+
+  @override
+  String get menuNoMatch => 'Tidak ada yang cocok dengan pencarian.';
 }

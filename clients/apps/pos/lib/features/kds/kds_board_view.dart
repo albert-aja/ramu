@@ -64,11 +64,11 @@ class _KdsBoardViewState extends ConsumerState<KdsBoardView> {
   }
 
   KdsStatus? _nextStatus(KdsStatus current) => switch (current) {
-        KdsStatus.queued => KdsStatus.preparing,
-        KdsStatus.preparing => KdsStatus.ready,
-        KdsStatus.ready => KdsStatus.served,
-        KdsStatus.served => null,
-      };
+    KdsStatus.queued => KdsStatus.preparing,
+    KdsStatus.preparing => KdsStatus.ready,
+    KdsStatus.ready => KdsStatus.served,
+    KdsStatus.served => null,
+  };
 
   String _nextLabel(RamuLocalizations l10n, KdsStatus current) =>
       switch (current) {
@@ -79,11 +79,11 @@ class _KdsBoardViewState extends ConsumerState<KdsBoardView> {
       };
 
   Color _statusColor(KdsStatus status) => switch (status) {
-        KdsStatus.queued => Colors.blueGrey,
-        KdsStatus.preparing => Colors.orange.shade700,
-        KdsStatus.ready => Colors.green.shade700,
-        KdsStatus.served => Colors.grey,
-      };
+    KdsStatus.queued => Colors.blueGrey,
+    KdsStatus.preparing => Colors.orange.shade700,
+    KdsStatus.ready => Colors.green.shade700,
+    KdsStatus.served => Colors.grey,
+  };
 
   Future<void> _advance(KdsTicketDto ticket, KdsItemDto item) async {
     final target = _nextStatus(item.kdsStatus);
@@ -107,9 +107,9 @@ class _KdsBoardViewState extends ConsumerState<KdsBoardView> {
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.errorGeneric(e.toString()))),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.errorGeneric(e.toString()))));
     } finally {
       if (mounted) {
         setState(() => _busyItemId = null);
@@ -169,7 +169,8 @@ class _KdsBoardViewState extends ConsumerState<KdsBoardView> {
         Expanded(
           child: queueAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: Text(l10n.errorGeneric(e.toString()))),
+            error: (e, _) =>
+                Center(child: Text(l10n.errorGeneric(e.toString()))),
             data: (tickets) {
               if (tickets.isEmpty) {
                 return RamuMascotEmptyState(
@@ -192,9 +193,20 @@ class _KdsBoardViewState extends ConsumerState<KdsBoardView> {
                   final elapsed = ticket.paidAt != null
                       ? DateTime.now().difference(ticket.paidAt!).inMinutes
                       : 0;
+                  final statusColor = switch (ticket.orderStatus) {
+                    OrderStatus.ready => Colors.green.shade700,
+                    OrderStatus.preparing => Colors.orange.shade800,
+                    _ => Theme.of(context).colorScheme.onSurfaceVariant,
+                  };
                   return Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
+                    margin: EdgeInsets.zero,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          top: BorderSide(color: statusColor, width: 5),
+                        ),
+                      ),
+                      padding: const EdgeInsets.all(14),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -211,9 +223,7 @@ class _KdsBoardViewState extends ConsumerState<KdsBoardView> {
                               Expanded(
                                 child: Text(
                                   ticket.displayCode,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleMedium
+                                  style: Theme.of(context).textTheme.titleLarge
                                       ?.copyWith(fontWeight: FontWeight.bold),
                                 ),
                               ),
@@ -249,7 +259,7 @@ class _KdsBoardViewState extends ConsumerState<KdsBoardView> {
                                             '${item.qty}x ${item.itemName}',
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .bodyMedium
+                                                .titleMedium
                                                 ?.copyWith(
                                                   fontWeight: FontWeight.w600,
                                                 ),
@@ -257,18 +267,18 @@ class _KdsBoardViewState extends ConsumerState<KdsBoardView> {
                                         ),
                                         Text(
                                           l10n.stationLabel(item.station),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .labelSmall,
+                                          style: Theme.of(
+                                            context,
+                                          ).textTheme.labelSmall,
                                         ),
                                       ],
                                     ),
                                     if (item.modifiers.isNotEmpty)
                                       Text(
                                         item.modifiers.join(', '),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.bodySmall,
                                       ),
                                     if (item.notes != null &&
                                         item.notes!.isNotEmpty)
@@ -295,23 +305,26 @@ class _KdsBoardViewState extends ConsumerState<KdsBoardView> {
                                             vertical: 2,
                                           ),
                                           decoration: BoxDecoration(
-                                            color: _statusColor(item.kdsStatus)
-                                                .withValues(alpha: 0.15),
-                                            borderRadius:
-                                                BorderRadius.circular(12),
+                                            color: _statusColor(
+                                              item.kdsStatus,
+                                            ).withValues(alpha: 0.15),
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
                                           ),
                                           child: Text(
                                             l10n.kdsStatusLabel(item.kdsStatus),
                                             style: TextStyle(
                                               fontSize: 12,
-                                              color:
-                                                  _statusColor(item.kdsStatus),
+                                              color: _statusColor(
+                                                item.kdsStatus,
+                                              ),
                                               fontWeight: FontWeight.w600,
                                             ),
                                           ),
                                         ),
                                         if (next != null)
-                                          FilledButton.tonal(
+                                          FilledButton(
                                             onPressed: _busyItemId == item.id
                                                 ? null
                                                 : () => _advance(ticket, item),

@@ -36,10 +36,8 @@ class RamuPosApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
       ],
-      theme: ThemeData(
-        colorSchemeSeed: const Color(0xFF2B4C3B),
-        useMaterial3: true,
-      ),
+      theme: RamuTheme.light(RamuTheme.posAccent),
+      debugShowCheckedModeBanner: false,
       home: auth.isAuthenticated
           ? const PosShellScreen()
           : const PosLoginScreen(),

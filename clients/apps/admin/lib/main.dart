@@ -36,10 +36,8 @@ class RamuAdminApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
       ],
-      theme: ThemeData(
-        colorSchemeSeed: const Color(0xFF1F3A52),
-        useMaterial3: true,
-      ),
+      theme: RamuTheme.light(RamuTheme.adminAccent),
+      debugShowCheckedModeBanner: false,
       home: auth.isAuthenticated
           ? const AdminShellScreen()
           : const AdminLoginScreen(),

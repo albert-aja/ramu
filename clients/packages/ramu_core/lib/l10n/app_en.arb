@@ -551,5 +551,8 @@
   "dailyCapFieldLabel": "Portions left to sell today",
   "dailyCapRemoveAction": "Remove cap",
   "dailyCapUpdatedToast": "Daily cap updated",
-  "dailyLimitReachedError": "Not enough portions left today. Menu refreshed."
+  "dailyLimitReachedError": "Not enough portions left today. Menu refreshed.",
+  "homeHeadline": "What would you like today?",
+  "menuSearchHint": "Search food and drinks",
+  "menuNoMatch": "Nothing matches your search."
 }

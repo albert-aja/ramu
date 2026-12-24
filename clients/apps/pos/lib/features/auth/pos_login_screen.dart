@@ -85,11 +85,13 @@ class _PosLoginScreenState extends ConsumerState<PosLoginScreen> {
                     const SizedBox(height: 12),
                     Text(
                       l10n.loginTitle,
+                      textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
                     const SizedBox(height: 6),
                     Text(
                       l10n.loginSubtitle,
+                      textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     const SizedBox(height: 16),

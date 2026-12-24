@@ -364,11 +364,15 @@ void main() {
     expect(find.byType(RamuMascot), findsWidgets);
 
     // Tapping 86 item does not open cart bar
+    await tester.ensureVisible(find.text('Matcha Cake'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Matcha Cake'));
     await tester.pumpAndSettle();
     expect(find.text('View Cart'), findsNothing);
 
     // Tapping available item shows cart bar
+    await tester.ensureVisible(find.text('Iced Oat Latte'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Iced Oat Latte'));
     await tester.pumpAndSettle();
     expect(find.text('View Cart'), findsOneWidget);
@@ -482,6 +486,8 @@ void main() {
     expect(find.text('Table T01 • Ramu SCBD Flagship'), findsOneWidget);
     expect(find.byType(RamuMascot), findsWidgets);
 
+    await tester.ensureVisible(find.text('Iced Oat Latte'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Iced Oat Latte'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('View Cart'));
@@ -530,6 +536,8 @@ void main() {
     expect(find.text('Table T01 • Ramu SCBD Flagship'), findsOneWidget);
     expect(find.byType(RamuMascot), findsWidgets);
 
+    await tester.ensureVisible(find.text('Iced Oat Latte'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Iced Oat Latte'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('View Cart'));
@@ -661,7 +669,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byIcon(Icons.local_cafe_outlined), findsWidgets);
+    expect(find.byIcon(Icons.restaurant_menu), findsWidgets);
 
     await tester.tap(find.text('Promos'));
     await tester.pumpAndSettle();

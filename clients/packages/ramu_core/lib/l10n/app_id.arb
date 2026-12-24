@@ -371,5 +371,8 @@
   "dailyCapFieldLabel": "Sisa porsi yang dijual hari ini",
   "dailyCapRemoveAction": "Hapus batas",
   "dailyCapUpdatedToast": "Batas harian diperbarui",
-  "dailyLimitReachedError": "Porsi hari ini tidak cukup. Menu diperbarui."
+  "dailyLimitReachedError": "Porsi hari ini tidak cukup. Menu diperbarui.",
+  "homeHeadline": "Mau pesan apa hari ini?",
+  "menuSearchHint": "Cari makanan dan minuman",
+  "menuNoMatch": "Tidak ada yang cocok dengan pencarian."
 }

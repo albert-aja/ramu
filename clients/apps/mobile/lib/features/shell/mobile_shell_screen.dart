@@ -119,14 +119,19 @@ class _MobileShellScreenState extends ConsumerState<MobileShellScreen> {
           final outlet = tableQr != null
               ? tableQr.outlet
               : (selectedId == null
-                  ? outlets.first
-                  : outlets.firstWhere(
-                      (o) => o.id == selectedId,
-                      orElse: () => outlets.first,
-                    ));
+                    ? outlets.first
+                    : outlets.firstWhere(
+                        (o) => o.id == selectedId,
+                        orElse: () => outlets.first,
+                      ));
 
           return switch (_index) {
-            0 => MobileMenuTab(outlets: outlets, selectedOutlet: outlet),
+            0 => MobileMenuTab(
+              outlets: outlets,
+              selectedOutlet: outlet,
+              onOpenPromos: () => setState(() => _index = 1),
+              onOpenRewards: () => setState(() => _index = 2),
+            ),
             1 => MobilePromosTab(outletId: outlet.id),
             2 => const MobileRewardsTab(),
             3 => const MobileOrdersTab(),

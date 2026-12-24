@@ -33,10 +33,8 @@ class RamuMobileApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
       ],
-      theme: ThemeData(
-        colorSchemeSeed: const Color(0xFF4A3423),
-        useMaterial3: true,
-      ),
+      theme: RamuTheme.light(RamuTheme.mobileAccent),
+      debugShowCheckedModeBanner: false,
       home: const MobileShellScreen(),
     );
   }

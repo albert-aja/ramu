@@ -32,26 +32,33 @@ class AdminPerformanceTab extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (data.hourly.isNotEmpty) ...[
-                    Text(l10n.perfHeatmapTitle, style: titleStyle),
-                    const SizedBox(height: 8),
-                    _Heatmap(cells: data.hourly, currency: currency),
-                    const SizedBox(height: 24),
-                  ],
-                  if (data.topItems.isNotEmpty) ...[
-                    Text(l10n.perfTopItemsTitle, style: titleStyle),
-                    Text(
-                      l10n.perfTopItemsHint,
-                      style: Theme.of(context).textTheme.bodySmall,
+                  if (data.hourly.isNotEmpty)
+                    _Section(
+                      children: [
+                        Text(l10n.perfHeatmapTitle, style: titleStyle),
+                        const SizedBox(height: 8),
+                        _Heatmap(cells: data.hourly, currency: currency),
+                      ],
                     ),
-                    const SizedBox(height: 8),
-                    _TopItems(items: data.topItems, currency: currency),
-                    const SizedBox(height: 24),
-                  ],
-                  if (data.staff.isNotEmpty) ...[
-                    Text(l10n.perfStaffTitle, style: titleStyle),
-                    _StaffTable(rows: data.staff, currency: currency),
-                  ],
+                  if (data.topItems.isNotEmpty)
+                    _Section(
+                      children: [
+                        Text(l10n.perfTopItemsTitle, style: titleStyle),
+                        Text(
+                          l10n.perfTopItemsHint,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 8),
+                        _TopItems(items: data.topItems, currency: currency),
+                      ],
+                    ),
+                  if (data.staff.isNotEmpty)
+                    _Section(
+                      children: [
+                        Text(l10n.perfStaffTitle, style: titleStyle),
+                        _StaffTable(rows: data.staff, currency: currency),
+                      ],
+                    ),
                 ],
               ),
             );
@@ -60,11 +67,31 @@ class AdminPerformanceTab extends ConsumerWidget {
   }
 }
 
+class _Section extends StatelessWidget {
+  const _Section({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        ),
+      ),
+    );
+  }
+}
+
 /// Weekday rows by hour columns; one hue, darker means more sales.
 class _Heatmap extends StatelessWidget {
   const _Heatmap({required this.cells, required this.currency});
 
-  static const double _cell = 30;
+  static const double _cell = 36;
   static const double _labelWidth = 40;
 
   final List<HourlySalesDto> cells;

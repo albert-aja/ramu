@@ -503,7 +503,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Switch to Inventory
-    await tester.tap(find.text('Inventory'));
+    await tester.tap(find.text('Inventory').first);
     await tester.pumpAndSettle();
     expect(find.text('Low Stock'), findsOneWidget);
     expect(find.byType(RamuMascot), findsWidgets);
@@ -527,7 +527,7 @@ void main() {
     expect(api.stockAdjusted, isTrue);
 
     // Switch to Menu & 86
-    await tester.tap(find.text('Menu & 86'));
+    await tester.tap(find.text('Menu & 86').first);
     await tester.pumpAndSettle();
     expect(find.text('Americano'), findsOneWidget);
     await tester.tap(find.byType(Switch).first);
@@ -561,7 +561,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('HR & Shifts'));
+    await tester.tap(find.text('HR & Shifts').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Shifts'));
     await tester.pumpAndSettle();
@@ -569,11 +569,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(api.clockedInShiftId, 'sh-1');
 
-    await tester.tap(find.text('Promos'));
+    await tester.tap(find.text('Promos').first);
     await tester.pumpAndSettle();
     expect(find.text('Launch Promo'), findsOneWidget);
 
-    await tester.tap(find.text('Audit Logs'));
+    await tester.tap(find.text('Audit Logs').first);
     await tester.pumpAndSettle();
     expect(find.text('INVENTORY_MANUAL_ADJUST'), findsOneWidget);
     expect(find.textContaining('Stock count fix'), findsOneWidget);

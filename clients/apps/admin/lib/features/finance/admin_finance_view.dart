@@ -175,44 +175,66 @@ class AdminFinanceView extends ConsumerWidget {
                                     ),
                                     if (pnl.breakdown.isNotEmpty) ...[
                                       const SizedBox(height: 16),
-                                      Text(
-                                        l10n.pnlBreakdownTitle,
-                                        style: Theme.of(
-                                          context,
-                                        ).textTheme.titleSmall,
-                                      ),
-                                      const SizedBox(height: 6),
-                                      for (final row in pnl.breakdown) ...[
-                                        Row(
-                                          children: [
-                                            SizedBox(
-                                              width: 140,
-                                              child: Text(
-                                                '${row.entryType == 'income' ? l10n.entryTypeIncome : l10n.entryTypeExpense} • ${row.category}',
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                            ),
-                                            Expanded(
-                                              child: LinearProgressIndicator(
-                                                value:
-                                                    (row.totalAmount / maxCat)
-                                                        .clamp(0.0, 1.0),
-                                                color: row.entryType == 'income'
-                                                    ? Colors.green
-                                                    : Colors.redAccent,
-                                              ),
-                                            ),
-                                            const SizedBox(width: 12),
-                                            Text(
-                                              CurrencyFormatter.formatMoney(
-                                                row.totalAmount,
-                                                currency,
-                                              ),
-                                            ),
-                                          ],
+                                      Card(
+                                        margin: const EdgeInsets.symmetric(
+                                          horizontal: 4,
                                         ),
-                                        const SizedBox(height: 6),
-                                      ],
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(16),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.stretch,
+                                            children: [
+                                              Text(
+                                                l10n.pnlBreakdownTitle,
+                                                style: Theme.of(
+                                                  context,
+                                                ).textTheme.titleSmall,
+                                              ),
+                                              const SizedBox(height: 6),
+                                              for (final row
+                                                  in pnl.breakdown) ...[
+                                                Row(
+                                                  children: [
+                                                    SizedBox(
+                                                      width: 140,
+                                                      child: Text(
+                                                        '${row.entryType == 'income' ? l10n.entryTypeIncome : l10n.entryTypeExpense} • ${row.category}',
+                                                        overflow: TextOverflow
+                                                            .ellipsis,
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child: LinearProgressIndicator(
+                                                        value:
+                                                            (row.totalAmount /
+                                                                    maxCat)
+                                                                .clamp(
+                                                                  0.0,
+                                                                  1.0,
+                                                                ),
+                                                        color:
+                                                            row.entryType ==
+                                                                'income'
+                                                            ? Colors.green
+                                                            : Colors.redAccent,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(width: 12),
+                                                    Text(
+                                                      CurrencyFormatter.formatMoney(
+                                                        row.totalAmount,
+                                                        currency,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                                const SizedBox(height: 6),
+                                              ],
+                                            ],
+                                          ),
+                                        ),
+                                      ),
                                     ],
                                   ],
                                 );
@@ -309,13 +331,14 @@ class _KpiCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textBlock = Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label, style: Theme.of(context).textTheme.labelMedium),
         const SizedBox(height: 6),
         Text(
           value,
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.bold,
             color: color,
           ),
@@ -323,7 +346,7 @@ class _KpiCard extends StatelessWidget {
       ],
     );
     return SizedBox(
-      width: mascotPose != null ? 280 : 240,
+      width: 270,
       child: Card(
         child: Padding(
           padding: const EdgeInsets.all(16),

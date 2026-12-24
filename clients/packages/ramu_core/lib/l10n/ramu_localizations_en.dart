@@ -1210,4 +1210,13 @@ class RamuLocalizationsEn extends RamuLocalizations {
   @override
   String get dailyLimitReachedError =>
       'Not enough portions left today. Menu refreshed.';
+
+  @override
+  String get homeHeadline => 'What would you like today?';
+
+  @override
+  String get menuSearchHint => 'Search food and drinks';
+
+  @override
+  String get menuNoMatch => 'Nothing matches your search.';
 }
